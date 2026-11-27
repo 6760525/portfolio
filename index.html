@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected projects by Alexey Tyurin, with how each one was checked.">
+  <title>Alexey Tyurin · Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="wordmark" href="#top">Alexey Tyurin</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="intro-title">
+      <p class="label">Alexey Tyurin</p>
+      <h1 id="intro-title">Projects</h1>
+      <p class="lead">Selected work in data analysis and machine learning. Each case says where the work came from, what I did, and how it was checked.</p>
+    </section>
+
+    <section id="projects" class="feature" aria-labelledby="restaurant-title">
+      <p class="label">Machine learning · Great Learning hackathon · March 2023</p>
+      <h2 id="restaurant-title">Predicting restaurant turnover</h2>
+      <p>A CatBoost model for the annual turnover of restaurants in India. My best submission ranked first on the hackathon leaderboard. In 2026 I kept the original model and corrected how it is evaluated. On 524 restaurants held out from all tuning, the error is:</p>
+      <dl class="results" aria-label="Root mean squared error on the holdout, Indian rupees">
+        <div><dt>CatBoost RMSE</dt><dd>INR 21.28 million</dd></div>
+        <div><dt>Mean baseline RMSE</dt><dd>INR 23.41 million</dd></div>
+      </dl>
+      <p>About 9% lower than predicting the average, on one random split.</p>
+      <a href="restaurant-turnover.html">Read the case →</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/6760525">Alexey Tyurin on GitHub</a>
+  </footer>
+</body>
+</html>

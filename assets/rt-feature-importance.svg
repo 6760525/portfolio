@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 328" role="img" aria-label="Top features by CatBoost importance: Opening Day of Restaurant 12.8%; Hygiene Rating 9.6%; Cuisine 9.4%; City 8.9%; Instagram Popularity Quotient 7.7%; Facebook Popularity Quotient 5.5%; Live Music Rating 4.6%; Restaurant Zomato Rating 4.0%" font-family="system-ui, sans-serif">
+<rect width="600" height="328" fill="#f8f5ed"/>
+<text x="256" y="29" text-anchor="end" font-size="16" fill="#192d2a">Opening Day of Restaurant</text>
+<rect x="268" y="10" width="280.0" height="26" fill="#e4b49a"/>
+<text x="556.0" y="29" font-size="16" fill="#40534f">12.8</text>
+<text x="256" y="65" text-anchor="end" font-size="16" fill="#192d2a">Hygiene Rating</text>
+<rect x="268" y="46" width="210.5" height="26" fill="#e4b49a"/>
+<text x="486.5" y="65" font-size="16" fill="#40534f">9.6</text>
+<text x="256" y="101" text-anchor="end" font-size="16" fill="#192d2a">Cuisine</text>
+<rect x="268" y="82" width="204.8" height="26" fill="#e4b49a"/>
+<text x="480.8" y="101" font-size="16" fill="#40534f">9.4</text>
+<text x="256" y="137" text-anchor="end" font-size="16" fill="#192d2a">City</text>
+<rect x="268" y="118" width="193.4" height="26" fill="#e4b49a"/>
+<text x="469.4" y="137" font-size="16" fill="#40534f">8.9</text>
+<text x="256" y="173" text-anchor="end" font-size="16" fill="#192d2a">Instagram Popularity Quotient</text>
+<rect x="268" y="154" width="167.3" height="26" fill="#e4b49a"/>
+<text x="443.3" y="173" font-size="16" fill="#40534f">7.7</text>
+<text x="256" y="209" text-anchor="end" font-size="16" fill="#192d2a">Facebook Popularity Quotient</text>
+<rect x="268" y="190" width="119.8" height="26" fill="#e4b49a"/>
+<text x="395.8" y="209" font-size="16" fill="#40534f">5.5</text>
+<text x="256" y="245" text-anchor="end" font-size="16" fill="#192d2a">Live Music Rating</text>
+<rect x="268" y="226" width="99.8" height="26" fill="#e4b49a"/>
+<text x="375.8" y="245" font-size="16" fill="#40534f">4.6</text>
+<text x="256" y="281" text-anchor="end" font-size="16" fill="#192d2a">Restaurant Zomato Rating</text>
+<rect x="268" y="262" width="86.5" height="26" fill="#e4b49a"/>
+<text x="362.5" y="281" font-size="16" fill="#40534f">4.0</text>
+<text x="12" y="320" font-size="15" fill="#40534f">CatBoost importance, % of total; top 8 attributes</text>
+</svg>

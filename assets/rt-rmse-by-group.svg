@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="Holdout RMSE by turnover quarter: Lowest quarter, 106 restaurants: baseline 16.50m, CatBoost 14.83m; Second quarter, 120 restaurants: baseline 6.86m, CatBoost 8.78m; Third quarter, 126 restaurants: baseline 3.77m, CatBoost 5.66m; Highest quarter, 172 restaurants: baseline 38.19m, CatBoost 34.17m" font-family="system-ui, sans-serif">
+<rect width="600" height="380" fill="#f8f5ed"/>
+<line x1="52" x2="580" y1="244.8" y2="244.8" stroke="#b5c0b8" stroke-width="1"/>
+<text x="44" y="248.8" text-anchor="end" font-size="15" fill="#40534f">10m</text>
+<line x1="52" x2="580" y1="193.6" y2="193.6" stroke="#b5c0b8" stroke-width="1"/>
+<text x="44" y="197.6" text-anchor="end" font-size="15" fill="#40534f">20m</text>
+<line x1="52" x2="580" y1="142.4" y2="142.4" stroke="#b5c0b8" stroke-width="1"/>
+<text x="44" y="146.4" text-anchor="end" font-size="15" fill="#40534f">30m</text>
+<line x1="52" x2="580" y1="91.2" y2="91.2" stroke="#b5c0b8" stroke-width="1"/>
+<text x="44" y="95.2" text-anchor="end" font-size="15" fill="#40534f">40m</text>
+<line x1="52" x2="580" y1="40.0" y2="40.0" stroke="#b5c0b8" stroke-width="1"/>
+<text x="44" y="44.0" text-anchor="end" font-size="15" fill="#40534f">50m</text>
+<rect x="73.1" y="211.5" width="42.2" height="84.5" fill="#adcbb5"/>
+<rect x="115.4" y="220.1" width="42.2" height="75.9" fill="#e4b49a"/>
+<text x="115.4" y="318" text-anchor="middle" font-size="16" fill="#192d2a">Lowest</text>
+<text x="115.4" y="338" text-anchor="middle" font-size="15" fill="#40534f">n = 106</text>
+<rect x="205.1" y="260.9" width="42.2" height="35.1" fill="#adcbb5"/>
+<rect x="247.4" y="251.0" width="42.2" height="45.0" fill="#e4b49a"/>
+<text x="247.4" y="318" text-anchor="middle" font-size="16" fill="#192d2a">Second</text>
+<text x="247.4" y="338" text-anchor="middle" font-size="15" fill="#40534f">n = 120</text>
+<rect x="337.1" y="276.7" width="42.2" height="19.3" fill="#adcbb5"/>
+<rect x="379.4" y="267.0" width="42.2" height="29.0" fill="#e4b49a"/>
+<text x="379.4" y="318" text-anchor="middle" font-size="16" fill="#192d2a">Third</text>
+<text x="379.4" y="338" text-anchor="middle" font-size="15" fill="#40534f">n = 126</text>
+<rect x="469.1" y="100.4" width="42.2" height="195.6" fill="#adcbb5"/>
+<rect x="511.4" y="121.1" width="42.2" height="174.9" fill="#e4b49a"/>
+<text x="511.4" y="318" text-anchor="middle" font-size="16" fill="#192d2a">Highest</text>
+<text x="511.4" y="338" text-anchor="middle" font-size="15" fill="#40534f">n = 172</text>
+<line x1="52" x2="580" y1="296" y2="296" stroke="#192d2a" stroke-width="1"/>
+<rect x="52" y="8" width="16" height="16" fill="#adcbb5"/><text x="74" y="22" font-size="16" fill="#192d2a">Mean baseline</text>
+<rect x="212" y="8" width="16" height="16" fill="#e4b49a"/><text x="234" y="22" font-size="16" fill="#192d2a">CatBoost + validation shift</text>
+<text x="52" y="370" font-size="15" fill="#40534f">RMSE in INR by turnover quarter (lowest to highest)</text>
+</svg>

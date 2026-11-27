@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 228" role="img" aria-label="Holdout RMSE: Mean baseline 23.41m INR; CatBoost 21.43m INR; CatBoost + validation shift 21.28m INR" font-family="system-ui, sans-serif">
+<rect width="600" height="228" fill="#f8f5ed"/>
+<text x="241" y="47" text-anchor="end" font-size="19" fill="#192d2a">Mean baseline</text>
+<rect x="255" y="20" width="250.0" height="40" fill="#adcbb5"/>
+<text x="515.0" y="47" font-size="19" font-weight="600" fill="#192d2a">23.41m</text>
+<text x="241" y="109" text-anchor="end" font-size="19" fill="#192d2a">CatBoost</text>
+<rect x="255" y="82" width="228.8" height="40" fill="#e4b49a"/>
+<text x="493.8" y="109" font-size="19" font-weight="600" fill="#192d2a">21.43m</text>
+<text x="241" y="171" text-anchor="end" font-size="19" fill="#192d2a">CatBoost + validation shift</text>
+<rect x="255" y="144" width="227.3" height="40" fill="#e4b49a"/>
+<text x="492.3" y="171" font-size="19" font-weight="600" fill="#192d2a">21.28m</text>
+<text x="12" y="222" font-size="15" fill="#40534f">RMSE in INR on 524 held-out restaurants; lower is better</text>
+</svg>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Predicting the annual turnover of restaurants in India: a first-place hackathon entry from March 2023, with its evaluation corrected in 2026.">
+  <title>Restaurant Turnover Prediction · Alexey Tyurin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="wordmark" href="index.html">Alexey Tyurin</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="wrap case">
+    <div class="case-intro">
+      <p class="label">Machine learning · Great Learning hackathon · March 2023</p>
+      <h1>Predicting restaurant turnover</h1>
+      <p class="lead">How much of a restaurant's annual turnover can be read from where it is, what it serves, how people rate it and how popular it is online?</p>
+      <dl class="results case-results" aria-label="Key facts">
+        <div><dt>Hackathon leaderboard</dt><dd>1st place</dd></div>
+        <div><dt>Leaderboard RMSE</dt><dd>INR 12.15m</dd></div>
+      </dl>
+    </div>
+
+    <section class="case-section" aria-labelledby="task-title">
+      <p class="label">01 / The task</p>
+      <h2 id="task-title">Estimate turnover from a restaurant profile</h2>
+      <p>Great Learning ran this hackathon for learners in its programmes. I took part through the UT Austin postgraduate program in data science and business analytics. It closed on March 11, 2023.</p>
+      <p>Each participant received about 4,000 restaurant profiles from cities across India. For 3,493 of them the annual turnover in rupees was known; for the other 500 it had to be predicted. A profile combines three kinds of information:</p>
+      <ul class="plain-list">
+        <li>basic facts: city and location type, cuisine and theme, opening date, parking, outdoor seating, liquor licence and fire audit;</li>
+        <li>outside signals: Facebook and Instagram popularity scores and a Zomato rating;</li>
+        <li>survey and audit scores for food, hygiene, service, value, ambience and live entertainment.</li>
+      </ul>
+      <p>Submissions were ranked by root mean squared error (RMSE) on a hidden test set, so large misses on high-turnover restaurants weigh heavily.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="result2023-title">
+      <p class="label">02 / The 2023 entry</p>
+      <h2 id="result2023-title">First on the leaderboard</h2>
+      <p>My final model was CatBoost on 32 restaurant attributes. Before it, I tried linear models, decision trees and stacking. Missing values were filled with column means, outliers in turnover and popularity were removed, and the opening date became "years since the earliest opening". A fixed amount was added to every prediction.</p>
+      <p>My best submission ranked first on the leaderboard, with an RMSE of INR 12,150,949 on the hidden test set. Great Learning awarded me a Certificate of Achievement for the challenge.</p>
+      <figure class="figure figure-narrow">
+        <img src="assets/rt-certificate.png" width="800" height="600" alt="Great Learning Certificate of Achievement presented to Alexey Tyurin for extraordinary performance in the Hackathon Challenge – Restaurant Turnover Prediction, March 2023.">
+        <figcaption>Certificate of Achievement from Great Learning. The rank comes from the hackathon leaderboard; the certificate itself does not state a place.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="changes-title">
+      <p class="label">03 / Revisited in 2026</p>
+      <h2 id="changes-title">Keep the model, fix the evaluation</h2>
+      <p>The notebook was built for the leaderboard, and its own error check was optimistic. In 2026 I kept the features, the model and its settings, and changed five things:</p>
+      <ol class="steps">
+        <li><strong>Hold out first.</strong> 15% of the restaurants are set aside before any cleaning, with the same split settings as in 2023.</li>
+        <li><strong>Clean only the training part.</strong> Outlier limits and the means used for missing values come from the training rows only.</li>
+        <li><strong>Separate early stopping from the result.</strong> The number of trees is chosen on a validation part, never on the holdout.</li>
+        <li><strong>Derive the shift from data.</strong> The fixed INR 1.55 million added in 2023 is replaced by the average validation error.</li>
+        <li><strong>Read dates correctly.</strong> Opening dates are written day first; 1,273 of them had day and month swapped.</li>
+      </ol>
+    </section>
+
+    <section class="case-section result-panel" aria-labelledby="result-title">
+      <p class="label">04 / The result</p>
+      <h2 id="result-title">A modest gain over the average</h2>
+      <p>Error on 524 restaurants that played no part in training or tuning:</p>
+      <figure class="figure">
+        <img src="assets/rt-holdout-rmse.svg" width="600" height="228" alt="Holdout RMSE: mean baseline INR 23.41 million; CatBoost INR 21.43 million; CatBoost with validation shift INR 21.28 million.">
+      </figure>
+      <p>CatBoost with the shift is about 9% better than predicting the average turnover for every restaurant. This is one random split of the hackathon data; it says nothing about other years or markets. The leaderboard score above was measured on a different, hidden set of restaurants and cannot be compared with these numbers.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="groups-title">
+      <p class="label">05 / Where it helps</p>
+      <h2 id="groups-title">Better at the extremes, worse in the middle</h2>
+      <p>The holdout restaurants are grouped by turnover into quarters, with the limits taken from the training part. Each bar is the error for a whole group:</p>
+      <figure class="figure">
+        <img src="assets/rt-rmse-by-group.svg" width="600" height="380" alt="Holdout RMSE by turnover quarter. Lowest quarter, 106 restaurants: baseline 16.50 million, CatBoost 14.83 million. Second quarter, 120 restaurants: baseline 6.86 million, CatBoost 8.78 million. Third quarter, 126 restaurants: baseline 3.77 million, CatBoost 5.66 million. Highest quarter, 172 restaurants: baseline 38.19 million, CatBoost 34.17 million.">
+      </figure>
+      <p>The model gains on the lowest- and highest-turnover restaurants, where the average is far off. It loses in the two middle quarters, where the average is already close. Most of the remaining error comes from the highest quarter.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="drivers-title">
+      <p class="label">06 / What the model uses</p>
+      <h2 id="drivers-title">Age, hygiene, cuisine and city</h2>
+      <figure class="figure">
+        <img src="assets/rt-feature-importance.svg" width="600" height="328" alt="Top features by CatBoost importance: opening date 12.8%, hygiene rating 9.6%, cuisine 9.4%, city 8.9%, Instagram popularity 7.7%, Facebook popularity 5.5%, live music rating 4.6%, Zomato rating 4.0%.">
+      </figure>
+      <p>Importance shows which attributes the model relies on, not what causes turnover. Attributes that move together can share or swap importance.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="material-title">
+      <p class="label">07 / Materials</p>
+      <h2 id="material-title">About the code and data</h2>
+      <p>The hackathon data belongs to Great Learning and is not published here. The notebooks are not public at this time. The charts on this page show only group totals and model properties, not individual restaurants.</p>
+    </section>
+    <p class="back"><a href="index.html#projects">← Back to projects</a></p>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/6760525">Alexey Tyurin on GitHub</a>
+  </footer>
+</body>
+</html>
