@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 272" role="img" aria-label="Landing outcomes: Landed on a drone ship 41; Landed on a ground pad 14; Controlled ocean landing 5; Landing attempt failed 9; No landing attempt 21" font-family="system-ui, -apple-system, sans-serif">
+<text x="218" y="33" text-anchor="end" font-size="17" fill="#152a29">Landed on a drone ship</text>
+<rect x="230" y="12" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="12" width="224.7" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">41</text>
+<text x="218" y="79" text-anchor="end" font-size="17" fill="#152a29">Landed on a ground pad</text>
+<rect x="230" y="58" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="58" width="76.7" height="30" rx="4" fill="#154d43"/>
+<text x="314.7" y="79" font-size="17" font-weight="650" fill="#152a29">14</text>
+<text x="218" y="125" text-anchor="end" font-size="17" fill="#152a29">Controlled ocean landing</text>
+<rect x="230" y="104" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="104" width="27.4" height="30" rx="4" fill="#154d43"/>
+<text x="265.4" y="125" font-size="17" font-weight="650" fill="#152a29">5</text>
+<text x="218" y="171" text-anchor="end" font-size="17" fill="#152a29">Landing attempt failed</text>
+<rect x="230" y="150" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="150" width="49.3" height="30" rx="4" fill="#467b70"/>
+<text x="287.3" y="171" font-size="17" font-weight="650" fill="#152a29">9</text>
+<text x="218" y="217" text-anchor="end" font-size="17" fill="#152a29">No landing attempt</text>
+<rect x="230" y="196" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="196" width="115.1" height="30" rx="4" fill="#467b70"/>
+<text x="353.1" y="217" font-size="17" font-weight="650" fill="#152a29">21</text>
+<text x="12" y="262" font-size="15" fill="#485f5a">First-stage outcome of 90 Falcon 9 launches; the first three count as a landing</text>
+</svg>

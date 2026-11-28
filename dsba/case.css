@@ -67,6 +67,18 @@ h1,h2,h3{color:var(--ink)}
 .pager .all{align-self:center;background:transparent;border:0;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
 footer{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:1.5rem 0;color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:860px){.case-top,.closing{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.program-hero{background:var(--deep);color:#fff;border-radius:24px;padding:clamp(1.15rem,3vw,2.1rem);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.2rem;align-items:center}
+.program-hero .eyebrow{color:var(--accent)}
+.program-hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.03;letter-spacing:-.055em;margin:.25rem 0 .5rem;font-weight:720}
+.program-hero p{color:#d8ebe4;max-width:56ch}
+.program-hero img{display:block;width:100%;height:auto;border-radius:14px}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.project-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.85rem}
+.project-card:hover{border-color:#52927c;background:#f5faf5}
+.project-card img{display:block;width:100%;height:auto;border-radius:9px;margin-bottom:.6rem}
+.project-card h3{margin:.2rem 0 .35rem;font-size:1.2rem;line-height:1.15}
+.project-card p{font-size:.93rem;margin:0 0 .8rem}
+.project-card .foot{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:.55rem;color:var(--green);font-weight:700;font-size:.85rem}
+@media(max-width:860px){.case-top,.closing,.program-hero{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.wrap{width:calc(100% - 32px)}.finding{grid-template-columns:minmax(0,1fr);gap:.9rem}.finding:nth-child(even) figure{order:0}
 .key{grid-template-columns:1fr}.pager{grid-template-columns:1fr 1fr}.pager .all{grid-column:1/-1;grid-row:2;justify-self:center}}

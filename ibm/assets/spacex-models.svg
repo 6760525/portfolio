@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" role="img" aria-label="Test accuracy: logistic regression, SVM and KNN 83% (15 of 18); decision tree 67% in 2024 and 83% in the 2026 re-run" font-family="system-ui, -apple-system, sans-serif">
+<text x="188" y="33" text-anchor="end" font-size="17" fill="#152a29">Logistic regression</text>
+<rect x="200" y="12" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="12" width="253.3" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">83%</text>
+<text x="200" y="60" font-size="15" fill="#485f5a">15 of 18 correct</text>
+<text x="188" y="91" text-anchor="end" font-size="17" fill="#152a29">Support vector machine</text>
+<rect x="200" y="70" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="70" width="253.3" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="91" font-size="17" font-weight="650" fill="#152a29">83%</text>
+<text x="200" y="118" font-size="15" fill="#485f5a">15 of 18 correct</text>
+<text x="188" y="149" text-anchor="end" font-size="17" fill="#152a29">k-nearest neighbours</text>
+<rect x="200" y="128" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="128" width="253.3" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="149" font-size="17" font-weight="650" fill="#152a29">83%</text>
+<text x="200" y="176" font-size="15" fill="#485f5a">15 of 18 correct</text>
+<text x="188" y="207" text-anchor="end" font-size="17" fill="#152a29">Decision tree</text>
+<rect x="200" y="186" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="186" width="202.7" height="30" rx="4" fill="#467b70"/>
+<text x="410.7" y="207" font-size="17" font-weight="650" fill="#152a29">67%</text>
+<text x="200" y="234" font-size="15" fill="#485f5a">12 of 18 in 2024, 15 of 18 in the 2026 re-run</text>
+<text x="12" y="264" font-size="15" fill="#485f5a">Accuracy on the 18-launch test set, %</text>
+</svg>

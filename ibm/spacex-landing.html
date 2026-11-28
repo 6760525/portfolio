@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can public launch data predict whether a Falcon 9 first stage will land?">
+  <title>SpaceX Falcon 9 · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← IBM Data Science</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">IBM · Coursera · January 2024</p>
+        <h1 id="title">SpaceX Falcon 9</h1>
+        <p class="sub">Capstone project · First-stage landing prediction</p>
+        <p class="lead">Can public launch data predict whether a Falcon 9 first stage will land?</p>
+        <p class="task"><strong>The task.</strong> Falcon 9 launches are cheaper than most because the first stage can land and be reused, so a landing forecast is also a cost forecast. In the IBM Applied Data Science Capstone I collected public launch data, looked for what goes with a successful landing, and trained models to predict it.</p>
+        <div class="key"><span class="key-value">60 of 90</span><p>Falcon 9 first stages landed between 2010 and 2020. None of the first five launches landed; 90% did in 2019.</p></div>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/spacex-years.svg" alt="Landing success by year: 2010–13 0% of 5 launches; 2014 33% of 6; 2015 33% of 6; 2016 62% of 8; 2017 83% of 18; 2018 61% of 18; 2019 90% of 10; 2020 84% of 19." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>90</strong><span>Falcon 9 launches, 2010–2020</span></li>
+      <li><strong>3</strong><span>launch sites</span></li>
+      <li><strong>4</strong><span>models compared</span></li>
+      <li><strong>18</strong><span>launches in the test set</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Collect</h3><p>Pulled launch records from the public SpaceX API and parsed the Falcon 9 launch tables on Wikipedia with BeautifulSoup. Kept Falcon 9 launches only.</p></li>
+        <li><h3>Clean and label</h3><p>Filled missing payload masses with the mean and turned each landing outcome into a label: landed or not.</p></li>
+        <li><h3>Explore</h3><p>Queried the launches with SQL in SQLite, charted success by year, site, orbit and payload, mapped the launch sites with Folium and built a Plotly Dash dashboard.</p></li>
+        <li><h3>Predict</h3><p>One-hot encoded the categories, standardised the features, held out 20% of launches and tuned four classifiers with 10-fold grid search.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Most landings happen at sea</h3>
+          <p>41 of the 60 landings were on a drone ship, 14 on a ground pad and 5 were controlled ocean landings. 9 landing attempts failed, and 21 launches did not try to land.</p>
+        </div>
+        <figure>
+          <img src="assets/spacex-outcomes.svg" alt="Landing outcomes: landed on a drone ship 41; on a ground pad 14; controlled ocean landing 5; attempt failed 9; no landing attempt 21." decoding="async">
+        </figure>
+      </article>
+      <article class="finding">
+        <div>
+          <h3>Launch site and orbit matter</h3>
+          <p>First stages launched from Kennedy LC-39A and Vandenberg SLC-4E landed 77% of the time, against 60% at Cape Canaveral SLC-40, the busiest site.</p>
+        </div>
+        <figure>
+          <img src="assets/spacex-sites.svg" alt="Landing success by launch site: CCAFS SLC 40 60% of 55; KSC LC 39A 77% of 22; VAFB SLC 4E 77% of 13." decoding="async">
+        </figure>
+      </article>
+      <article class="finding">
+        <div>
+          <h3>GTO missions land least often</h3>
+          <p>Of the orbits with at least seven launches, geostationary transfer orbit (GTO) missions landed least often, 52%, and very low Earth orbit (VLEO) missions most often, 86%.</p>
+        </div>
+        <figure>
+          <img src="assets/spacex-orbits.svg" alt="Landing success by orbit: GTO 52% of 27; ISS 62% of 21; VLEO 86% of 14; PO 67% of 9; LEO 71% of 7." decoding="async">
+        </figure>
+      </article>
+      <article class="finding">
+        <div>
+          <h3>Three models tie on a tiny test set</h3>
+          <p>Logistic regression, the support vector machine and k-nearest neighbours each classify 15 of the 18 test launches correctly (83%). All three errors are launches predicted to land that did not. The decision tree depends on chance: 12 of 18 in the saved 2024 run, 15 of 18 in the 2026 re-run.</p>
+        </div>
+        <figure>
+          <img src="assets/spacex-models.svg" alt="Test accuracy: logistic regression, SVM and KNN 83% (15 of 18); decision tree 67% in 2024 and 83% in the 2026 re-run." decoding="async">
+        </figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Re-run in 2026</h3>
+          <p>The prediction notebook was re-run on the CSV files saved in the repository instead of the course download links. Test accuracy reproduced. Cross-validation accuracy (0.82–0.85) and some chosen parameters differ slightly, because the feature file in the repository is not identical to the course copy the saved run used.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>With 18 test launches, one prediction moves accuracy by more than 5 points, so the models cannot be ranked.</li>
+          <li>Landings became routine over time, so launch order carries much of the signal; a random split mixes early and late launches.</li>
+          <li>The project follows the course labs step by step. The data, structure and questions come from the course; the code, charts and conclusions are mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Capstone project, IBM Applied Data Science Capstone on Coursera, IBM · Coursera, January 2024.</p>
+        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <span></span>
+      <a class="all" href="index.html">All projects</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 332" role="img" aria-label="Landing success by orbit: GTO 52% of 27; ISS 62% of 21; VLEO 86% of 14; PO 67% of 9; LEO 71% of 7" font-family="system-ui, -apple-system, sans-serif">
+<text x="78" y="33" text-anchor="end" font-size="17" fill="#152a29">GTO</text>
+<rect x="90" y="12" width="414" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="90" y="12" width="214.7" height="30" rx="4" fill="#154d43"/>
+<text x="312.7" y="33" font-size="17" font-weight="650" fill="#152a29">52%</text>
+<text x="90" y="60" font-size="15" fill="#485f5a">27 launches</text>
+<text x="78" y="91" text-anchor="end" font-size="17" fill="#152a29">ISS</text>
+<rect x="90" y="70" width="414" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="90" y="70" width="256.3" height="30" rx="4" fill="#467b70"/>
+<text x="354.3" y="91" font-size="17" font-weight="650" fill="#152a29">62%</text>
+<text x="90" y="118" font-size="15" fill="#485f5a">21 launches</text>
+<text x="78" y="149" text-anchor="end" font-size="17" fill="#152a29">VLEO</text>
+<rect x="90" y="128" width="414" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="90" y="128" width="354.9" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="149" font-size="17" font-weight="650" fill="#152a29">86%</text>
+<text x="90" y="176" font-size="15" fill="#485f5a">14 launches</text>
+<text x="78" y="207" text-anchor="end" font-size="17" fill="#152a29">PO</text>
+<rect x="90" y="186" width="414" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="90" y="186" width="276.0" height="30" rx="4" fill="#467b70"/>
+<text x="374.0" y="207" font-size="17" font-weight="650" fill="#152a29">67%</text>
+<text x="90" y="234" font-size="15" fill="#485f5a">9 launches</text>
+<text x="78" y="265" text-anchor="end" font-size="17" fill="#152a29">LEO</text>
+<rect x="90" y="244" width="414" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="90" y="244" width="295.7" height="30" rx="4" fill="#467b70"/>
+<text x="393.7" y="265" font-size="17" font-weight="650" fill="#152a29">71%</text>
+<text x="90" y="292" font-size="15" fill="#485f5a">7 launches</text>
+<text x="12" y="322" font-size="15" fill="#485f5a">Landing success by target orbit (orbits with at least 7 launches)</text>
+</svg>

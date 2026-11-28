@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="Landing success by year: 2010–13 0% of 5; 2014 33% of 6; 2015 33% of 6; 2016 62% of 8; 2017 83% of 18; 2018 61% of 18; 2019 90% of 10; 2020 84% of 19" font-family="system-ui, -apple-system, sans-serif">
+<line x1="20" x2="580" y1="236" y2="236" stroke="#485f5a" stroke-width="1"/>
+<rect x="30.5" y="236.0" width="49.0" height="0.0" rx="4" fill="#467b70"/>
+<text x="55.0" y="228.0" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">0%</text>
+<text x="55.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2010–13</text>
+<rect x="100.5" y="167.3" width="49.0" height="68.7" rx="4" fill="#467b70"/>
+<text x="125.0" y="159.3" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">33%</text>
+<text x="125.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2014</text>
+<rect x="170.5" y="167.3" width="49.0" height="68.7" rx="4" fill="#467b70"/>
+<text x="195.0" y="159.3" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">33%</text>
+<text x="195.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2015</text>
+<rect x="240.5" y="107.2" width="49.0" height="128.8" rx="4" fill="#467b70"/>
+<text x="265.0" y="99.2" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">62%</text>
+<text x="265.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2016</text>
+<rect x="310.5" y="64.3" width="49.0" height="171.7" rx="4" fill="#467b70"/>
+<text x="335.0" y="56.3" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">83%</text>
+<text x="335.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2017</text>
+<rect x="380.5" y="110.1" width="49.0" height="125.9" rx="4" fill="#467b70"/>
+<text x="405.0" y="102.1" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">61%</text>
+<text x="405.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2018</text>
+<rect x="450.5" y="50.6" width="49.0" height="185.4" rx="4" fill="#154d43"/>
+<text x="475.0" y="42.6" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">90%</text>
+<text x="475.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2019</text>
+<rect x="520.5" y="62.5" width="49.0" height="173.5" rx="4" fill="#467b70"/>
+<text x="545.0" y="54.5" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">84%</text>
+<text x="545.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2020</text>
+<text x="12" y="290" font-size="15" fill="#485f5a">Share of Falcon 9 first stages that landed, by year (90 launches, 2010–2020)</text>
+</svg>

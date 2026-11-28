@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" role="img" aria-label="Landing success by launch site: CCAFS SLC 40 60% of 55; KSC LC 39A 77% of 22; VAFB SLC 4E 77% of 13" font-family="system-ui, -apple-system, sans-serif">
+<text x="138" y="33" text-anchor="end" font-size="17" fill="#152a29">CCAFS SLC 40</text>
+<rect x="150" y="12" width="354" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="150" y="12" width="212.4" height="30" rx="4" fill="#467b70"/>
+<text x="370.4" y="33" font-size="17" font-weight="650" fill="#152a29">60%</text>
+<text x="150" y="60" font-size="15" fill="#485f5a">55 launches</text>
+<text x="138" y="91" text-anchor="end" font-size="17" fill="#152a29">KSC LC 39A</text>
+<rect x="150" y="70" width="354" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="150" y="70" width="273.5" height="30" rx="4" fill="#154d43"/>
+<text x="431.5" y="91" font-size="17" font-weight="650" fill="#152a29">77%</text>
+<text x="150" y="118" font-size="15" fill="#485f5a">22 launches</text>
+<text x="138" y="149" text-anchor="end" font-size="17" fill="#152a29">VAFB SLC 4E</text>
+<rect x="150" y="128" width="354" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="150" y="128" width="272.3" height="30" rx="4" fill="#467b70"/>
+<text x="430.3" y="149" font-size="17" font-weight="650" fill="#152a29">77%</text>
+<text x="150" y="176" font-size="15" fill="#485f5a">13 launches</text>
+<text x="12" y="206" font-size="15" fill="#485f5a">Share of first stages that landed, by launch site</text>
+</svg>
