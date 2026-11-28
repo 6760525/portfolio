@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Settings (secrets removed)</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}.note{font:13px system-ui,sans-serif;color:#485f5a;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>Settings (secrets removed) · NewsPaper/settings.py</h1><p class="note">Source as committed. Keys, passwords, mail logins and e-mail addresses are replaced with placeholders.</p><div class="highlight"><pre><span></span><span class="sd">"""</span>
+<span class="sd">Django settings for NewsPaper project.</span>
+
+<span class="sd">Generated by 'django-admin startproject' using Django 3.2.8.</span>
+
+<span class="sd">For more information on this file, see</span>
+<span class="sd">https://docs.djangoproject.com/en/3.2/topics/settings/</span>
+
+<span class="sd">For the full list of settings and their values, see</span>
+<span class="sd">https://docs.djangoproject.com/en/3.2/ref/settings/</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="c1"># Build paths inside the project like this: BASE_DIR / 'subdir'.</span>
+<span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+
+
+<span class="c1"># Quick-start development settings - unsuitable for production</span>
+<span class="c1"># See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/</span>
+
+<span class="c1"># SECURITY WARNING: keep the secret key used in production secret!</span>
+<span class="n">SECRET_KEY</span> <span class="o">=</span> <span class="s1">'&lt;removed&gt;'</span>
+
+<span class="c1"># SECURITY WARNING: don't run with debug turned on in production!</span>
+<span class="n">DEBUG</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'127.0.0.1'</span><span class="p">]</span>
+
+<span class="n">AUTHENTICATION_BACKENDS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="c1"># Needed to login by username in Django admin, regardless of `allauth`</span>
+    <span class="s1">'django.contrib.auth.backends.ModelBackend'</span><span class="p">,</span>
+    <span class="s1">'allauth.account.auth_backends.AuthenticationBackend'</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1"># Application definition</span>
+
+<span class="n">INSTALLED_APPS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'django.contrib.admin'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.auth'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.contenttypes'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.sessions'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.messages'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.staticfiles'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.sites'</span><span class="p">,</span>
+    <span class="s1">'news'</span><span class="p">,</span>
+    <span class="s1">'django_filters'</span><span class="p">,</span>
+    <span class="s1">'allauth'</span><span class="p">,</span>
+    <span class="s1">'allauth.account'</span><span class="p">,</span>
+    <span class="s1">'allauth.socialaccount'</span><span class="p">,</span>
+    <span class="s1">'allauth.socialaccount.providers.google'</span><span class="p">,</span>
+    <span class="s1">'django_apscheduler'</span>
+<span class="p">]</span>
+
+<span class="n">MIDDLEWARE</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'django.middleware.security.SecurityMiddleware'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.sessions.middleware.SessionMiddleware'</span><span class="p">,</span>
+    <span class="s1">'django.middleware.common.CommonMiddleware'</span><span class="p">,</span>
+    <span class="s1">'django.middleware.csrf.CsrfViewMiddleware'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.auth.middleware.AuthenticationMiddleware'</span><span class="p">,</span>
+    <span class="s1">'django.contrib.messages.middleware.MessageMiddleware'</span><span class="p">,</span>
+    <span class="s1">'django.middleware.clickjacking.XFrameOptionsMiddleware'</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">ROOT_URLCONF</span> <span class="o">=</span> <span class="s1">'NewsPaper.urls'</span>
+
+<span class="n">TEMPLATES</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s1">'BACKEND'</span><span class="p">:</span> <span class="s1">'django.template.backends.django.DjangoTemplates'</span><span class="p">,</span>
+        <span class="s1">'DIRS'</span><span class="p">:</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE_DIR</span><span class="p">,</span> <span class="s1">'templates'</span><span class="p">)],</span>
+        <span class="s1">'DIRS'</span><span class="p">:</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE_DIR</span><span class="p">,</span> <span class="s1">'templatetags'</span><span class="p">)],</span>
+        <span class="s1">'APP_DIRS'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s1">'OPTIONS'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'context_processors'</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s1">'django.template.context_processors.debug'</span><span class="p">,</span>
+                <span class="s1">'django.template.context_processors.request'</span><span class="p">,</span>
+                <span class="s1">'django.contrib.auth.context_processors.auth'</span><span class="p">,</span>
+                <span class="s1">'django.contrib.messages.context_processors.messages'</span><span class="p">,</span>
+            <span class="p">],</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">]</span>
+
+<span class="n">WSGI_APPLICATION</span> <span class="o">=</span> <span class="s1">'NewsPaper.wsgi.application'</span>
+
+
+<span class="c1"># Database</span>
+<span class="c1"># https://docs.djangoproject.com/en/3.2/ref/settings/#databases</span>
+
+<span class="n">DATABASES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'default'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'ENGINE'</span><span class="p">:</span> <span class="s1">'django.db.backends.sqlite3'</span><span class="p">,</span>
+        <span class="s1">'NAME'</span><span class="p">:</span> <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s1">'db.sqlite3'</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+
+<span class="c1"># Password validation</span>
+<span class="c1"># https://docs.djangoproject.com/en/3.2/ref/settings/#auth-password-validators</span>
+
+<span class="n">AUTH_PASSWORD_VALIDATORS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s1">'NAME'</span><span class="p">:</span> <span class="s1">'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s1">'NAME'</span><span class="p">:</span> <span class="s1">'django.contrib.auth.password_validation.MinimumLengthValidator'</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s1">'NAME'</span><span class="p">:</span> <span class="s1">'django.contrib.auth.password_validation.CommonPasswordValidator'</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s1">'NAME'</span><span class="p">:</span> <span class="s1">'django.contrib.auth.password_validation.NumericPasswordValidator'</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">]</span>
+
+
+<span class="c1"># Internationalization</span>
+<span class="c1"># https://docs.djangoproject.com/en/3.2/topics/i18n/</span>
+
+<span class="n">LANGUAGE_CODE</span> <span class="o">=</span> <span class="s1">'en-us'</span>
+
+<span class="n">TIME_ZONE</span> <span class="o">=</span> <span class="s1">'UTC'</span>
+
+<span class="n">USE_I18N</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">USE_L10N</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">USE_TZ</span> <span class="o">=</span> <span class="kc">False</span>
+
+
+<span class="c1"># Static files (CSS, JavaScript, Images)</span>
+<span class="c1"># https://docs.djangoproject.com/en/3.2/howto/static-files/</span>
+
+<span class="n">STATIC_URL</span> <span class="o">=</span> <span class="s1">'/static/'</span>
+
+<span class="c1">#DEFAULT_FROM_EMAIL = EMAIL_HOST_USER # если вы используете Яндекс, то не забудьте добавить + ‘@yandex.ru’</span>
+<span class="n">DEFAULT_FROM_EMAIL</span> <span class="o">=</span> <span class="s1">'&lt;e-mail removed&gt;'</span>
+
+<span class="n">SITE_ID</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="n">STATICFILES_DIRS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">"static"</span>
+<span class="p">]</span>
+
+<span class="c1"># Default primary key field type</span>
+<span class="c1"># https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field</span>
+
+<span class="n">DEFAULT_AUTO_FIELD</span> <span class="o">=</span> <span class="s1">'django.db.models.BigAutoField'</span>
+
+<span class="n">APP_DIRS</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="n">LOGIN_URL</span> <span class="o">=</span> <span class="s1">'/accounts/login/'</span>
+<span class="n">LOGIN_REDIRECT_URL</span> <span class="o">=</span> <span class="s1">'/'</span>
+
+<span class="n">ACCOUNT_EMAIL_REQUIRED</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">ACCOUNT_UNIQUE_EMAIL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">ACCOUNT_USERNAME_REQUIRED</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">ACCOUNT_AUTHENTICATION_METHOD</span> <span class="o">=</span> <span class="s1">'email'</span>
+<span class="c1">#ACCOUNT_EMAIL_VERIFICATION = 'none'</span>
+<span class="n">ACCOUNT_EMAIL_VERIFICATION</span> <span class="o">=</span> <span class="s1">'mandatory'</span>
+<span class="n">ACCOUNT_FORMS</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'signup'</span><span class="p">:</span> <span class="s1">'news.models.BasicSignupForm'</span><span class="p">}</span>
+
+<span class="n">SOCIALACCOUNT_FORMS</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'signup'</span><span class="p">:</span> <span class="s1">'news.models.SocialSignupForm'</span><span class="p">}</span>
+<span class="c1">#ACCOUNT_SIGNUP_FORM_CLASS = 'news.models.SocialSignupForm'</span>
+
+<span class="n">EMAIL_HOST</span> <span class="o">=</span> <span class="s1">'smtp.yandex.ru'</span>
+<span class="n">EMAIL_PORT</span> <span class="o">=</span> <span class="mi">465</span>
+<span class="n">EMAIL_FROM</span> <span class="o">=</span> <span class="s1">'&lt;e-mail removed&gt;'</span>
+<span class="n">EMAIL_HOST_USER</span> <span class="o">=</span> <span class="s1">'&lt;removed&gt;'</span>
+<span class="n">EMAIL_HOST_PASSWORD</span> <span class="o">=</span> <span class="s1">'&lt;removed&gt;'</span>
+<span class="n">EMAIL_USE_SSL</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">EMAIL_BACKEND</span> <span class="o">=</span> <span class="s1">'django.core.mail.backends.smtp.EmailBackend'</span>
+
+<span class="n">APSCHEDULER_DATETIME_FORMAT</span> <span class="o">=</span> <span class="s2">"N j, Y, f:s a"</span>
+<span class="n">APSCHEDULER_RUN_NOW_TIMEOUT</span> <span class="o">=</span> <span class="mi">25</span>  
+
+<span class="n">CELERY_BROKER_URL</span> <span class="o">=</span> <span class="s1">'redis://localhost:6379'</span>
+<span class="n">CELERY_RESULT_BACKEND</span> <span class="o">=</span> <span class="s1">'redis://localhost:6379'</span>
+<span class="n">CELERY_ACCEPT_CONTENT</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'application/json'</span><span class="p">]</span>
+<span class="n">CELERY_TASK_SERIALIZER</span> <span class="o">=</span> <span class="s1">'json'</span>
+<span class="n">CELERY_RESULT_SERIALIZER</span> <span class="o">=</span> <span class="s1">'json'</span>
+
+<span class="n">CACHES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'default'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'BACKEND'</span><span class="p">:</span> <span class="s1">'django.core.cache.backends.filebased.FileBasedCache'</span><span class="p">,</span>
+        <span class="s1">'LOCATION'</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE_DIR</span><span class="p">,</span> <span class="s1">'cache_files'</span><span class="p">),</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">LOGGING</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'version'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s1">'disable_existing_loggers'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s1">'formatters'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'debug_console'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'format'</span><span class="p">:</span> <span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1"> </span><span class="si">%(levelname)s</span><span class="s1"> </span><span class="si">%(message)s</span><span class="s1">'</span>
+        <span class="p">},</span>
+        <span class="s1">'warning_console'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'format'</span><span class="p">:</span> <span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1"> </span><span class="si">%(levelname)s</span><span class="s1"> </span><span class="si">%(pathname)s</span><span class="s1"> </span><span class="si">%(message)s</span><span class="s1">'</span>
+        <span class="p">},</span>
+        <span class="s1">'error_critical'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'format'</span><span class="p">:</span> <span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1"> </span><span class="si">%(levelname)s</span><span class="s1"> </span><span class="si">%(message)s</span><span class="s1"> </span><span class="si">%(pathname)s</span><span class="s1"> </span><span class="si">%(exc_info)s</span><span class="s1">'</span>
+        <span class="p">},</span>
+        <span class="s1">'general_security_log'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'format'</span><span class="p">:</span> <span class="s1">'</span><span class="si">%(levelname)s</span><span class="s1"> </span><span class="si">%(asctime)s</span><span class="s1"> </span><span class="si">%(module)s</span><span class="s1"> </span><span class="si">%(message)s</span><span class="s1">'</span>
+        <span class="p">},</span>
+        <span class="s1">'mail_log'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'format'</span><span class="p">:</span> <span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1"> </span><span class="si">%(levelname)s</span><span class="s1"> </span><span class="si">%(message)s</span><span class="s1"> </span><span class="si">%(pathname)s</span><span class="s1">'</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s1">'filters'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'require_debug_true'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'()'</span><span class="p">:</span> <span class="s1">'django.utils.log.RequireDebugTrue'</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s1">'require_debug_false'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'()'</span><span class="p">:</span> <span class="s1">'django.utils.log.RequireDebugFalse'</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+    <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'console_debug'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'DEBUG'</span><span class="p">,</span>
+            <span class="s1">'filters'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'require_debug_true'</span><span class="p">],</span>
+            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'logging.StreamHandler'</span><span class="p">,</span>
+            <span class="s1">'formatter'</span><span class="p">:</span> <span class="s1">'debug_console'</span>
+        <span class="p">},</span>
+        <span class="s1">'console_warning'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'WARNING'</span><span class="p">,</span>
+            <span class="s1">'filters'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'require_debug_true'</span><span class="p">],</span>
+            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'logging.StreamHandler'</span><span class="p">,</span>
+            <span class="s1">'formatter'</span><span class="p">:</span> <span class="s1">'warning_console'</span>
+        <span class="p">},</span>
+        <span class="s1">'file_general'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'INFO'</span><span class="p">,</span>
+            <span class="s1">'filters'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'require_debug_false'</span><span class="p">],</span>
+            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'logging.FileHandler'</span><span class="p">,</span>
+            <span class="s1">'filename'</span><span class="p">:</span> <span class="s1">'general.log'</span><span class="p">,</span>
+            <span class="s1">'formatter'</span><span class="p">:</span> <span class="s1">'general_security_log'</span>
+        <span class="p">},</span>
+        <span class="s1">'file_security'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'INFO'</span><span class="p">,</span>
+            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'logging.FileHandler'</span><span class="p">,</span>
+            <span class="s1">'filename'</span><span class="p">:</span> <span class="s1">'security.log'</span><span class="p">,</span>
+            <span class="s1">'formatter'</span><span class="p">:</span> <span class="s1">'general_security_log'</span>
+        <span class="p">},</span>
+        <span class="s1">'file_errors'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'ERROR'</span><span class="p">,</span>
+            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'logging.FileHandler'</span><span class="p">,</span>
+            <span class="s1">'filename'</span><span class="p">:</span> <span class="s1">'errors.log'</span><span class="p">,</span>
+            <span class="s1">'formatter'</span><span class="p">:</span> <span class="s1">'error_critical'</span>
+        <span class="p">},</span>
+        <span class="s1">'file_critical'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'CRITICAL'</span><span class="p">,</span>
+            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'logging.FileHandler'</span><span class="p">,</span>
+            <span class="s1">'filename'</span><span class="p">:</span> <span class="s1">'errors.log'</span><span class="p">,</span>
+            <span class="s1">'formatter'</span><span class="p">:</span> <span class="s1">'error_critical'</span>
+        <span class="p">},</span>
+        <span class="s1">'mail_admin'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'level'</span><span class="p">:</span> <span class="s1">'ERROR'</span><span class="p">,</span>
+            <span class="s1">'class'</span><span class="p">:</span> <span class="s1">'django.utils.log.AdminEmailHandler'</span><span class="p">,</span>
+            <span class="s1">'formatter'</span><span class="p">:</span> <span class="s1">'mail_log'</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s1">'loggers'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'django'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'console_debug'</span><span class="p">,</span> <span class="s1">'console_warning'</span><span class="p">,</span> <span class="s1">'file_general'</span><span class="p">],</span>
+            <span class="s1">'propagate'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s1">'django.request'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'file_errors'</span><span class="p">,</span> <span class="s1">'file_critical'</span><span class="p">,</span> <span class="s1">'mail_admin'</span><span class="p">],</span>
+            <span class="s1">'propagate'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s1">'django.server'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'file_errors'</span><span class="p">,</span> <span class="s1">'file_critical'</span><span class="p">,</span> <span class="s1">'mail_admin'</span><span class="p">],</span>
+            <span class="s1">'propagate'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s1">'django.template'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'file_errors'</span><span class="p">,</span> <span class="s1">'file_critical'</span><span class="p">],</span>
+            <span class="s1">'propagate'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s1">'django.db_backends'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'file_errors'</span><span class="p">,</span> <span class="s1">'file_critical'</span><span class="p">],</span>
+            <span class="s1">'propagate'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="s1">'django.security'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'handlers'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'file_security'</span><span class="p">],</span>
+            <span class="s1">'propagate'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</body></html>

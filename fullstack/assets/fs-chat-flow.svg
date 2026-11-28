@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 248" role="img" aria-label="Diagram: an HTML and JavaScript client uses a Django REST framework API backed by SQLite and two WebSocket consumers, one for users and rooms and one for room messages, connected through an in-memory channel layer." font-family="system-ui, -apple-system, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#467b70"/></marker></defs>
+<text x="14" y="27" font-size="13" font-weight="700" letter-spacing=".06em" fill="#485f5a">CLIENT</text>
+<rect x="14.0" y="36" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="100.7" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">HTML + JS</text>
+<text x="100.7" y="79" text-anchor="middle" font-size="12.5" fill="#485f5a">XHR and WebSocket</text>
+<rect x="213.3" y="36" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="300.0" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">REST API</text>
+<text x="300.0" y="79" text-anchor="middle" font-size="12.5" fill="#485f5a">Django REST framework</text>
+<line x1="189.3" y1="65.0" x2="210.3" y2="65.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<rect x="412.7" y="36" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="499.3" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">SQLite</text>
+<text x="499.3" y="79" text-anchor="middle" font-size="12.5" fill="#485f5a">rooms, users, messages</text>
+<line x1="388.7" y1="65.0" x2="409.7" y2="65.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<text x="14" y="141" font-size="13" font-weight="700" letter-spacing=".06em" fill="#485f5a">REAL TIME</text>
+<rect x="14.0" y="150" width="173.3" height="58" rx="9" fill="#154d43" stroke="#154d43" stroke-width="1.5"/>
+<text x="100.7" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">ws/instructions</text>
+<text x="100.7" y="193" text-anchor="middle" font-size="12.5" fill="#fff">users and rooms</text>
+<rect x="213.3" y="150" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="300.0" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">Channel layer</text>
+<text x="300.0" y="193" text-anchor="middle" font-size="12.5" fill="#485f5a">in memory, groups</text>
+<line x1="189.3" y1="179.0" x2="210.3" y2="179.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<rect x="412.7" y="150" width="173.3" height="58" rx="9" fill="#154d43" stroke="#154d43" stroke-width="1.5"/>
+<text x="499.3" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">ws/chat</text>
+<text x="499.3" y="193" text-anchor="middle" font-size="12.5" fill="#fff">messages per room</text>
+<line x1="388.7" y1="179.0" x2="409.7" y2="179.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<text x="14" y="236" font-size="14" fill="#485f5a">Two WebSocket consumers and a REST API behind one Django project</text>
+</svg>

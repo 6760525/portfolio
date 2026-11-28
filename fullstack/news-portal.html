@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a small news site let readers become authors, subscribe to categories and get new posts by e-mail?">
+  <title>News portal · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · January 2022</p>
+        <h1 id="title">News portal</h1>
+        <p class="sub">Django project · Django web app</p>
+        <p class="lead">Can a small news site let readers become authors, subscribe to categories and get new posts by e-mail?</p>
+        <p class="task"><strong>The task.</strong> A news portal built step by step through the course modules: news and articles with authors and categories, ratings for posts and comments, filtering and search, sign-up with django-allauth, an &quot;authors&quot; group with publishing rights, a daily posting limit, e-mail to category subscribers, a weekly digest, caching and logging.</p>
+        <div class="key"><span class="key-value">4 e-mails</span><p>reached the category subscriber when an author published four posts in one day; the fifth post that day was redirected to the limit page.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/fs-news-flow.svg" alt="Diagram: browser to Django views to SQLite; becoming an author, creating posts with a daily limit and e-mailing category subscribers; a weekly digest through Celery beat, APScheduler jobs, and logging to console, files and admin e-mail." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>1</strong><span>Django app</span></li>
+      <li><strong>5</strong><span>models</span></li>
+      <li><strong>844</strong><span>lines of Python</span></li>
+      <li><strong>13</strong><span>templates</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Model the content</h3><p>Authors with a rating, categories with subscribers, posts (news or article) with likes, and comments.</p></li>
+        <li><h3>Read and search</h3><p>Paginated lists, post pages and a django-filter search by title, author and date.</p></li>
+        <li><h3>Publish</h3><p>Signed-in users join the &quot;authors&quot; group to get add and change rights; at most a few posts per day; subscribers of the post&#x27;s categories get an e-mail.</p></li>
+        <li><h3>Run in the background</h3><p>A weekly digest through Celery beat and Redis, APScheduler jobs, caching and logging to console, files and admin e-mail.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 run checked</h3>
+          <p>Run in a copy with Django 4.0.4, a fresh database with test data only and e-mail kept in memory. The project&#x27;s tests.py is empty, so the checks are a scenario script.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>manage.py check</td><td>Passes, no issues</td></tr><tr><td>Migrations</td><td>Match the models; apply on a clean database</td></tr><tr><td>List, post, search, subscribe, sign-in</td><td>All work</td></tr><tr><td>Subscriber e-mail</td><td>One per post</td></tr><tr><td>Daily limit</td><td>4th post accepted, 5th redirected</td></tr><tr><td>Clean database</td><td>Needs the two user groups first; a seed script adds them</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>What it does not cover</h3>
+          <p>Access control is basic: deleting a post checks sign-in, not authorship. The author rating update fails for authors without comments or likes. Mail addresses are written into the code rather than the settings.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="analysis">
+      <header><div><p class="eyebrow">Re-run in 2026</p><h2 id="analysis">Screens from the 2026 run</h2></div></header>
+      <p>Pages of the app running locally in 2026 on a clean database with test data only.</p>
+      <div class="nbfigs">
+        <figure class="nbfig">
+          <img src="figures/news-portal-1.png" alt="Post list with edit, delete and subscribe links (test posts from the 2026 run)." loading="lazy" decoding="async">
+          <figcaption>Post list with edit, delete and subscribe links (test posts from the 2026 run).</figcaption>
+        </figure>
+        <figure class="nbfig">
+          <img src="figures/news-portal-2.png" alt="A post page (test post)." loading="lazy" decoding="async">
+          <figcaption>A post page (test post).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>A 2022 course project, not a production service.</li>
+          <li>A new installation needs the &quot;authors&quot; and &quot;common&quot; groups; the 2026 run seeded them with a script.</li>
+          <li>Scheduled jobs and the weekly digest need Redis, a Celery worker and beat, which were not run.</li>
+          <li>The project follows the course modules; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, January 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="bulletin-board.html"><small>← Previous</small>MMORPG bulletin board</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="websocket-chat.html"><small>Next →</small>WebSocket chat</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">News portal · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/news-portal-1.html">Settings (secrets removed)</option><option value="code/news-portal-2.html">Models</option><option value="code/news-portal-3.html">Views</option><option value="code/news-portal-4.html">URLs</option><option value="code/news-portal-5.html">Filters</option><option value="code/news-portal-6.html">Signals</option><option value="code/news-portal-7.html">Celery tasks</option><option value="code/news-portal-8.html">Scheduler command</option></select>
+      <a href="code/news-portal-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="News portal code" data-src="code/news-portal-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

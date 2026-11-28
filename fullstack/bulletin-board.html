@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can players of an online game post ads, reply to each other and get notified by e-mail?">
+  <title>MMORPG bulletin board · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · March 2022</p>
+        <h1 id="title">MMORPG bulletin board</h1>
+        <p class="sub">Final project · Django web app</p>
+        <p class="lead">Can players of an online game post ads, reply to each other and get notified by e-mail?</p>
+        <p class="task"><strong>The task.</strong> The final project of the course: a bulletin board for a game fan site. Registered users post ads in ten categories (tanks, healers, merchants, blacksmiths and so on) with text, images and files, reply to other players&#x27; ads, accept replies on a private page, and get e-mail when someone replies or accepts.</p>
+        <div class="key"><span class="key-value">8 of 8</span><p>pages and flows checked in 2026 work on a clean database: list, detail, category, search, create, private page, sign-in redirect and the protected page.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/fs-bulletin-flow.svg" alt="Diagram: browser to Django views to SQLite; django-allauth accounts with a custom user and a private page; a model signal queues a Celery task over Redis that e-mails the author." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>4</strong><span>Django apps</span></li>
+      <li><strong>6</strong><span>models</span></li>
+      <li><strong>773</strong><span>lines of Python</span></li>
+      <li><strong>39</strong><span>templates</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Model the board</h3><p>Ads with category, text, image and file; replies; accepted replies; a custom user with an avatar.</p></li>
+        <li><h3>Accounts</h3><p>Sign-up and sign-in with django-allauth and e-mail confirmation; custom login and sign-up forms.</p></li>
+        <li><h3>Pages</h3><p>Class-based views for the list, categories, search, create, edit and delete, and a private page for replies.</p></li>
+        <li><h3>Notifications</h3><p>Model signals queue Celery tasks (Redis broker) that e-mail the author about new and accepted replies, plus a weekly digest.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 run checked</h3>
+          <p>Run in a copy with Django 4.0.4, a fresh database with test data only and e-mail kept in memory. The project&#x27;s own tests.py files are empty, so the checks are a scenario script.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>manage.py check</td><td>Passes; 4 warnings about the default key type</td></tr><tr><td>Migrations</td><td>Match the models; apply on a clean database</td></tr><tr><td>8 pages and flows</td><td>All work</td></tr><tr><td>Clean database</td><td>Needs the ten categories first; a seed script adds them</td></tr><tr><td>Reply e-mails</td><td>Need Redis and a Celery worker; not run</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>What it does not cover</h3>
+          <p>Access control is basic: the views check that a user is signed in, not that they own the ad. One of two routes that share a path is never reached.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="analysis">
+      <header><div><p class="eyebrow">Re-run in 2026</p><h2 id="analysis">Screens from the 2026 run</h2></div></header>
+      <p>Pages of the app running locally in 2026 on a clean database with test data only.</p>
+      <div class="nbfigs">
+        <figure class="nbfig">
+          <img src="figures/bulletin-board-1.png" alt="Home page with the category menu and a test ad. The game banner is replaced with a plain background." loading="lazy" decoding="async">
+          <figcaption>Home page with the category menu and a test ad. The game banner is replaced with a plain background.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>A 2022 course project, not a production service.</li>
+          <li>A new installation needs the ten ad categories; the 2026 run seeded test categories only.</li>
+          <li>The banner artwork from the game is not shown; the screenshot uses a plain background.</li>
+          <li>The project follows the course brief; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, March 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <span></span>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="news-portal.html"><small>Next →</small>News portal</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">MMORPG bulletin board · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/bulletin-board-1.html">Settings (secrets removed)</option><option value="code/bulletin-board-2.html">Models</option><option value="code/bulletin-board-3.html">Views</option><option value="code/bulletin-board-4.html">URLs</option><option value="code/bulletin-board-5.html">Forms</option><option value="code/bulletin-board-6.html">Signals</option><option value="code/bulletin-board-7.html">Celery tasks</option><option value="code/bulletin-board-8.html">Custom user</option></select>
+      <a href="code/bulletin-board-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="MMORPG bulletin board code" data-src="code/bulletin-board-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

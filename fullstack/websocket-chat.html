@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a browser client chat in rooms in real time through Django Channels?">
+  <title>WebSocket chat · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · April 2022</p>
+        <h1 id="title">WebSocket chat</h1>
+        <p class="sub">Real-time app · Django Channels and REST</p>
+        <p class="lead">Can a browser client chat in rooms in real time through Django Channels?</p>
+        <p class="task"><strong>The task.</strong> A messenger with a JavaScript client and a Django back end: send and receive messages, create, rename and delete group rooms, edit one&#x27;s name and avatar, and see the list of other users. The client talks to a Django REST framework API and to two WebSocket consumers.</p>
+        <div class="key"><span class="key-value">2 clients</span><p>in the same room received a message in real time over WebSocket, and the message was saved to the room history.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/fs-chat-flow.svg" alt="Diagram: an HTML and JavaScript client uses a Django REST framework API backed by SQLite and two WebSocket consumers, one for users and rooms and one for room messages, connected through an in-memory channel layer." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>3</strong><span>models</span></li>
+      <li><strong>352</strong><span>lines of Python</span></li>
+      <li><strong>170</strong><span>lines of JavaScript</span></li>
+      <li><strong>2</strong><span>WebSocket consumers</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>API</h3><p>Django REST framework view sets for rooms and profiles; avatars resized with easy-thumbnails.</p></li>
+        <li><h3>Users and rooms</h3><p>A consumer that creates, renames and deletes users and rooms and broadcasts the updated lists to every client.</p></li>
+        <li><h3>Messages</h3><p>A second consumer that joins a room group, stores each message and sends it to everyone in the room.</p></li>
+        <li><h3>Client</h3><p>One HTML page with plain JavaScript: XHR for the API, two WebSocket connections for live updates.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 run checked</h3>
+          <p>Run in a copy with the versions pinned in requirements.txt (Django 4.0.4, Channels 3.0.4), a fresh database, and Channels&#x27; test communicator for WebSocket.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>manage.py check</td><td>Passes, no issues</td></tr><tr><td>Migrations</td><td>Match the models; apply on a clean database</td></tr><tr><td>REST API</td><td>Lists and creates rooms and profiles</td></tr><tr><td>Users and rooms over WebSocket</td><td>Created and broadcast; duplicates rejected</td></tr><tr><td>Message to a room</td><td>Reached both clients; saved to history</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>What it does not cover</h3>
+          <p>There is no sign-in: the API and the WebSocket consumers serve any client, and CORS allows all origins. It is a local demo of real-time messaging, not a hosted service.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="analysis">
+      <header><div><p class="eyebrow">Re-run in 2026</p><h2 id="analysis">Screens from the 2026 run</h2></div></header>
+      <p>Pages of the app running locally in 2026 on a clean database with test data only.</p>
+      <div class="nbfigs">
+        <figure class="nbfig">
+          <img src="figures/websocket-chat-1.png" alt="The JavaScript client: a test user in a test room, with two messages delivered over WebSocket." loading="lazy" decoding="async">
+          <figcaption>The JavaScript client: a test user in a test room, with two messages delivered over WebSocket.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>The client is hard-wired to 127.0.0.1:8000, and the channel layer keeps state in memory, so this runs as a single local process.</li>
+          <li>The project follows the course brief; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, April 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="news-portal.html"><small>← Previous</small>News portal</a>
+      <a class="all" href="index.html">All projects</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">WebSocket chat · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/websocket-chat-1.html">Settings (secrets removed)</option><option value="code/websocket-chat-2.html">WebSocket consumers</option><option value="code/websocket-chat-3.html">Models</option><option value="code/websocket-chat-4.html">REST views</option><option value="code/websocket-chat-5.html">Routing</option><option value="code/websocket-chat-6.html">ASGI entry point</option><option value="code/websocket-chat-7.html">JavaScript client</option></select>
+      <a href="code/websocket-chat-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="WebSocket chat code" data-src="code/websocket-chat-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

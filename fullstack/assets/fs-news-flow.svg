@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 362" role="img" aria-label="Diagram: browser to Django views to SQLite; becoming an author, creating posts with a daily limit and e-mailing category subscribers; a weekly digest through Celery beat, APScheduler jobs, and logging to console, files and admin e-mail." font-family="system-ui, -apple-system, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#467b70"/></marker></defs>
+<text x="14" y="27" font-size="13" font-weight="700" letter-spacing=".06em" fill="#485f5a">REQUEST</text>
+<rect x="14.0" y="36" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="100.7" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">Browser</text>
+<text x="100.7" y="79" text-anchor="middle" font-size="12.5" fill="#485f5a">lists, search, forms</text>
+<rect x="213.3" y="36" width="173.3" height="58" rx="9" fill="#154d43" stroke="#154d43" stroke-width="1.5"/>
+<text x="300.0" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Django views</text>
+<text x="300.0" y="79" text-anchor="middle" font-size="12.5" fill="#fff">news app, 5 models</text>
+<line x1="189.3" y1="65.0" x2="210.3" y2="65.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<rect x="412.7" y="36" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="499.3" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">SQLite</text>
+<text x="499.3" y="79" text-anchor="middle" font-size="12.5" fill="#485f5a">posts, categories</text>
+<line x1="388.7" y1="65.0" x2="409.7" y2="65.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<text x="14" y="141" font-size="13" font-weight="700" letter-spacing=".06em" fill="#485f5a">PUBLISHING</text>
+<rect x="14.0" y="150" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="100.7" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">Become author</text>
+<text x="100.7" y="193" text-anchor="middle" font-size="12.5" fill="#485f5a">&quot;authors&quot; group</text>
+<rect x="213.3" y="150" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="300.0" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">Create post</text>
+<text x="300.0" y="193" text-anchor="middle" font-size="12.5" fill="#485f5a">max per day</text>
+<line x1="189.3" y1="179.0" x2="210.3" y2="179.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<rect x="412.7" y="150" width="173.3" height="58" rx="9" fill="#fbf1ec" stroke="#b0563a" stroke-width="1.5"/>
+<text x="499.3" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">Subscribers</text>
+<text x="499.3" y="193" text-anchor="middle" font-size="12.5" fill="#485f5a">e-mail per category</text>
+<line x1="388.7" y1="179.0" x2="409.7" y2="179.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<text x="14" y="255" font-size="13" font-weight="700" letter-spacing=".06em" fill="#485f5a">BACKGROUND</text>
+<rect x="14.0" y="264" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="100.7" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">Celery beat</text>
+<text x="100.7" y="307" text-anchor="middle" font-size="12.5" fill="#485f5a">weekly digest, Mon 8:00</text>
+<rect x="213.3" y="264" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="300.0" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">APScheduler</text>
+<text x="300.0" y="307" text-anchor="middle" font-size="12.5" fill="#485f5a">job store, cleanup</text>
+<line x1="189.3" y1="293.0" x2="210.3" y2="293.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<rect x="412.7" y="264" width="173.3" height="58" rx="9" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/>
+<text x="499.3" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#152a29">Logging</text>
+<text x="499.3" y="307" text-anchor="middle" font-size="12.5" fill="#485f5a">console, files, admin mail</text>
+<line x1="388.7" y1="293.0" x2="409.7" y2="293.0" stroke="#467b70" stroke-width="2" marker-end="url(#a)"/>
+<text x="14" y="350" font-size="14" fill="#485f5a">How the portal is wired; e-mail and scheduled jobs need extra services</text>
+</svg>
