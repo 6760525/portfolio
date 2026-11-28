@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Home page objects</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}.note{font:13px system-ui,sans-serif;color:#485f5a;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>Home page objects · pages/base_page.py</h1><p class="note">Source as committed. Passwords, keys and e-mail addresses are replaced with placeholders.</p><div class="highlight"><pre><span></span><span class="c1">#содержит классы для основной страницы</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pages.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">WebPage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pages.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">WebElement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.common.by</span><span class="w"> </span><span class="kn">import</span> <span class="n">By</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Pages</span><span class="p">(</span><span class="n">WebPage</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">web_driver</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">url</span><span class="p">:</span>
+            <span class="n">url</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"MAIN_URL"</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'https://www.ozon.ru/'</span>
+            <span class="c1">#главная страница ozon.ru</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">web_driver</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
+
+    <span class="n">field_search</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[3]/div[1]/form[1]/div[2]/input[1]'</span><span class="p">)</span> <span class="c1">#строка поиска</span>
+    <span class="n">button_search</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[3]/div[1]/form[1]/button[1]'</span><span class="p">)</span> <span class="c1">#кнопка поиска</span>
+    <span class="n">message_search</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/div[3]/div[1]/div[1]/div[1]/div[1]'</span><span class="p">)</span> <span class="c1">#результат поиска</span>
+    <span class="n">catalog</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[2]/div[1]/div[1]/button[1]/span[1]'</span><span class="p">)</span> <span class="c1">#кнопка КАТАЛОГ</span>
+    <span class="n">topfashion</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[1]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Top Fashion</span>
+    <span class="n">premium</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[2]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Premium</span>
+    <span class="n">ozontravel</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[3]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка OzonTravel</span>
+    <span class="n">ozonexpress</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[4]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка OzonExpress</span>
+    <span class="n">ozonschet</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[5]/a[1]'</span><span class="p">)</span> <span class="c1">#Кнопка Ozon Счёт</span>
+    <span class="n">live</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[6]'</span><span class="p">)</span> <span class="c1">#кнопка LIVE</span>
+    <span class="n">actions</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[7]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Акции</span>
+    <span class="n">brends</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[8]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Бренды</span>
+    <span class="n">shops</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[9]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Магазины</span>
+    <span class="n">elektronika</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[10]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Электроника</span>
+    <span class="n">clothers</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[11]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Одежда и обувь</span>
+    <span class="n">childgoods</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/header[1]/div[2]/div[1]/ul[1]/li[12]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Детские товары</span>
+    <span class="n">mine</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[4]/div[1]/div[1]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка входа в личный кабинет</span>
+    <span class="n">orders</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[4]/div[2]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Заказы</span>
+    <span class="n">favorites</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[4]/a[1]'</span><span class="p">)</span> <span class="c1">#кнопка Любимые товары</span>
+    <span class="n">cart</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[4]/a[2]'</span><span class="p">)</span> <span class="c1">#кнопка Корзина</span>
+    <span class="n">city</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/div[1]/div[1]/div[1]/button[1]/span[1]/span[1]'</span><span class="p">)</span> <span class="c1">#кнопка выбора города в левом верхнем углу</span>
+    <span class="n">field_city</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'body/div[20]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/label[1]/div[1]/div[1]/input[1]'</span><span class="p">)</span> <span class="c1">#поле поиска города</span>
+    <span class="n">click_city</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'body/div[20]/div[1]/div[2]/div[1]/div[1]/div[2]/ul[1]/li[1]/a[1]'</span><span class="p">)</span> <span class="c1">#выбор первого города из списка</span>
+    <span class="n">message_city</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/div[1]/div[1]/div[1]/button[1]/span[1]/span[1]'</span><span class="p">)</span> <span class="c1">#название выбранного города</span>
+    <span class="n">smartphone</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="stickyHeader"]/div[2]/div[1]/div[2]/div[1]/div[2]/div[1]/div[2]/div[1]/div[1]/div[1]/div[1]/a[1]/span[1]'</span><span class="p">)</span> <span class="c1">#раздел Смартфоны из каталога</span>
+    <span class="n">sort_list</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/div[3]/div[2]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]'</span><span class="p">)</span> <span class="c1">#список вариантов сортировки товаров</span>
+    <span class="n">cheap_first</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/div[3]/div[2]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]'</span><span class="p">)</span> <span class="c1">#сортировка сначала дешёвые</span>
+    <span class="n">buy</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/div[3]/div[2]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[1]/div[5]/div[1]/div[1]/div[1]/button[1]/span[1]'</span><span class="p">)</span> <span class="c1">#добавить в корзину первый товар из списка</span>
+    <span class="n">delete_in_cart</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="split-Main-0"]/div[2]/div[2]/div[2]/span[2]'</span><span class="p">)</span> <span class="c1">#кнопка удаления товара из корзины</span>
+    <span class="n">delete_goods</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'body/div[11]/div[1]/div[2]/div[1]/div[1]/section[1]/div[3]/div[1]/button[1]/span[1]'</span><span class="p">)</span> <span class="c1">#подтверждение удаления товара</span>
+    <span class="n">link_VK</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/footer[1]/div[1]/div[1]/div[5]/div[2]/a[1]/svg[1]'</span><span class="p">)</span> <span class="c1">#иконка для перехода в группу VK</span>
+    <span class="n">link_facebook</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/footer[1]/div[1]/div[1]/div[5]/div[2]/a[2]/svg[1]'</span><span class="p">)</span> <span class="c1">#иконка для перехода на страницу Facebook</span>
+    <span class="n">link_twitter</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/footer[1]/div[1]/div[1]/div[5]/div[2]/a[3]/svg[1]'</span><span class="p">)</span> <span class="c1">#иконка для перехода на страницу Twitter</span>
+    <span class="n">link_instagram</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/footer[1]/div[1]/div[1]/div[5]/div[2]/a[4]/svg[1]'</span><span class="p">)</span> <span class="c1">#иконка для перехода на страницу Instagram</span>
+    <span class="n">link_telegram</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/footer[1]/div[1]/div[1]/div[5]/div[2]/a[5]/svg[1]'</span><span class="p">)</span> <span class="c1">#иконка для перехода в Telegram</span>
+    <span class="n">button_visually_impaired</span> <span class="o">=</span> <span class="n">WebElement</span><span class="p">(</span><span class="n">xpath</span><span class="o">=</span><span class="s1">'//*[@id="layoutPage"]/div[1]/footer[1]/div[1]/div[1]/div[5]/div[3]/div[1]/button[1]/span[1]'</span><span class="p">)</span> <span class="c1">#кнопка версия для слабовидящих</span>
+</pre></div>
+</body></html>

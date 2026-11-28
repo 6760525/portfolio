@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Home page tests</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}.note{font:13px system-ui,sans-serif;color:#485f5a;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>Home page tests · tests/test_main_page.py</h1><p class="note">Source as committed. Passwords, keys and e-mail addresses are replaced with placeholders.</p><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pages.base_page</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pages</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_search_field_positive</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""1. Тестирование строки поиска. Поиск товара"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">field_search</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="s1">'телевизор'</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">button_search</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">message_search</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_search_field_letters</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""2.Тестирование строки поиска. Несуществующий товар."""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">field_search</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="s1">'фываолдж'</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">button_search</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">message_result</span><span class="o">.</span><span class="n">get_text</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'Простите, по вашему запросу товаров сейчас нет.'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_search_field_numbers</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""3.Тестирование cтроки поиска. Числовой запрос"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">field_search</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="s1">'1234567890987654321'</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">button_search</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">message_result</span><span class="o">.</span><span class="n">get_text</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'Мы ничего не нашли по вашему запросу! Что делать?'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_catalog</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""4.Тестируем кнопку "Каталог".Ожидаем открытие выпадающего меню. Делаем скриншот и сохраняем в файл"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">web_browser</span><span class="o">.</span><span class="n">save_screenshot</span><span class="p">(</span><span class="s1">'IMG/result1.png'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_topfashion</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""5.Тестируем кнопку "TOP Fashion".Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">topfashion</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/highlight/top-fashion/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_topfashion</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""6.Тестируем кнопку "Premium".Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">topfashion</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/highlight/premium/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ozontravel</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""7. Тестируем кнопку "Ozon Travel". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">ozontravel</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/travel/?perehod=ozon_menu_header'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ozonexpress</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""8. Тестируем кнопку "Ozon Express". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">ozonexpress</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/category/supermarket-25000/?miniapp=supermarket'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ozonschet</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""9. Тестируем кнопку "Ozon Счёт". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">ozonschet</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/highlight/keshbek-do-30-dlya-ozon-schet-i-premium-323369/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_live</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""10. Тестируем кнопку "LIVE". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">live</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/live/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_actions</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""11. Тестируем кнопку "Акции". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">actions</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/info/actions/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_brends</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""12. Тестируем кнопку "Бренды". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">brends</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/brand/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_shops</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""13. Тестируем кнопку "Магазины". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">shops</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/seller/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_actions</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""14. Тестируем кнопку "Электроника". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">elektronika</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/category/elektronika-15500/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_clothers</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""15. Тестируем кнопку "Одежда и обувь". Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">clothers</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/info/main-apparel/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_childgoods</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""16. Тестируем кнопку "Детские товары". Ожидаем переход на соответствующую страницу """</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">childgoods</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/category/detskie-tovary-7000/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_mine</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""17. Тестируем кнопку входа в личный кабинет. Ожидаем переход на соответствующую страницу """</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">mine</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/my/main'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_orders</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""18. Тестируем кнопку "Заказы". Ожидаем переход на соответствующую страницу """</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">orders</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/my/orderlist'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_favorites</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""19. Тестируем кнопку "Избранное". Ожидаем переход на соответствующую страницу """</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">favorites</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/my/favorites'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_cart</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""20. Тестируем кнопку "Корзина". Ожидаем переход на соответствующую страницу """</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">cart</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.ozon.ru/cart'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_city</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""21. Тестируем кнопку выбора города. Выбор города из списка"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">city</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">field_city</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="s2">"Саратов"</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">click_city</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">message_city</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_sort_cheap_first</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""22. Тестируем сортировку товаров по возрастанию цены. Длеаем скриншот."""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">catalog</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">smartphone</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">cheap_first</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">web_browser</span><span class="o">.</span><span class="n">save_screenshot</span><span class="p">(</span><span class="s1">'IMG/result2.png'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_buy</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""23. Тестируем добавление товара в корзину"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">field_search</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="s1">'валенки женские'</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">button_search</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">buy</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">cart</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">web_browser</span><span class="o">.</span><span class="n">save_screenshot</span><span class="p">(</span><span class="s1">'IMG/result3.png'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_delete_from_cart</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""24. Тестируем удаление товара из корзины"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">cart</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">delete_in_cart</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">delete_goods</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+
+    <span class="n">web_browser</span><span class="o">.</span><span class="n">save_screenshot</span><span class="p">(</span><span class="s1">'IMG/result4.png'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_scroll_down</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""25.Тестируем прокрутку по вертикали вниз."""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">scroll_footer</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+    <span class="n">web_browser</span><span class="o">.</span><span class="n">save_screenshot</span><span class="p">(</span><span class="s1">'images/result5.png'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_vk</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""26. Тестируем кнопку перехода на страницу в VK. Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">scroll_footer</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">link_VK</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://vk.com/ozon'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_facebook</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""27. Тестируем кнопку перехода на страницу в Facebook. Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">scroll_footer</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">link_facebook</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.facebook.com/ozon.ru'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_twitter</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""28. Тестируем кнопку перехода на страницу в Twitter. Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">scroll_footer</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">link_twitter</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://twitter.com/Ozon_ru/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_instagram</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""29. Тестируем кнопку перехода на страницу в Instagram. Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">scroll_footer</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">link_instagram</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://www.instagram.com/ozonru/'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_telegram</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""30. Тестируем кнопку перехода на страницу в Telegram. Ожидаем переход на соответствующую страницу"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">scroll_footer</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">link_telegram</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="n">page</span><span class="o">.</span><span class="n">get_current_url</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'https://t.me/ozonhq'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_visually_impaired</span><span class="p">(</span><span class="n">web_browser</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""31. Тестируем кнопку перехода на режим для слабовидящих. Делаем скриншот"""</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Pages</span><span class="p">(</span><span class="n">web_browser</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">scroll_footer</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">button_visually_impaired</span><span class="o">.</span><span class="n">click</span><span class="p">()</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+    <span class="n">web_browser</span><span class="o">.</span><span class="n">save_screenshot</span><span class="p">(</span><span class="s1">'images/result6.png'</span><span class="p">)</span>
+</pre></div>
+</body></html>

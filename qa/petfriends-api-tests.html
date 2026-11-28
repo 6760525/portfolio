@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Does a REST API accept what it should and reject what it should not?">
+  <title>API tests for a pet site · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← QA Automation in Python</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · March 2022</p>
+        <h1 id="title">API tests for a pet site</h1>
+        <p class="sub">Course project · pytest and requests</p>
+        <p class="lead">Does a REST API accept what it should and reject what it should not?</p>
+        <p class="task"><strong>The task.</strong> Module 19 of the program: a Python client for the PetFriends training API (get a key, list pets, add, update and delete a pet, set a photo), positive and negative pytest tests for it, Selenium tests of explicit and implicit waits on the same site, and unit tests for a small calculator.</p>
+        <div class="key"><span class="key-value">4 of 4</span><p>calculator unit tests pass in 2026. The PetFriends host now returns HTTP 404, so the 15 API tests and the 5 browser tests cannot run.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/qa-api-tests.svg" alt="Module 19 tests: API with success expected 7, API with error expected 8, Selenium waits 5, calculator unit tests 4. Only the calculator tests can run in 2026; all 4 pass." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>15</strong><span>API tests</span></li>
+      <li><strong>8</strong><span>expect an error</span></li>
+      <li><strong>5</strong><span>Selenium wait tests</span></li>
+      <li><strong>4</strong><span>unit tests pass</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Client</h3><p>A PetFriends class with one method per endpoint, returning the status code and the parsed JSON or text.</p></li>
+        <li><h3>Positive tests</h3><p>Valid key, list of pets, add with and without a photo, update and delete the user&#x27;s own pet.</p></li>
+        <li><h3>Negative tests</h3><p>Wrong e-mail or password, empty credentials, an invalid key, wrong data, a text file and a BMP as the photo.</p></li>
+        <li><h3>Waits and units</h3><p>Selenium tests with explicit and implicit waits on the My pets page, and four calculator unit tests.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>Run in a copy with pytest 7.1.1 and the versions in the final project&#x27;s requirements.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>pytest --collect-only</td><td>18 collected: 14 API tests and 4 unit tests</td></tr><tr><td>Calculator unit tests</td><td>4 of 4 pass (the same in qap_19.2.3)</td></tr><tr><td>PetFriends host</td><td>HTTP 404: the API and browser tests cannot run</td></tr><tr><td>Duplicate test names</td><td>test_failed_get_api_key_for_invalid_user, twice</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>One negative test hides another</h3>
+          <p>Two tests are named test_failed_get_api_key_for_invalid_user, one with a made-up e-mail and one with empty credentials. Only the second runs, so 15 written API tests give 14 checks.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>A delete check that cannot fail</h3>
+          <p>After deleting a pet, the test asserts that its id is not among the response&#x27;s values. Those values are lists of pets, not ids, so the assertion passes even if the pet is still there. The update and set-photo tests also rely on a pet created by an earlier test, and the browser tests load ChromeDriver from a fixed local path.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>The site under test was a course training stand that no longer exists, so the API results cannot be reproduced.</li>
+          <li>The API description and the calculator come from the course; the client, the tests and the conclusions are mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, QA Automation in Python program, SkillFactory, March 2022.</p>
+        <p>"View source code" shows the main files as committed, and notebooks as their code cells. Passwords and e-mail addresses are replaced with placeholders, and the bot's settings file is not shown.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="ozon-ui-tests.html"><small>← Previous</small>UI tests for an online store</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="currency-bot.html"><small>Next →</small>Currency converter bot</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">API tests for a pet site · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/petfriends-api-tests-1.html">API client</option><option value="code/petfriends-api-tests-2.html">Test settings (secrets removed)</option><option value="code/petfriends-api-tests-3.html">API tests</option><option value="code/petfriends-api-tests-4.html">Selenium waits (login removed)</option><option value="code/petfriends-api-tests-5.html">Calculator</option><option value="code/petfriends-api-tests-6.html">Calculator tests</option></select>
+      <a href="code/petfriends-api-tests-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="API tests for a pet site code" data-src="code/petfriends-api-tests-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

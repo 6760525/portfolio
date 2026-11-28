@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" role="img" aria-label="Module 19 tests: API with success expected 7, API with error expected 8, Selenium waits 5, calculator unit tests 4. Only the calculator tests can run in 2026; all 4 pass." font-family="system-ui, -apple-system, sans-serif">
+<text x="218" y="33" text-anchor="end" font-size="17" fill="#152a29">API, success expected</text>
+<rect x="230" y="12" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="12" width="239.8" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">7</text>
+<text x="230" y="60" font-size="15" fill="#485f5a">Cannot run: the API host returns 404</text>
+<text x="218" y="91" text-anchor="end" font-size="17" fill="#152a29">API, error expected</text>
+<rect x="230" y="70" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="70" width="274.0" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="91" font-size="17" font-weight="650" fill="#152a29">8</text>
+<text x="230" y="118" font-size="15" fill="#485f5a">Cannot run: the API host returns 404</text>
+<text x="218" y="149" text-anchor="end" font-size="17" fill="#152a29">Selenium waits</text>
+<rect x="230" y="128" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="128" width="171.2" height="30" rx="4" fill="#467b70"/>
+<text x="409.2" y="149" font-size="17" font-weight="650" fill="#152a29">5</text>
+<text x="230" y="176" font-size="15" fill="#485f5a">Cannot run: same site</text>
+<text x="218" y="207" text-anchor="end" font-size="17" fill="#152a29">Calculator unit tests</text>
+<rect x="230" y="186" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="186" width="137.0" height="30" rx="4" fill="#154d43"/>
+<text x="375.0" y="207" font-size="17" font-weight="650" fill="#152a29">4</text>
+<text x="230" y="234" font-size="15" fill="#485f5a">All 4 pass in 2026</text>
+<text x="12" y="264" font-size="15" fill="#485f5a">Tests in the module 19 project, as written. One API test name is defined twice.</text>
+</svg>

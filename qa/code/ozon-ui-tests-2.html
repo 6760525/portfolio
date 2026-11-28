@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Base page</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}.note{font:13px system-ui,sans-serif;color:#485f5a;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>Base page · pages/base.py</h1><p class="note">Source as committed. Passwords, keys and e-mail addresses are replaced with placeholders.</p><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">termcolor</span><span class="w"> </span><span class="kn">import</span> <span class="n">colored</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.common.by</span><span class="w"> </span><span class="kn">import</span> <span class="n">By</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.support.ui</span><span class="w"> </span><span class="kn">import</span> <span class="n">WebDriverWait</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.support</span><span class="w"> </span><span class="kn">import</span> <span class="n">expected_conditions</span> <span class="k">as</span> <span class="n">EC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">selenium.webdriver.common.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">Keys</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">WebPage</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+    <span class="n">_web_driver</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">web_driver</span><span class="p">,</span> <span class="n">url</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span> <span class="o">=</span> <span class="n">web_driver</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'_'</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="fm">__getattribute__</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">_set_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">super</span><span class="p">(</span><span class="n">WebPage</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattribute__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="n">attr</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__getattribute__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">item</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'_'</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">attr</span><span class="p">):</span>
+            <span class="n">attr</span><span class="o">.</span><span class="n">_web_driver</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span>
+            <span class="n">attr</span><span class="o">.</span><span class="n">_page</span> <span class="o">=</span> <span class="bp">self</span>
+
+        <span class="k">return</span> <span class="n">attr</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wait_page_loaded</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">go_back</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">back</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wait_page_loaded</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">refresh</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wait_page_loaded</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">screenshot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_name</span><span class="o">=</span><span class="s1">'screenshot.png'</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">save_screenshot</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">scroll_footer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">find_element_by_tag_name</span><span class="p">(</span><span class="s1">'body'</span><span class="p">)</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">Keys</span><span class="o">.</span><span class="n">END</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">scroll_down</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Прокрутить вниз """</span>
+
+        <span class="k">if</span> <span class="n">offset</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">execute_script</span><span class="p">(</span><span class="s1">'window.scrollTo(0, </span><span class="si">{0}</span><span class="s1">);'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">offset</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">execute_script</span><span class="p">(</span><span class="s1">'window.scrollTo(0, document.body.scrollHeight);'</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">scroll_up</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Прокрутить вверх """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">find_element_by_tag_name</span><span class="p">(</span><span class="s1">'head'</span><span class="p">)</span><span class="o">.</span><span class="n">send_keys</span><span class="p">(</span><span class="n">Keys</span><span class="o">.</span><span class="n">UP</span><span class="p">)</span>
+
+        <span class="c1"># if offset:</span>
+        <span class="c1">#     self._web_driver.execute_script('window.scrollTo(0, -{0});'.format(offset))</span>
+        <span class="c1"># else:</span>
+        <span class="c1">#     self._web_driver.execute_script('window.scrollTo(0, -document.body.scrollHeight);')</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">switch_to_iframe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">iframe</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Переключение на iframe по имени. """</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">switch_to</span><span class="o">.</span><span class="n">frame</span><span class="p">(</span><span class="n">iframe</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">switch_out_iframe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">switch_to</span><span class="o">.</span><span class="n">default_content</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_current_url</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Получить URL. """</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">current_url</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_page_source</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Возвращает текст текущей страницы. """</span>
+
+        <span class="n">source</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">page_source</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">colored</span><span class="p">(</span><span class="s1">'Can not get page source'</span><span class="p">,</span> <span class="s1">'red'</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">source</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_js_errors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ignore_list</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">""" Проверяет JS ошибки на странице. """</span>
+
+        <span class="n">ignore_list</span> <span class="o">=</span> <span class="n">ignore_list</span> <span class="ow">or</span> <span class="p">[]</span>
+
+        <span class="n">logs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">get_log</span><span class="p">(</span><span class="s1">'browser'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">log_message</span> <span class="ow">in</span> <span class="n">logs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">log_message</span><span class="p">[</span><span class="s1">'level'</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'WARNING'</span><span class="p">:</span>
+                <span class="n">ignore</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">ignore_list</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">log_message</span><span class="p">[</span><span class="s1">'message'</span><span class="p">]:</span>
+                        <span class="n">ignore</span> <span class="o">=</span> <span class="kc">True</span>
+                        <span class="k">break</span>
+
+                <span class="k">assert</span> <span class="n">ignore</span><span class="p">,</span> <span class="s1">'JS error "</span><span class="si">{0}</span><span class="s1">" on the page!'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">log_message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">wait_page_loaded</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">check_js_complete</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                         <span class="n">check_page_changes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">check_images</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                         <span class="n">wait_for_element</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                         <span class="n">wait_for_xpath_to_disappear</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span>
+                         <span class="n">sleep_time</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+
+        <span class="n">page_loaded</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">double_check</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">if</span> <span class="n">sleep_time</span><span class="p">:</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">sleep_time</span><span class="p">)</span>
+
+        <span class="n">source</span> <span class="o">=</span> <span class="s1">''</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">page_source</span>
+        <span class="k">except</span><span class="p">:</span>
+            <span class="k">pass</span>
+
+        <span class="k">while</span> <span class="ow">not</span> <span class="n">page_loaded</span><span class="p">:</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+
+            <span class="k">if</span> <span class="n">check_js_complete</span><span class="p">:</span>
+                <span class="c1"># Scroll down and wait when page will be loaded:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">execute_script</span><span class="p">(</span><span class="s1">'window.scrollTo(0, document.body.scrollHeight);'</span><span class="p">)</span>
+                    <span class="n">page_loaded</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">execute_script</span><span class="p">(</span><span class="s2">"return document.readyState == 'complete';"</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+            <span class="k">if</span> <span class="n">page_loaded</span> <span class="ow">and</span> <span class="n">check_page_changes</span><span class="p">:</span>
+                <span class="n">new_source</span> <span class="o">=</span> <span class="s1">''</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">new_source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">page_source</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="k">pass</span>
+
+                <span class="n">page_loaded</span> <span class="o">=</span> <span class="n">new_source</span> <span class="o">==</span> <span class="n">source</span>
+                <span class="n">source</span> <span class="o">=</span> <span class="n">new_source</span>
+
+            <span class="k">if</span> <span class="n">page_loaded</span> <span class="ow">and</span> <span class="n">wait_for_xpath_to_disappear</span><span class="p">:</span>
+                <span class="n">bad_element</span> <span class="o">=</span> <span class="kc">None</span>
+
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">bad_element</span> <span class="o">=</span> <span class="n">WebDriverWait</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">until</span><span class="p">(</span>
+                        <span class="n">EC</span><span class="o">.</span><span class="n">presence_of_element_located</span><span class="p">((</span><span class="n">By</span><span class="o">.</span><span class="n">XPATH</span><span class="p">,</span> <span class="n">wait_for_xpath_to_disappear</span><span class="p">))</span>
+                    <span class="p">)</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="k">pass</span>  <span class="c1"># Ignore timeout errors</span>
+
+                <span class="n">page_loaded</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">bad_element</span>
+
+            <span class="k">if</span> <span class="n">page_loaded</span> <span class="ow">and</span> <span class="n">wait_for_element</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">page_loaded</span> <span class="o">=</span> <span class="n">WebDriverWait</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">until</span><span class="p">(</span>
+                        <span class="n">EC</span><span class="o">.</span><span class="n">element_to_be_clickable</span><span class="p">(</span><span class="n">wait_for_element</span><span class="o">.</span><span class="n">_locator</span><span class="p">)</span>
+                    <span class="p">)</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="k">pass</span>  <span class="c1"># Ignore timeout errors</span>
+
+            <span class="k">assert</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">timeout</span><span class="p">,</span> <span class="s1">'The page loaded more than </span><span class="si">{0}</span><span class="s1"> seconds!'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timeout</span><span class="p">)</span>
+
+            <span class="c1"># Check two times that page completely loaded:</span>
+            <span class="k">if</span> <span class="n">page_loaded</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">double_check</span><span class="p">:</span>
+                <span class="n">page_loaded</span> <span class="o">=</span> <span class="kc">False</span>
+                <span class="n">double_check</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="c1"># Go up:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_web_driver</span><span class="o">.</span><span class="n">execute_script</span><span class="p">(</span><span class="s1">'window.scrollTo(document.body.scrollHeight, 0);'</span><span class="p">)</span>
+</pre></div>
+</body></html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>API tests</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}.note{font:13px system-ui,sans-serif;color:#485f5a;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>API tests · module-19/pytest_first_test/tests/test_pet_friends.py</h1><p class="note">Source as committed. Passwords, keys and e-mail addresses are replaced with placeholders.</p><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">api</span><span class="w"> </span><span class="kn">import</span> <span class="n">PetFriends</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span>
+
+<span class="n">pf</span> <span class="o">=</span> <span class="n">PetFriends</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_get_api_key_for_valid_user</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="n">valid_password</span><span class="p">):</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+    <span class="k">assert</span> <span class="s1">'key'</span> <span class="ow">in</span> <span class="n">result</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_get_all_pets_with_valid_key</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_list_of_pets</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="nb">filter</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'pets'</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_add_new_pet_with_valid_data</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'The Holiday Armadillo'</span><span class="p">,</span> <span class="n">animal_type</span><span class="o">=</span><span class="s1">'armadillo'</span><span class="p">,</span>
+                                     <span class="n">age</span><span class="o">=</span><span class="s1">'1'</span><span class="p">,</span> <span class="n">pet_photo</span><span class="o">=</span><span class="s1">'images/armadillo.jpg'</span><span class="p">):</span>
+    <span class="c1"># Получаем полный путь изображения питомца и сохраняем в переменную pet_photo</span>
+    <span class="n">pet_photo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="n">pet_photo</span><span class="p">)</span>
+
+    <span class="c1"># Запрашиваем ключ api и сохраняем в переменую auth_key</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+
+    <span class="c1"># Добавляем питомца</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">add_new_pet</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">animal_type</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">pet_photo</span><span class="p">)</span>
+
+    <span class="c1"># Сверяем полученный ответ с ожидаемым результатом</span>
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_successful_delete_self_pet</span><span class="p">():</span>
+    <span class="c1"># Получаем ключ auth_key и запрашиваем список своих питомцев</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">my_pets</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_list_of_pets</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="s2">"my_pets"</span><span class="p">)</span>
+
+    <span class="c1"># Проверяем - если список своих питомцев пустой, то добавляем нового и опять запрашиваем список своих питомцев</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">my_pets</span><span class="p">[</span><span class="s1">'pets'</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">pf</span><span class="o">.</span><span class="n">add_new_pet</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="s2">"Игорь"</span><span class="p">,</span> <span class="s2">"iguana"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"images/iguana.jpg"</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">my_pets</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_list_of_pets</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="s2">"my_pets"</span><span class="p">)</span>
+
+    <span class="c1"># Берём id первого питомца из списка и отправляем запрос на удаление</span>
+    <span class="n">pet_id</span> <span class="o">=</span> <span class="n">my_pets</span><span class="p">[</span><span class="s1">'pets'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'id'</span><span class="p">]</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">delete_pet</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">pet_id</span><span class="p">)</span>
+
+    <span class="c1"># Ещё раз запрашиваем список своих питомцев</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">my_pets</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_list_of_pets</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="s2">"my_pets"</span><span class="p">)</span>
+
+    <span class="c1"># Проверяем что статус ответа равен 200 и в списке питомцев нет id удалённого питомца</span>
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+    <span class="k">assert</span> <span class="n">pet_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">my_pets</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_successful_update_self_pet_info</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Рождественский Броненосец'</span><span class="p">,</span> <span class="n">animal_type</span><span class="o">=</span><span class="s1">'armadillo'</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="c1"># Получаем ключ auth_key и список своих питомцев</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">my_pets</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_list_of_pets</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="s2">"my_pets"</span><span class="p">)</span>
+
+    <span class="c1"># Еслди список не пустой, то пробуем обновить его имя, тип и возраст</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">my_pets</span><span class="p">[</span><span class="s1">'pets'</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">update_pet_info</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">my_pets</span><span class="p">[</span><span class="s1">'pets'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">name</span><span class="p">,</span> <span class="n">animal_type</span><span class="p">,</span> <span class="n">age</span><span class="p">)</span>
+
+        <span class="c1"># Проверяем что статус ответа = 200 и имя питомца соответствует заданному</span>
+        <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+        <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># если спиок питомцев пустой, то выкидываем исключение с текстом об отсутствии своих питомцев</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"There is no my pets"</span><span class="p">)</span>
+
+
+<span class="sd">"""</span>
+<span class="sd">19.7.2</span>
+<span class="sd">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed_get_api_key_for_invalid_user</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s2">"&lt;removed&gt;"</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">"&lt;removed&gt;"</span><span class="p">):</span>
+    <span class="c1"># 1. invalid e-mail</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">403</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed_get_api_key_for_invalid_password</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">"&lt;removed&gt;"</span><span class="p">):</span>
+    <span class="c1"># 2. invalid password</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">403</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed_get_api_key_for_invalid_user</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+    <span class="c1"># 3. empty email</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">403</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed_get_api_key_for_valid_user</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+    <span class="c1"># 4. empty  password</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">403</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed_get_all_pets_with_invalid_key</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="s1">''</span><span class="p">):</span>
+    <span class="c1"># 5. invalid key</span>
+    <span class="n">auth_key</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"key"</span><span class="p">:</span> <span class="s2">"ea738148a1f19838e1c5d1413877f3691a3731380e733e877b0ae720"</span><span class="p">}</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_list_of_pets</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="nb">filter</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">403</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed_add_new_pet_with_wrong_data</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Test name'</span><span class="p">,</span>
+                                            <span class="n">animal_type</span><span class="o">=</span><span class="s1">'test type'</span><span class="p">,</span>
+                                            <span class="n">age</span><span class="o">=</span><span class="s1">'-10'</span><span class="p">,</span>
+                                            <span class="n">pet_photo</span><span class="o">=</span><span class="s1">'images/iguana.jpg'</span><span class="p">):</span>
+    <span class="c1"># 6. invalid data add</span>
+    <span class="n">pet_photo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="n">pet_photo</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">add_new_pet</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">animal_type</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">pet_photo</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'age'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-10'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed__add_new_pet_with_wrong_file</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Кенга'</span><span class="p">,</span> <span class="n">animal_type</span><span class="o">=</span><span class="s1">'валлаби'</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="s1">'0'</span><span class="p">,</span>
+                                             <span class="n">pet_photo</span><span class="o">=</span><span class="s1">'images/wallaby.txt'</span><span class="p">):</span>
+    <span class="c1"># 7. Wrong file type</span>
+    <span class="n">pet_photo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="n">pet_photo</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">add_new_pet</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">animal_type</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">pet_photo</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">500</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_failed_add_new_pet_with_wrong_image</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Кенга'</span><span class="p">,</span> <span class="n">animal_type</span><span class="o">=</span><span class="s1">'валлаби'</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="s1">'0'</span><span class="p">,</span>
+                                             <span class="n">pet_photo</span><span class="o">=</span><span class="s1">'images/wallaby.bmp'</span><span class="p">):</span>
+    <span class="c1"># 8. Wrong image file type</span>
+    <span class="n">pet_photo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="n">pet_photo</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">add_new_pet</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">animal_type</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">pet_photo</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_successful_create_pet_simple</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Игемон'</span><span class="p">,</span> <span class="n">animal_type</span><span class="o">=</span><span class="s1">'игуана'</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="s1">'99'</span><span class="p">):</span>
+    <span class="c1"># 9. Wrong image file type</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">create_pet_simple</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">animal_type</span><span class="p">,</span> <span class="n">age</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_successful_set_photo</span><span class="p">(</span><span class="n">pet_photo</span><span class="o">=</span><span class="s1">'images/iguana.jpg'</span><span class="p">):</span>
+    <span class="c1"># 10. Update image</span>
+    <span class="n">pet_photo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="n">pet_photo</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">auth_key</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_api_key</span><span class="p">(</span><span class="n">valid_email</span><span class="p">,</span> <span class="n">valid_password</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">my_pets</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">get_list_of_pets</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="s2">"my_pets"</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">set_photo</span><span class="p">(</span><span class="n">auth_key</span><span class="p">,</span> <span class="n">my_pets</span><span class="p">[</span><span class="s1">'pets'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">pet_photo</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="n">status</span> <span class="o">==</span> <span class="mi">200</span>
+</pre></div>
+</body></html>

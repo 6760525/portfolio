@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" role="img" aria-label="UI tests by what they check: URL after a click 30, another assertion 4, no assertion 6." font-family="system-ui, -apple-system, sans-serif">
+<text x="188" y="33" text-anchor="end" font-size="17" fill="#152a29">URL after a click</text>
+<rect x="200" y="12" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="12" width="228.0" height="30" rx="4" fill="#154d43"/>
+<text x="436.0" y="33" font-size="17" font-weight="650" fill="#152a29">30</text>
+<text x="200" y="60" font-size="15" fill="#485f5a">Navigation: menu, header, footer, social links</text>
+<text x="188" y="91" text-anchor="end" font-size="17" fill="#152a29">Another assertion</text>
+<rect x="200" y="70" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="70" width="30.4" height="30" rx="4" fill="#467b70"/>
+<text x="238.4" y="91" font-size="17" font-weight="650" fill="#152a29">4</text>
+<text x="200" y="118" font-size="15" fill="#485f5a">Search results and the chosen city</text>
+<text x="188" y="149" text-anchor="end" font-size="17" fill="#152a29">No assertion</text>
+<rect x="200" y="128" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="128" width="45.6" height="30" rx="4" fill="#467b70"/>
+<text x="253.6" y="149" font-size="17" font-weight="650" fill="#152a29">6</text>
+<text x="200" y="176" font-size="15" fill="#485f5a">Catalog, sorting, cart, scrolling, accessibility mode</text>
+<text x="12" y="206" font-size="15" fill="#485f5a">40 UI tests written for ozon.ru, by what they check. 2 are overwritten, so 38 run.</text>
+</svg>

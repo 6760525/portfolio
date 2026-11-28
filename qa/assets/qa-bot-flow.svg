@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-label="Diagram: a Telegram message goes to app.py, which parses it, then to extensions.py, which checks the currencies and amount and asks exchangeratesapi.io for the latest rates; errors are sent back to the chat." font-family="system-ui, -apple-system, sans-serif">
+<rect x="20" y="40" width="130" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="85" y="72" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">Telegram chat</text><text x="85" y="94" text-anchor="middle" font-size="13" fill="#485f5a">&quot;usd eur 110&quot;</text>
+<rect x="170" y="40" width="130" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="235" y="72" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">app.py</text><text x="235" y="94" text-anchor="middle" font-size="13" fill="#485f5a">commands, parsing</text>
+<rect x="320" y="40" width="130" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="385" y="72" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">extensions.py</text><text x="385" y="94" text-anchor="middle" font-size="13" fill="#485f5a">checks, conversion</text>
+<rect x="470" y="40" width="130" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="535" y="72" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">Rates API</text><text x="535" y="94" text-anchor="middle" font-size="13" fill="#485f5a">exchangeratesapi.io</text>
+<path d="M150 77h18" stroke="#152a29" stroke-width="2" fill="none"/><path d="M168 72l7 5-7 5z" fill="#152a29"/>
+<path d="M300 77h18" stroke="#152a29" stroke-width="2" fill="none"/><path d="M318 72l7 5-7 5z" fill="#152a29"/>
+<path d="M450 77h18" stroke="#152a29" stroke-width="2" fill="none"/><path d="M468 72l7 5-7 5z" fill="#152a29"/>
+<text x="20" y="150" font-size="14" fill="#485f5a">Errors go back to the chat: unknown currency, same currency,</text><text x="20" y="170" font-size="14" fill="#485f5a">wrong amount, wrong number of words.</text>
+</svg>

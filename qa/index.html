@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browser and API test suites, and the Python behind them.">
+  <title>QA Automation in Python · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="carousel.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <a class="back" href="../index.html#projects">← All programs</a>
+    <section class="program-hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">SkillFactory · 2021–2022</p>
+        <h1 id="title">QA Automation in Python</h1>
+        <p>SkillFactory&#x27;s QA automation program, taken in 2021–2022, shown as a record of that work. The sites the test suites were written for have changed or closed since, so in 2026 the tests were collected and the parts that do not need those sites were run; each page says what could and could not be checked.</p>
+      </div>
+      <img src="assets/cover-program.svg" alt="" width="320" height="108">
+    </section>
+    <section class="band projects-band" id="projects" aria-labelledby="projects-title">
+      <header><div><p class="eyebrow">4 projects</p><h2 id="projects-title">Projects</h2></div></header>
+      <div id="program-viewport" class="program-viewport"><div id="program-rail" class="rail" aria-label="QA Automation in Python projects"><a class="tile" href="ozon-ui-tests.html"><img class="program-cover" src="assets/cover-ozon-ui-tests.svg" alt="" width="320" height="108" decoding="async"><span class="eyebrow kind">Final project</span><h3>UI tests for an online store</h3><p>40 browser tests for the ozon.ru home and kids pages, written with page objects.</p><span class="foot">March 2022 <span aria-hidden="true">→</span></span></a><a class="tile" href="petfriends-api-tests.html"><img class="program-cover" src="assets/cover-petfriends-api-tests.svg" alt="" width="320" height="108" decoding="async"><span class="eyebrow kind">Course project</span><h3>API tests for a pet site</h3><p>A small API client and 15 tests for the PetFriends training site, plus Selenium waits and unit tests.</p><span class="foot">March 2022 <span aria-hidden="true">→</span></span></a><a class="tile" href="currency-bot.html"><img class="program-cover" src="assets/cover-currency-bot.svg" alt="" width="320" height="108" decoding="async"><span class="eyebrow kind">Course project</span><h3>Currency converter bot</h3><p>A Telegram bot that converts between currencies with live rates and explains input errors.</p><span class="foot">January 2022 <span aria-hidden="true">→</span></span></a><a class="tile" href="python-exercises.html"><img class="program-cover" src="assets/cover-python-exercises.svg" alt="" width="320" height="108" decoding="async"><span class="eyebrow kind">Practice assignments</span><h3>Python exercises</h3><p>Three small programs from the Python part: deposits, ticket prices, sorting and binary search.</p><span class="foot">January 2022 <span aria-hidden="true">→</span></span></a></div></div>
+      <div class="carousel-controls carousel-pager" hidden role="group" aria-label="Project navigation"><button type="button" class="carousel-arrow" id="prev-program" aria-label="Previous project"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><div class="program-dots" id="program-dots" role="group" aria-label="Go to a project"></div><button type="button" class="carousel-arrow" id="next-program" aria-label="Next project"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div><button type="button" id="carousel-motion" class="carousel-motion" hidden aria-controls="program-rail" aria-pressed="false">Carousel animation<span aria-hidden="true"></span></button><p class="legend carousel-hint">Select a card to read the case. Arrows, dots or a swipe stop the automatic scrolling.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <script>(()=>{
+const viewport=document.getElementById("program-viewport"),rail=document.getElementById("program-rail"),originals=Array.from(rail.querySelectorAll("a.tile"));
+if(originals.length<2)return;
+const controls=document.querySelector(".carousel-controls"),prev=document.getElementById("prev-program"),next=document.getElementById("next-program"),dotsRoot=document.getElementById("program-dots"),motionButton=document.getElementById("carousel-motion"),motionState=motionButton.querySelector("span"),force=new URLSearchParams(location.search).get("motion")==="on",reduced=matchMedia("(prefers-reduced-motion: reduce)"),mobile=matchMedia("(max-width: 680px)");
+const motionKey="portfolio.carousel.motion";
+let motionChoice=null;
+try{const saved=localStorage.getItem(motionKey);if(saved==="on"||saved==="off")motionChoice=saved;}catch{}
+if(force)motionChoice="on";
+const motionEnabled=()=>motionChoice===null?!reduced.matches:motionChoice==="on";
+function applyMotion(){
+ const enabled=motionEnabled();
+ viewport.classList.toggle("force-motion",motionChoice==="on");
+ viewport.classList.toggle("motion-off",!enabled);
+ motionButton.setAttribute("aria-pressed",String(enabled));
+ motionState.textContent=enabled?": On":": Off";
+}
+motionButton.addEventListener("click",()=>{
+ motionChoice=motionEnabled()?"off":"on";
+ try{localStorage.setItem(motionKey,motionChoice);}catch{}
+ applyMotion();
+});
+reduced.addEventListener?.("change",applyMotion);
+const n=originals.length;let pos=0,busy=false,queued=0,jump=null,paused=false,touch=null,swiped=false,hover=false,focused=false;
+const mod=i=>(i+n)%n,offset=i=>mobile.matches?10-(i+2)*80:-(i+1)*100/3;
+function copy(i){const c=originals[mod(i)].cloneNode(true);c.setAttribute("aria-hidden","true");c.tabIndex=-1;return c;}
+rail.prepend(copy(-2),copy(-1));rail.append(copy(n),copy(n+1));
+const slides=Array.from(rail.children);
+const dots=originals.map((card,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="program-dot";dot.setAttribute("aria-label","Show "+card.querySelector("h3").textContent.trim());dot.addEventListener("click",()=>{stop();go(i);});dotsRoot.append(dot);return dot;});
+function render(instant=false){
+ if(instant)rail.classList.add("no-motion");
+ rail.style.setProperty("--drum-offset",offset(pos)+"%");
+ slides.forEach((card,k)=>card.classList.toggle("is-center",k===pos+2));
+ originals.forEach((card,i)=>{card.tabIndex=[mod(pos-1),mod(pos),mod(pos+1)].includes(i)?0:-1;});
+ dots.forEach((dot,i)=>dot.setAttribute("aria-current",i===mod(pos)?"true":"false"));
+ if(instant){void rail.offsetWidth;rail.classList.remove("no-motion");}
+}
+function step(delta,manual=false){
+ if(busy){if(manual){queued=delta;jump=null;}return;}
+ const from=pos;pos+=delta;
+ if(!motionEnabled()){render(true);normalize();return;}
+ busy=true;
+ const to=offset(pos),start=offset(from),travel=Math.abs(to-start);
+ [["--from",start],["--past",to-delta*travel*.195],["--back",to+delta*travel*.092],["--settle",to-delta*travel*.038],["--last",to+delta*travel*.014]].forEach(([k,v])=>rail.style.setProperty(k,v+"%"));
+ render();rail.classList.remove("pushing");void rail.offsetWidth;rail.classList.add("pushing");
+ setTimeout(normalize,970);
+}
+function normalize(){
+ rail.classList.remove("pushing");
+ if(pos<0||pos>=n)pos=mod(pos);
+ busy=false;render(true);
+ if(jump!==null){const t=jump;jump=null;queued=0;go(t);}else if(queued){const q=queued;queued=0;step(q,true);}
+}
+function stop(){paused=true;}
+function go(i){if(busy){jump=i;queued=0;return;}const dist=mod(i-mod(pos));if(dist===1||dist===n-1)step(dist===1?1:-1,true);else if(dist){pos=i;render(true);}}
+viewport.classList.add("is-drum");applyMotion();controls.hidden=false;motionButton.hidden=false;
+viewport.addEventListener("mouseenter",()=>{hover=true;});viewport.addEventListener("mouseleave",()=>{hover=false;});
+viewport.addEventListener("focusin",()=>{focused=true;});viewport.addEventListener("focusout",e=>{focused=viewport.contains(e.relatedTarget);});
+mobile.addEventListener?.("change",()=>{if(!busy)render(true);});
+render(true);
+prev.addEventListener("click",()=>{stop();step(-1,true);});next.addEventListener("click",()=>{stop();step(1,true);});
+slides.forEach(card=>card.addEventListener("click",e=>{if(swiped)e.preventDefault();}));
+rail.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();stop();step(e.key==="ArrowRight"?1:-1,true);originals[mod(pos)].focus({preventScroll:true});});
+viewport.addEventListener("touchstart",e=>{if(e.touches.length===1){touch=[e.touches[0].clientX,e.touches[0].clientY];swiped=false;}},{passive:true});
+viewport.addEventListener("touchend",e=>{if(!touch||!e.changedTouches.length)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)){swiped=true;stop();step(dx<0?1:-1,true);setTimeout(()=>{swiped=false;},320);}},{passive:true});
+setInterval(()=>{if(!paused&&!hover&&!focused&&!document.hidden)step(1);},3000);
+})();</script>
+</body>
+</html>

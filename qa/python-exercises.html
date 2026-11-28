@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Do small input-driven programs handle both normal and wrong input?">
+  <title>Python exercises · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← QA Automation in Python</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · January 2022</p>
+        <h1 id="title">Python exercises</h1>
+        <p class="sub">Practice assignments · Python basics</p>
+        <p class="lead">Do small input-driven programs handle both normal and wrong input?</p>
+        <p class="task"><strong>The task.</strong> Three assignments from the Python modules that come before testing: find the best deposit among four banks (12.7.3), price event tickets by age with a group discount and input checks (13.8.19), and sort a list of numbers and find a position with a recursive binary search (17.9.1).</p>
+        <div class="key"><span class="key-value">6 of 6</span><p>scripted runs give the expected answers, including the re-prompts for a negative age and an age typed as text.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/qa-tickets.svg" alt="Ticket price by age: under 18 free, 18 to 24 990 roubles, 25 and older 1,390 roubles; more than 3 tickets get 10% off." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>3</strong><span>programs</span></li>
+      <li><strong>4</strong><span>banks compared</span></li>
+      <li><strong>3</strong><span>age bands</span></li>
+      <li><strong>6</strong><span>scripted runs</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Deposits</h3><p>A dictionary of four banks&#x27; rates; the year&#x27;s interest on the entered sum for each, and the largest.</p></li>
+        <li><h3>Tickets</h3><p>Ask how many tickets, then each visitor&#x27;s age until it is a non-negative number; free under 18, 990 to 24, 1,390 from 25; 10% off over 3 tickets.</p></li>
+        <li><h3>Search</h3><p>Parse a list of numbers, bubble-sort it, then find by recursive binary search the last element below the entered number.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>The code cells were run with scripted answers to input().</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+            <tbody><tr><td>Deposit of 10,000</td><td>590 (the bank with 5.9%)</td></tr><tr><td>4 tickets, ages 10, 20, &quot;abc&quot;, 30, 40</td><td>Asks again after &quot;abc&quot;; 3,393 roubles after 10% off</td></tr><tr><td>2 tickets, ages −5, 17, 25</td><td>Asks again after −5; 1,390 roubles</td></tr><tr><td>List 5 3 8 1, number 4</td><td>Position 1 (value 3)</td></tr><tr><td>Same list, number 0</td><td>Not found</td></tr><tr><td>Same list, number 9</td><td>Position 3 (value 8)</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Small rough edges</h3>
+          <p>The deposit program truncates the interest to whole roubles. The ticket program checks every age but not the number of tickets, so zero or a negative count gives a total of 0.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>Short practice assignments, shown as part of the program record rather than as projects.</li>
+          <li>The tasks come from the course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, QA Automation in Python program, SkillFactory, January 2022.</p>
+        <p>"View source code" shows the main files as committed, and notebooks as their code cells. Passwords and e-mail addresses are replaced with placeholders, and the bot's settings file is not shown.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="currency-bot.html"><small>← Previous</small>Currency converter bot</a>
+      <a class="all" href="index.html">All projects</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Python exercises · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/python-exercises-1.html">Deposits, 12.7.3</option><option value="code/python-exercises-2.html">Tickets, 13.8.19</option><option value="code/python-exercises-3.html">Sorting and search, 17.9.1</option></select>
+      <a href="code/python-exercises-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Python exercises code" data-src="code/python-exercises-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

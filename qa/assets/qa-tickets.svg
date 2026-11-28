@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img" aria-label="Ticket price by age: under 18 free, 18 to 24 990 roubles, 25 and older 1,390 roubles; more than 3 tickets get 10% off." font-family="system-ui, -apple-system, sans-serif">
+<text x="158" y="33" text-anchor="end" font-size="17" fill="#152a29">Under 18</text>
+<rect x="170" y="12" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="12" width="2.0" height="30" rx="4" fill="#467b70"/>
+<text x="178.0" y="33" font-size="17" font-weight="650" fill="#152a29">0</text>
+<text x="158" y="79" text-anchor="end" font-size="17" fill="#152a29">18 to 24</text>
+<rect x="170" y="58" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="58" width="236.2" height="30" rx="4" fill="#467b70"/>
+<text x="414.2" y="79" font-size="17" font-weight="650" fill="#152a29">990</text>
+<text x="158" y="125" text-anchor="end" font-size="17" fill="#152a29">25 and older</text>
+<rect x="170" y="104" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="104" width="331.6" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="125" font-size="17" font-weight="650" fill="#152a29">1,390</text>
+<text x="12" y="170" font-size="15" fill="#485f5a">Ticket price by visitor age in exercise 13.8.19, roubles. Over 3 tickets: 10% off the total.</text>
+</svg>

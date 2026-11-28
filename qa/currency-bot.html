@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a chat bot convert currencies and answer clearly when the user types something wrong?">
+  <title>Currency converter bot · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← QA Automation in Python</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · January 2022</p>
+        <h1 id="title">Currency converter bot</h1>
+        <p class="sub">Course project · Telegram bot</p>
+        <p class="lead">Can a chat bot convert currencies and answer clearly when the user types something wrong?</p>
+        <p class="task"><strong>The task.</strong> A project in the Python part of the program: a Telegram bot built with pyTelegramBotAPI. The user writes &quot;from to amount&quot;; the bot checks the input, asks an exchange-rate API for the latest rates and replies with the result, or with a message that says what was wrong. /values lists the supported currencies.</p>
+        <div class="key"><span class="key-value">4</span><p>kinds of input error get their own reply: wrong number of words, unknown currency, the same currency twice, and an amount that is not a number.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/qa-bot-flow.svg" alt="Diagram: a Telegram message goes to app.py, which parses it, then to extensions.py, which checks the currencies and amount and asks exchangeratesapi.io for the latest rates; errors are sent back to the chat." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>2</strong><span>Python modules</span></li>
+      <li><strong>3</strong><span>bot commands and handlers</span></li>
+      <li><strong>4</strong><span>error messages</span></li>
+      <li><strong>2</strong><span>conversions checked offline</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Handlers</h3><p>/start and /help explain the format, /values lists currencies, any other text is parsed as a conversion.</p></li>
+        <li><h3>Checks</h3><p>A CurrencyConverter class validates both currencies and the amount and raises its own exception with a readable message.</p></li>
+        <li><h3>Rates</h3><p>The latest rates come from exchangeratesapi.io; the result is amount × quote rate ÷ base rate.</p></li>
+        <li><h3>Reply</h3><p>The bot replies with the converted amount, or with the error message from the exception.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>The bot needs its own Telegram token to start, so the converter was checked offline, with stand-in settings and fixed rates instead of the rate API.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>110 USD to EUR at 1.10 per euro</td><td>100.00, as expected</td></tr><tr><td>2.5 EUR to RUB at 90</td><td>225.00, as expected</td></tr><tr><td>Unknown currency (either side)</td><td>Clear error message</td></tr><tr><td>Same currency, amount &quot;ten&quot;</td><td>Clear error message</td></tr><tr><td>Running the bot in Telegram</td><td>Not done</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>The bot was not run end to end in 2026; the conversion logic was checked with fixed rates.</li>
+          <li>The settings file is not shown.</li>
+          <li>The task comes from the course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, QA Automation in Python program, SkillFactory, January 2022.</p>
+        <p>"View source code" shows the main files as committed, and notebooks as their code cells. Passwords and e-mail addresses are replaced with placeholders, and the bot's settings file is not shown.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="petfriends-api-tests.html"><small>← Previous</small>API tests for a pet site</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="python-exercises.html"><small>Next →</small>Python exercises</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Currency converter bot · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/currency-bot-1.html">Bot handlers</option><option value="code/currency-bot-2.html">Converter</option></select>
+      <a href="code/currency-bot-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Currency converter bot code" data-src="code/currency-bot-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Do the main links, search and cart of a large online store behave as expected?">
+  <title>UI tests for an online store · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← QA Automation in Python</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · March 2022</p>
+        <h1 id="title">UI tests for an online store</h1>
+        <p class="sub">Final project · Selenium and pytest</p>
+        <p class="lead">Do the main links, search and cart of a large online store behave as expected?</p>
+        <p class="task"><strong>The task.</strong> The final project of the QA automation program: an automated UI test suite for a real store, ozon.ru. I described the pages as page objects with a small element wrapper, and wrote pytest tests with pytest-selenium for the header menu, search, catalog, city choice, cart, footer and social links on the home page and the kids section.</p>
+        <div class="key"><span class="key-value">38 of 40</span><p>tests are collected today: two test names are written twice in the same file, so the second definition replaces the first and two checks never run.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/qa-ui-checks.svg" alt="UI tests by what they check: URL after a click 30, another assertion 4, no assertion 6." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>40</strong><span>tests written</span></li>
+      <li><strong>2</strong><span>pages covered</span></li>
+      <li><strong>30</strong><span>check the URL after a click</span></li>
+      <li><strong>6</strong><span>have no assertion</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Page objects</h3><p>A base page that opens a URL from an environment variable or a default, and a WebElement wrapper with waits, clicks, typing and scrolling.</p></li>
+        <li><h3>Locators</h3><p>Elements of the header, catalog, cart and footer found by XPath, most of them absolute paths from the page layout.</p></li>
+        <li><h3>Tests</h3><p>Each test clicks or types through the page objects, then checks the resulting URL or a message; failing tests save a screenshot.</p></li>
+        <li><h3>Run</h3><p>pytest with pytest-selenium and Chrome, 1400 × 1000 window.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>The suite was not run against the store again: on November 27, 2026 a headless Chrome run showed that the 2022 header paths no longer exist on the live site, and every compared test failed the same way. Repeating automated traffic to a third-party store adds nothing. This time the source was checked and collected.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>pytest --collect-only</td><td>38 tests collected of 40 written</td></tr><tr><td>Duplicate test names</td><td>test_topfashion and test_actions, twice each</td></tr><tr><td>Browser run, Nov 27, 2026</td><td>Fails: 2022 page structure is gone</td></tr><tr><td>Tests without an assertion</td><td>6: catalog, sorting, cart, scrolling, accessibility mode</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Two tests overwrite two others</h3>
+          <p>The Premium check is written as a second test_topfashion and also clicks the Top Fashion locator, and the Electronics check is a second test_actions. Python keeps only the last definition of each name, so the Top Fashion and Actions checks never run, and the Premium check tests the wrong button.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Screenshots instead of checks</h3>
+          <p>Six tests, including adding to and removing from the cart, end with a screenshot or a scroll and no assertion, so they pass whatever the page shows. Absolute XPaths and fixed sleeps of up to 10 seconds make the suite fragile against any layout change, which is what happened.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>The target is a live third-party store, so the results describe ozon.ru as it was in March 2022 and cannot be reproduced now.</li>
+          <li>The test plan follows the course brief; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, QA Automation in Python program, SkillFactory, March 2022.</p>
+        <p>"View source code" shows the main files as committed, and notebooks as their code cells. Passwords and e-mail addresses are replaced with placeholders, and the bot's settings file is not shown.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <span></span>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="petfriends-api-tests.html"><small>Next →</small>API tests for a pet site</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">UI tests for an online store · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/ozon-ui-tests-1.html">Fixtures</option><option value="code/ozon-ui-tests-2.html">Base page</option><option value="code/ozon-ui-tests-3.html">Home page objects</option><option value="code/ozon-ui-tests-4.html">Element wrapper</option><option value="code/ozon-ui-tests-5.html">Kids page objects</option><option value="code/ozon-ui-tests-6.html">Home page tests</option><option value="code/ozon-ui-tests-7.html">Kids page tests</option></select>
+      <a href="code/ozon-ui-tests-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="UI tests for an online store code" data-src="code/ozon-ui-tests-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>
