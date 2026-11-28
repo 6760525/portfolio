@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" role="img" aria-label="Share of orders by cuisine: American 31%; Japanese 25%; Italian 16%; Chinese 11%; Mexican 4%; Other (9 cuisines) 13%" font-family="system-ui, -apple-system, sans-serif">
+<text x="198" y="33" text-anchor="end" font-size="17" fill="#152a29">American</text>
+<rect x="210" y="12" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="12" width="294.0" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">31%</text>
+<text x="198" y="79" text-anchor="end" font-size="17" fill="#152a29">Japanese</text>
+<rect x="210" y="58" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="58" width="236.6" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="79" font-size="17" font-weight="650" fill="#152a29">25%</text>
+<text x="198" y="125" text-anchor="end" font-size="17" fill="#152a29">Italian</text>
+<rect x="210" y="104" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="104" width="150.0" height="30" rx="4" fill="#467b70"/>
+<text x="368.0" y="125" font-size="17" font-weight="650" fill="#152a29">16%</text>
+<text x="198" y="171" text-anchor="end" font-size="17" fill="#152a29">Chinese</text>
+<rect x="210" y="150" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="150" width="108.2" height="30" rx="4" fill="#467b70"/>
+<text x="326.2" y="171" font-size="17" font-weight="650" fill="#152a29">11%</text>
+<text x="198" y="217" text-anchor="end" font-size="17" fill="#152a29">Mexican</text>
+<rect x="210" y="196" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="196" width="38.8" height="30" rx="4" fill="#467b70"/>
+<text x="256.8" y="217" font-size="17" font-weight="650" fill="#152a29">4%</text>
+<text x="198" y="263" text-anchor="end" font-size="17" fill="#152a29">Other (9 cuisines)</text>
+<rect x="210" y="242" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="242" width="127.9" height="30" rx="4" fill="#467b70"/>
+<text x="345.9" y="263" font-size="17" font-weight="650" fill="#152a29">13%</text>
+<text x="12" y="308" font-size="15" fill="#485f5a">Share of 1,898 orders by cuisine</text>
+</svg>

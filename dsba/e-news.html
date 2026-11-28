@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Does a redesigned landing page keep visitors longer and turn more of them into subscribers?">
+  <title>E-news Express · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
+    <section class="case-hero">
+      <p class="eyebrow">UT Austin McCombs · Great Learning · January 2023</p>
+      <h1>E-news Express</h1>
+      <p class="sub">Experiment design · Landing-page A/B test</p>
+      <p class="lead">Does a redesigned landing page keep visitors longer and turn more of them into subscribers?</p>
+    </section>
+
+    <section class="step" aria-labelledby="task">
+      <p class="eyebrow">01 · Task</p>
+      <h2 id="task">The task</h2>
+      <p>An online news portal redesigned its landing page and showed the old and new versions to randomly chosen visitors. The question was whether the new page increases time on page and conversion to subscription, and whether the effect depends on the reader&#x27;s preferred language.</p>
+    </section>
+
+    <section class="step" aria-labelledby="approach">
+      <p class="eyebrow">02 · Approach</p>
+      <h2 id="approach">My approach</h2>
+      <ol>
+          <li>Compared 100 visitors, 50 per page.</li>
+          <li>Tested time on page with Welch&#x27;s t-test, after checking normality and equality of variances.</li>
+          <li>Tested conversion with a two-proportion z-test, language and conversion with a chi-square test, and time across languages with one-way ANOVA. The significance level was 5%.</li>
+      </ol>
+    </section>
+
+    <section class="step result" aria-labelledby="result">
+      <p class="eyebrow">03 · Result</p>
+      <h2 id="result">Verified result</h2>
+      <div class="result-body">
+        <p>Visitors spent <strong>6.22 minutes on the new page against 4.53</strong> on the old one (p &lt; 0.001).</p>
+        <p><strong>66% converted on the new page against 42%</strong> (33 vs 21 of 50; p = 0.008).</p>
+        <p>On the new page, language had no significant effect on conversion (p = 0.88) or on time spent (p = 0.43).</p>
+        <p>All four test results were recalculated independently from the data in 2026 and matched the notebook.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <img src="assets/enews-time.svg" alt="Mean time on page: old page 4.53 minutes, new page 6.22 minutes, 50 visitors each." width="600" decoding="async">
+        </figure>
+        <figure class="chart">
+          <img src="assets/enews-conversion.svg" alt="Conversion rate: old page 42% (21 of 50), new page 66% (33 of 50)." width="600" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="limit">
+      <p class="eyebrow">04 · Limitation</p>
+      <h2 id="limit">What to keep in mind</h2>
+      <p class="notice">100 visitors is a small sample. The language questions were tested on the new-page group only, where each language has fewer than 20 visitors.</p>
+    </section>
+
+    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
+
+    <nav class="pager" aria-label="Other DSBA projects">
+      <a href="foodhub.html">← FoodHub</a>
+      <a href="../index.html#dsba">All DSBA projects</a>
+      <a href="recell.html">ReCell →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a model screen US work-visa applications, and which factors are linked to approval?">
+  <title>EasyVisa · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
+    <section class="case-hero">
+      <p class="eyebrow">UT Austin McCombs · Great Learning · April 2023</p>
+      <h1>EasyVisa</h1>
+      <p class="sub">Ensemble models · Work visa outcomes</p>
+      <p class="lead">Can a model screen US work-visa applications, and which factors are linked to approval?</p>
+    </section>
+
+    <section class="step" aria-labelledby="task">
+      <p class="eyebrow">01 · Task</p>
+      <h2 id="task">The task</h2>
+      <p>Employers who hire foreign workers in the US need labor certification, and the number of applications keeps growing. The goal was a model that predicts whether an application will be certified, plus a profile of the applications that tend to succeed.</p>
+    </section>
+
+    <section class="step" aria-labelledby="approach">
+      <p class="eyebrow">02 · Approach</p>
+      <h2 id="approach">My approach</h2>
+      <ol>
+          <li>Explored 25,480 applications and held out 30% as a test set.</li>
+          <li>Trained a decision tree, bagging, random forest, AdaBoost, gradient boosting, XGBoost and a stacking ensemble. Some models were also trained with class weights.</li>
+          <li>Tuned each model with grid search and compared all of them on the test set by F1, with precision and recall alongside.</li>
+      </ol>
+    </section>
+
+    <section class="step result" aria-labelledby="result">
+      <p class="eyebrow">03 · Result</p>
+      <h2 id="result">Verified result</h2>
+      <div class="result-body">
+        <p>Certification rises with education: <strong>34% for high school, 62% for bachelor's, 79% for master's and 87% for doctorate</strong> applicants.</p>
+        <p>The best tuned models reach a test F1 of about 82.5–82.8%. Tuned XGBoost scored 82.76%, random forest 82.75% and gradient boosting 82.61%.</p>
+        <p>Reproduced in 2026 with the 2023 library versions. Tuned random forest matched the original exactly, tuned XGBoost within 0.04 points.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <img src="assets/easyvisa-education.svg" alt="Share certified by education: high school 34%, bachelor&#x27;s 62%, master&#x27;s 79%, doctorate 87%." width="600" decoding="async">
+        </figure>
+        <figure class="chart">
+          <img src="assets/easyvisa-models.svg" alt="Test F1 of tuned models: XGBoost 82.76%, random forest 82.75%, gradient boosting 82.61%, AdaBoost 82.60%, stacking 82.46%." width="600" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="limit">
+      <p class="eyebrow">04 · Limitation</p>
+      <h2 id="limit">What to keep in mind</h2>
+      <p class="notice">The top five models are within 0.3 F1 points, which is about as large as the change from re-running with another library version. They are best treated as a tie, not a ranking.</p>
+    </section>
+
+    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
+
+    <nav class="pager" aria-label="Other DSBA projects">
+      <a href="inn-hotels.html">← INN Hotels</a>
+      <a href="../index.html#dsba">All DSBA projects</a>
+      <a href="renewind.html">ReneWind →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

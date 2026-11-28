@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img" aria-label="Final pipeline on test set: recall 86.2%, precision 75.2%, F1 80.3%" font-family="system-ui, -apple-system, sans-serif">
+<text x="138" y="33" text-anchor="end" font-size="17" fill="#152a29">Recall</text>
+<rect x="150" y="12" width="354" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="150" y="12" width="305.0" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">86.2%</text>
+<text x="138" y="79" text-anchor="end" font-size="17" fill="#152a29">Precision</text>
+<rect x="150" y="58" width="354" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="150" y="58" width="266.3" height="30" rx="4" fill="#467b70"/>
+<text x="424.3" y="79" font-size="17" font-weight="650" fill="#152a29">75.2%</text>
+<text x="138" y="125" text-anchor="end" font-size="17" fill="#152a29">F1</text>
+<rect x="150" y="104" width="354" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="150" y="104" width="284.4" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="125" font-size="17" font-weight="650" fill="#152a29">80.3%</text>
+<text x="12" y="170" font-size="15" fill="#485f5a">Final pipeline on the 5,000-record test set, %</text>
+</svg>

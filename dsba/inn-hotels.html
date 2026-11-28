@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Which hotel bookings are likely to be cancelled, and why?">
+  <title>INN Hotels · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
+    <section class="case-hero">
+      <p class="eyebrow">UT Austin McCombs · Great Learning · March 2023</p>
+      <h1>INN Hotels</h1>
+      <p class="sub">Classification · Booking cancellations</p>
+      <p class="lead">Which hotel bookings are likely to be cancelled, and why?</p>
+    </section>
+
+    <section class="step" aria-labelledby="task">
+      <p class="eyebrow">01 · Task</p>
+      <h2 id="task">The task</h2>
+      <p>A hotel group in Portugal was losing revenue to cancellations and no-shows, especially at the last minute. It wanted a model that flags bookings likely to be cancelled and shows which factors matter.</p>
+    </section>
+
+    <section class="step" aria-labelledby="approach">
+      <p class="eyebrow">02 · Approach</p>
+      <h2 id="approach">My approach</h2>
+      <ol>
+          <li>Explored 36,275 bookings, about one third of them cancelled, and held out 30% as a test set.</li>
+          <li>Built a logistic regression, removed multicollinearity (variance inflation factor) and insignificant variables, and chose the decision threshold from ROC and precision–recall curves on the training data.</li>
+          <li>Built decision trees with no pruning, with pre-pruning by grid search, and with cost-complexity post-pruning.</li>
+          <li>Compared the models on the test set, using F1 as the main measure because both missed and false cancellations cost money.</li>
+      </ol>
+    </section>
+
+    <section class="step result" aria-labelledby="result">
+      <p class="eyebrow">03 · Result</p>
+      <h2 id="result">Verified result</h2>
+      <div class="result-body">
+        <p>Cancellations rise steeply with lead time: <strong>14% of bookings made up to 30 days ahead are cancelled, 74% of those made more than 180 days ahead.</strong></p>
+        <p>On the test set, logistic regression reaches F1 0.70; the pre-pruned tree 0.75; <strong>the post-pruned tree 0.81</strong>.</p>
+        <p>Reproduced exactly in 2026 with the 2023 library versions. Two feature-selection choices that were entered by hand in 2023 were replayed as recorded.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <img src="assets/inn-lead-time.svg" alt="Cancellation share by lead time: 0–30 days 14%, 31–90 days 25%, 91–180 days 45%, over 180 days 74%." width="600" decoding="async">
+        </figure>
+        <figure class="chart">
+          <img src="assets/inn-models.svg" alt="Test F1: logistic regression 0.70, pre-pruned decision tree 0.75, post-pruned decision tree 0.81." width="600" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="limit">
+      <p class="eyebrow">04 · Limitation</p>
+      <h2 id="limit">What to keep in mind</h2>
+      <p class="notice">One random train–test split, and lead time is a correlation, not a cause. The notebook ends by recommending the pre-pruned tree for its balance of precision and recall, although the post-pruned tree has the higher F1.</p>
+    </section>
+
+    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
+
+    <nav class="pager" aria-label="Other DSBA projects">
+      <a href="recell.html">← ReCell</a>
+      <a href="../index.html#dsba">All DSBA projects</a>
+      <a href="easyvisa.html">EasyVisa →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

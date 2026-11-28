@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Which characteristics of a used phone or tablet explain its resale price?">
+  <title>ReCell · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
+    <section class="case-hero">
+      <p class="eyebrow">UT Austin McCombs · Great Learning · February 2023</p>
+      <h1>ReCell</h1>
+      <p class="sub">Regression · Used-device pricing</p>
+      <p class="lead">Which characteristics of a used phone or tablet explain its resale price?</p>
+    </section>
+
+    <section class="step" aria-labelledby="task">
+      <p class="eyebrow">01 · Task</p>
+      <h2 id="task">The task</h2>
+      <p>A start-up that resells used and refurbished phones and tablets wanted a model to predict a device&#x27;s normalized used price and to understand which attributes drive it.</p>
+    </section>
+
+    <section class="step" aria-labelledby="approach">
+      <p class="eyebrow">02 · Approach</p>
+      <h2 id="approach">My approach</h2>
+      <ol>
+          <li>Explored 3,454 devices described by brand, operating system, screen, cameras, memory, battery, weight, release year, days in use and the normalized price of a new device.</li>
+          <li>Treated missing values and encoded categories, then split the data 70/30 into training and test sets.</li>
+          <li>Built an ordinary least squares regression in statsmodels, removed multicollinear features by variance inflation factor and dropped insignificant predictors.</li>
+          <li>Checked the regression assumptions: linearity, independence, normality and constant variance of residuals.</li>
+      </ol>
+    </section>
+
+    <section class="step result" aria-labelledby="result">
+      <p class="eyebrow">03 · Result</p>
+      <h2 id="result">Verified result</h2>
+      <div class="result-body">
+        <p>The final model explains <strong>84% of the variance</strong> in normalized used price on the test set (R² 0.84). Its test RMSE is 0.240, against 0.233 on the training set.</p>
+        <p>Reproduced exactly in 2026 with the 2023 library versions.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <img src="assets/recell-fit.svg" alt="Final model RMSE: training set 0.233 (R-squared 0.840), test set 0.240 (R-squared 0.841)." width="600" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="limit">
+      <p class="eyebrow">04 · Limitation</p>
+      <h2 id="limit">What to keep in mind</h2>
+      <p class="notice">Missing values were filled using the whole dataset before the train–test split, so the test set is not fully independent of preprocessing. The numbers describe this split, in the notebook&#x27;s normalized price units.</p>
+    </section>
+
+    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
+
+    <nav class="pager" aria-label="Other DSBA projects">
+      <a href="e-news.html">← E-news Express</a>
+      <a href="../index.html#dsba">All DSBA projects</a>
+      <a href="inn-hotels.html">INN Hotels →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

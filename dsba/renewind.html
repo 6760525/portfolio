@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can sensor readings flag wind-turbine generator failures?">
+  <title>ReneWind · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
+    <section class="case-hero">
+      <p class="eyebrow">UT Austin McCombs · Great Learning · May 2023</p>
+      <h1>ReneWind</h1>
+      <p class="sub">Model tuning · Predictive maintenance</p>
+      <p class="lead">Can sensor readings flag wind-turbine generator failures?</p>
+    </section>
+
+    <section class="step" aria-labelledby="task">
+      <p class="eyebrow">01 · Task</p>
+      <h2 id="task">The task</h2>
+      <p>Sensors on wind turbines record environmental and component readings. Predicting a generator failure lets the operator repair the part before it breaks, which is far cheaper than replacing it. A missed failure is the most expensive mistake, so the main measure is recall.</p>
+    </section>
+
+    <section class="step" aria-labelledby="approach">
+      <p class="eyebrow">02 · Approach</p>
+      <h2 id="approach">My approach</h2>
+      <ol>
+          <li>Worked with 40 anonymised sensor features. Failures make up about 5.6% of records.</li>
+          <li>Split the 20,000 training records into 15,000 for training and 5,000 for validation, and kept the 5,000-record test file aside.</li>
+          <li>Compared seven classifiers by cross-validated recall on the original data, on data oversampled with SMOTE and on undersampled data.</li>
+          <li>Tuned the strongest models with randomized search and selected the final model on validation. The test file was used only after that choice, for the final model and for a pipeline with missing-value imputation.</li>
+      </ol>
+    </section>
+
+    <section class="step result" aria-labelledby="result">
+      <p class="eyebrow">03 · Result</p>
+      <h2 id="result">Verified result</h2>
+      <div class="result-body">
+        <p>On the test set the final pipeline found <strong>86% of failures (recall 86.2%)</strong>, with precision 75.2% and F1 80.3%.</p>
+        <p>Reproduced in 2026 on current library versions. Recall is identical to the original run; F1 is 0.7 points lower (80.3% vs 81.0%).</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <img src="assets/renewind-test.svg" alt="Final pipeline on the 5,000-record test set: recall 86.2%, precision 75.2%, F1 80.3%." width="600" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="limit">
+      <p class="eyebrow">04 · Limitation</p>
+      <h2 id="limit">What to keep in mind</h2>
+      <p class="notice">About one failure in seven is still missed. The sensor features are anonymised, so the model cannot be explained in physical terms.</p>
+    </section>
+
+    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
+
+    <nav class="pager" aria-label="Other DSBA projects">
+      <a href="easyvisa.html">← EasyVisa</a>
+      <a href="../index.html#dsba">All DSBA projects</a>
+      <a href="trade-ahead.html">Trade&amp;Ahead →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

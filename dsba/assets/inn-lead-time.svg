@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" role="img" aria-label="Cancellation share by lead time: 0–30 days 14%; 31–90 days 25%; 91–180 days 45%; Over 180 days 74%" font-family="system-ui, -apple-system, sans-serif">
+<text x="198" y="33" text-anchor="end" font-size="17" fill="#152a29">0–30 days</text>
+<rect x="210" y="12" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="12" width="41.8" height="30" rx="4" fill="#467b70"/>
+<text x="259.8" y="33" font-size="17" font-weight="650" fill="#152a29">14%</text>
+<text x="210" y="60" font-size="15" fill="#485f5a">12,411 bookings</text>
+<text x="198" y="91" text-anchor="end" font-size="17" fill="#152a29">31–90 days</text>
+<rect x="210" y="70" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="70" width="74.3" height="30" rx="4" fill="#467b70"/>
+<text x="292.3" y="91" font-size="17" font-weight="650" fill="#152a29">25%</text>
+<text x="210" y="118" font-size="15" fill="#485f5a">10,815 bookings</text>
+<text x="198" y="149" text-anchor="end" font-size="17" fill="#152a29">91–180 days</text>
+<rect x="210" y="128" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="128" width="132.0" height="30" rx="4" fill="#467b70"/>
+<text x="350.0" y="149" font-size="17" font-weight="650" fill="#152a29">45%</text>
+<text x="210" y="176" font-size="15" fill="#485f5a">7,772 bookings</text>
+<text x="198" y="207" text-anchor="end" font-size="17" fill="#152a29">Over 180 days</text>
+<rect x="210" y="186" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="186" width="217.2" height="30" rx="4" fill="#154d43"/>
+<text x="435.2" y="207" font-size="17" font-weight="650" fill="#152a29">74%</text>
+<text x="210" y="234" font-size="15" fill="#485f5a">5,277 bookings</text>
+<text x="12" y="264" font-size="15" fill="#485f5a">Share of bookings cancelled, by lead time</text>
+</svg>

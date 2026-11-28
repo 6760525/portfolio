@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 272" role="img" aria-label="Test F1, tuned models: XGBoost, tuned 82.76%; Random forest, tuned 82.75%; Gradient boosting, tuned 82.61%; AdaBoost, tuned 82.60%; Stacking, tuned 82.46%" font-family="system-ui, -apple-system, sans-serif">
+<text x="228" y="33" text-anchor="end" font-size="17" fill="#152a29">XGBoost, tuned</text>
+<rect x="240" y="12" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="12" width="218.5" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">82.8%</text>
+<text x="228" y="79" text-anchor="end" font-size="17" fill="#152a29">Random forest, tuned</text>
+<rect x="240" y="58" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="58" width="218.5" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="79" font-size="17" font-weight="650" fill="#152a29">82.8%</text>
+<text x="228" y="125" text-anchor="end" font-size="17" fill="#152a29">Gradient boosting, tuned</text>
+<rect x="240" y="104" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="104" width="218.1" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="125" font-size="17" font-weight="650" fill="#152a29">82.6%</text>
+<text x="228" y="171" text-anchor="end" font-size="17" fill="#152a29">AdaBoost, tuned</text>
+<rect x="240" y="150" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="150" width="218.1" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="171" font-size="17" font-weight="650" fill="#152a29">82.6%</text>
+<text x="228" y="217" text-anchor="end" font-size="17" fill="#152a29">Stacking, tuned</text>
+<rect x="240" y="196" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="196" width="217.7" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="217" font-size="17" font-weight="650" fill="#152a29">82.5%</text>
+<text x="12" y="262" font-size="15" fill="#485f5a">F1 score on the test set, %; the top five are within 0.3 points</text>
+</svg>

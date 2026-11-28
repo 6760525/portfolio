@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 158" role="img" aria-label="Final model RMSE: training 0.233, test 0.240; R-squared 0.840 and 0.841" font-family="system-ui, -apple-system, sans-serif">
+<text x="188" y="33" text-anchor="end" font-size="17" fill="#152a29">Training set (70%)</text>
+<rect x="200" y="12" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="12" width="236.4" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">0.233</text>
+<text x="200" y="60" font-size="15" fill="#485f5a">R² = 0.840</text>
+<text x="188" y="91" text-anchor="end" font-size="17" fill="#152a29">Test set (30%)</text>
+<rect x="200" y="70" width="304" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="200" y="70" width="243.0" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="91" font-size="17" font-weight="650" fill="#152a29">0.240</text>
+<text x="200" y="118" font-size="15" fill="#485f5a">R² = 0.841</text>
+<text x="12" y="148" font-size="15" fill="#485f5a">RMSE of the final model, normalized log price</text>
+</svg>

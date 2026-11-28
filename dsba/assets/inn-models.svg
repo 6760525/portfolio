@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img" aria-label="Test F1: Logistic regression (threshold 0.33) 0.70; Decision tree, pre-pruned 0.75; Decision tree, post-pruned 0.81" font-family="system-ui, -apple-system, sans-serif">
+<text x="288" y="33" text-anchor="end" font-size="17" fill="#152a29">Logistic regression (threshold 0.33)</text>
+<rect x="300" y="12" width="204" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="300" y="12" width="142.8" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">0.70</text>
+<text x="288" y="79" text-anchor="end" font-size="17" fill="#152a29">Decision tree, pre-pruned</text>
+<rect x="300" y="58" width="204" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="300" y="58" width="153.0" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="79" font-size="17" font-weight="650" fill="#152a29">0.75</text>
+<text x="288" y="125" text-anchor="end" font-size="17" fill="#152a29">Decision tree, post-pruned</text>
+<rect x="300" y="104" width="204" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="300" y="104" width="165.6" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="125" font-size="17" font-weight="650" fill="#152a29">0.81</text>
+<text x="12" y="170" font-size="15" fill="#485f5a">F1 score on the test set (30% of bookings)</text>
+</svg>

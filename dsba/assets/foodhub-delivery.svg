@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 158" role="img" aria-label="Mean delivery time: weekdays 28.3 min, weekends 22.5 min" font-family="system-ui, -apple-system, sans-serif">
+<text x="198" y="33" text-anchor="end" font-size="17" fill="#152a29">Weekdays</text>
+<rect x="210" y="12" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="12" width="238.1" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">28.3 min</text>
+<text x="210" y="60" font-size="15" fill="#485f5a">547 orders</text>
+<text x="198" y="91" text-anchor="end" font-size="17" fill="#152a29">Weekends</text>
+<rect x="210" y="70" width="294" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="210" y="70" width="188.7" height="30" rx="4" fill="#154d43"/>
+<text x="406.7" y="91" font-size="17" font-weight="650" fill="#152a29">22.5 min</text>
+<text x="210" y="118" font-size="15" fill="#485f5a">1,351 orders</text>
+<text x="12" y="148" font-size="15" fill="#485f5a">Mean delivery time, minutes</text>
+</svg>

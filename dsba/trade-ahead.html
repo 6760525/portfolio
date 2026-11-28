@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can stocks be grouped by their financial profile to help clients diversify?">
+  <title>Trade&amp;Ahead · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
+    <section class="case-hero">
+      <p class="eyebrow">UT Austin McCombs · Great Learning · May 2023</p>
+      <h1>Trade&amp;Ahead</h1>
+      <p class="sub">Clustering · Stock segmentation</p>
+      <p class="lead">Can stocks be grouped by their financial profile to help clients diversify?</p>
+    </section>
+
+    <section class="step" aria-labelledby="task">
+      <p class="eyebrow">01 · Task</p>
+      <h2 id="task">The task</h2>
+      <p>An investment advisory firm wanted to group stocks with similar financial characteristics, so that it could build diversified portfolios and explain how the groups differ.</p>
+    </section>
+
+    <section class="step" aria-labelledby="approach">
+      <p class="eyebrow">02 · Approach</p>
+      <h2 id="approach">My approach</h2>
+      <ol>
+          <li>Used 340 US-listed stocks and 11 indicators: price, price change, volatility, return on equity, cash ratio, cash flow, net income, earnings per share, shares outstanding, P/E and P/B.</li>
+          <li>Scaled the indicators. For K-means, chose the number of clusters from the elbow and silhouette scores, then settled on four.</li>
+          <li>Compared hierarchical clustering with several distance and linkage options by cophenetic correlation, and profiled the clusters by indicator and sector.</li>
+      </ol>
+    </section>
+
+    <section class="step result" aria-labelledby="result">
+      <p class="eyebrow">03 · Result</p>
+      <h2 id="result">Verified result</h2>
+      <div class="result-body">
+        <p>K-means produced four clusters:</p>
+        <p><strong>25 high-priced stocks</strong>, mostly health care, IT and consumer discretionary;</p>
+        <p><strong>26 stocks, 22 of them energy</strong>, with falling prices and losses on average;</p>
+        <p><strong>13 large earners</strong> with the highest net income and share counts;</p>
+        <p><strong>276 stocks</strong> covering all 11 sectors.</p>
+        <p>Reproduced in 2026 with the 2023 library versions: the cluster profiles matched the original exactly.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <img src="assets/tradeahead-clusters.svg" alt="K-means cluster sizes: high-priced 25 stocks; mostly energy 26; large earners 13; broad market 276." width="600" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="limit">
+      <p class="eyebrow">04 · Limitation</p>
+      <h2 id="limit">What to keep in mind</h2>
+      <p class="notice">One cluster holds 81% of the stocks, so the segmentation mainly separates a few distinctive groups from the rest of the market. The indicators are a single snapshot.</p>
+    </section>
+
+    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
+
+    <nav class="pager" aria-label="Other DSBA projects">
+      <a href="renewind.html">← ReneWind</a>
+      <a href="../index.html#dsba">All DSBA projects</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

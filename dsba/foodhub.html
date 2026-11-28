@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What do 1,898 orders from a food-delivery app say about demand, delivery speed and customer ratings?">
+  <title>FoodHub · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
+    <section class="case-hero">
+      <p class="eyebrow">UT Austin McCombs · Great Learning · November 2022</p>
+      <h1>FoodHub</h1>
+      <p class="sub">Exploratory analysis · Order and delivery analysis</p>
+      <p class="lead">What do 1,898 orders from a food-delivery app say about demand, delivery speed and customer ratings?</p>
+    </section>
+
+    <section class="step" aria-labelledby="task">
+      <p class="eyebrow">01 · Task</p>
+      <h2 id="task">The task</h2>
+      <p>A food-delivery app in New York connects customers with many restaurants. The business wanted to know which restaurants and cuisines drive demand, how long orders take from placement to delivery, and how customers rate them, so that it could improve the service.</p>
+    </section>
+
+    <section class="step" aria-labelledby="approach">
+      <p class="eyebrow">02 · Approach</p>
+      <h2 id="approach">My approach</h2>
+      <ol>
+          <li>Checked the order data for missing values, duplicates and implausible values, and kept orders without a rating as their own group instead of dropping them.</li>
+          <li>Studied each variable on its own (order cost, cuisine, day type, preparation and delivery time, rating), then in pairs, for example delivery time by day type and cost by cuisine.</li>
+          <li>Answered the business questions with counts, averages and derived measures such as total time from order to delivery.</li>
+      </ol>
+    </section>
+
+    <section class="step result" aria-labelledby="result">
+      <p class="eyebrow">03 · Result</p>
+      <h2 id="result">Verified result</h2>
+      <div class="result-body">
+        <p><strong>1,898 orders; 736 (39%) were never rated.</strong></p>
+        <p>Delivery took <strong>28.3 minutes on weekdays</strong> and <strong>22.5 at weekends</strong> on average, even though 71% of orders are placed at weekends.</p>
+        <p>Four cuisines (American, Japanese, Italian and Chinese) account for 83% of orders.</p>
+        <p>The notebook re-ran without errors in 2026. Every figure here was recalculated directly from the data.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <img src="assets/foodhub-delivery.svg" alt="Mean delivery time: 28.3 minutes on weekdays (547 orders), 22.5 minutes at weekends (1,351 orders)." width="600" decoding="async">
+        </figure>
+        <figure class="chart">
+          <img src="assets/foodhub-cuisines.svg" alt="Share of orders by cuisine: American 31%, Japanese 25%, Italian 16%, Chinese 11%, Mexican 4%, nine other cuisines 13%." width="600" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="limit">
+      <p class="eyebrow">04 · Limitation</p>
+      <h2 id="limit">What to keep in mind</h2>
+      <p class="notice">A descriptive analysis of one sample of orders. It shows where the differences are, for example weekday deliveries are slower, but not why.</p>
+    </section>
+
+    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
+
+    <nav class="pager" aria-label="Other DSBA projects">
+      <span></span>
+      <a href="../index.html#dsba">All DSBA projects</a>
+      <a href="e-news.html">E-news Express →</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>
