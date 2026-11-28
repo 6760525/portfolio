@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img" aria-label="Test set outcomes: 243 of 282 failures caught, 39 missed, 80 false alarms" font-family="system-ui, -apple-system, sans-serif">
+<text x="158" y="33" text-anchor="end" font-size="17" fill="#152a29">Failures caught</text>
+<rect x="170" y="12" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="12" width="270.5" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">243</text>
+<text x="158" y="79" text-anchor="end" font-size="17" fill="#152a29">Failures missed</text>
+<rect x="170" y="58" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="58" width="43.4" height="30" rx="4" fill="#467b70"/>
+<text x="221.4" y="79" font-size="17" font-weight="650" fill="#152a29">39</text>
+<text x="158" y="125" text-anchor="end" font-size="17" fill="#152a29">False alarms</text>
+<rect x="170" y="104" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="104" width="89.1" height="30" rx="4" fill="#467b70"/>
+<text x="267.1" y="125" font-size="17" font-weight="650" fill="#152a29">80</text>
+<text x="12" y="170" font-size="15" fill="#485f5a">Test set: 282 real failures among 5,000 records</text>
+</svg>

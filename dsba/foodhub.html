@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="What do 1,898 orders from a food-delivery app say about demand, delivery speed and customer ratings?">
+  <meta name="description" content="Where do food-delivery orders concentrate, and where does the delivery time go?">
   <title>FoodHub · Alexey Tyurin</title>
   <link rel="stylesheet" href="case.css">
 </head>
@@ -12,67 +12,103 @@
   <header class="top wrap">
     <a href="../index.html#main">Alexey Tyurin</a>
     <div>
-      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#projects">Projects</a>
       <a href="../index.html#hackathons">Hackathons</a>
       <a href="../index.html#publications">Publications</a>
     </div>
   </header>
   <main id="main" class="wrap case">
-    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
-    <section class="case-hero">
-      <p class="eyebrow">UT Austin McCombs · Great Learning · November 2022</p>
-      <h1>FoodHub</h1>
-      <p class="sub">Exploratory analysis · Order and delivery analysis</p>
-      <p class="lead">What do 1,898 orders from a food-delivery app say about demand, delivery speed and customer ratings?</p>
+    <a class="back" href="../index.html#projects">← All Data Science &amp; Business Analytics projects</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">UT Austin McCombs · Great Learning · November 2022</p>
+        <h1 id="title">FoodHub</h1>
+        <p class="sub">Exploratory analysis · Order and delivery analysis</p>
+        <p class="lead">Where do food-delivery orders concentrate, and where does the delivery time go?</p>
+        <p class="task"><strong>The task.</strong> FoodHub connects diners, restaurants and couriers in New York. Using a sample of 1,898 orders, I looked at which cuisines drive demand, how long each recorded stage of an order takes, and how much feedback the service actually receives.</p>
+        <div class="key"><span class="key-value">5.9 min</span><p>Weekday orders spend 5.9 minutes longer between pickup and drop-off (28.3 vs 22.5). Time from restaurant confirmation to pickup barely changes (27.2 vs 27.4).</p></div>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/foodhub-stages.svg" alt="Mean minutes from confirmation to pickup: weekdays 27.2, weekends 27.4. From pickup to drop-off: weekdays 28.3, weekends 22.5." decoding="async">
+        </figure>
     </section>
 
-    <section class="step" aria-labelledby="task">
-      <p class="eyebrow">01 · Task</p>
-      <h2 id="task">The task</h2>
-      <p>A food-delivery app in New York connects customers with many restaurants. The business wanted to know which restaurants and cuisines drive demand, how long orders take from placement to delivery, and how customers rate them, so that it could improve the service.</p>
-    </section>
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>1,898</strong><span>orders</span></li>
+      <li><strong>178</strong><span>restaurants</span></li>
+      <li><strong>1,200</strong><span>customers</span></li>
+      <li><strong>71%</strong><span>placed at weekends</span></li>
+    </ul>
 
-    <section class="step" aria-labelledby="approach">
-      <p class="eyebrow">02 · Approach</p>
-      <h2 id="approach">My approach</h2>
-      <ol>
-          <li>Checked the order data for missing values, duplicates and implausible values, and kept orders without a rating as their own group instead of dropping them.</li>
-          <li>Studied each variable on its own (order cost, cuisine, day type, preparation and delivery time, rating), then in pairs, for example delivery time by day type and cost by cuisine.</li>
-          <li>Answered the business questions with counts, averages and derived measures such as total time from order to delivery.</li>
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Check the data</h3><p>Looked for missing values, duplicates and implausible values. Kept orders without a rating as their own group instead of dropping them.</p></li>
+        <li><h3>Split the time</h3><p>Kept the two recorded stages apart: restaurant confirmation to courier pickup, and pickup to drop-off. Their sum does not measure time from the moment the customer ordered.</p></li>
+        <li><h3>Compare groups</h3><p>Compared counts, costs and times by cuisine, restaurant and day type, first one variable at a time, then in pairs.</p></li>
       </ol>
     </section>
 
-    <section class="step result" aria-labelledby="result">
-      <p class="eyebrow">03 · Result</p>
-      <h2 id="result">Verified result</h2>
-      <div class="result-body">
-        <p><strong>1,898 orders; 736 (39%) were never rated.</strong></p>
-        <p>Delivery took <strong>28.3 minutes on weekdays</strong> and <strong>22.5 at weekends</strong> on average, even though 71% of orders are placed at weekends.</p>
-        <p>Four cuisines (American, Japanese, Italian and Chinese) account for 83% of orders.</p>
-        <p>The notebook re-ran without errors in 2026. Every figure here was recalculated directly from the data.</p>
-      </div>
-      <div class="charts">
-        <figure class="chart">
-          <img src="assets/foodhub-delivery.svg" alt="Mean delivery time: 28.3 minutes on weekdays (547 orders), 22.5 minutes at weekends (1,351 orders)." width="600" decoding="async">
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Four cuisines take 83% of orders</h3>
+          <p>American, Japanese, Italian and Chinese food account for 83% of orders. Mexican comes fifth with 4%, and nine other cuisines share the remaining 13%.</p>
+        </div>
+        <figure>
+          <img src="assets/foodhub-cuisines.svg" alt="Share of orders by cuisine: American 31%, Japanese 25%, Italian 16%, Chinese 11%, Mexican 4%, nine other cuisines 13%." decoding="async">
         </figure>
-        <figure class="chart">
-          <img src="assets/foodhub-cuisines.svg" alt="Share of orders by cuisine: American 31%, Japanese 25%, Italian 16%, Chinese 11%, Mexican 4%, nine other cuisines 13%." width="600" decoding="async">
+      </article>
+      <article class="finding">
+        <div>
+          <h3>Two orders in five have no rating</h3>
+          <p>736 orders (39%) were never rated, and no rated order received fewer than 3 stars. Before ranking restaurants by rating, I would check whether the customers who rate differ from those who do not.</p>
+        </div>
+        <figure>
+          <img src="assets/foodhub-ratings.svg" alt="Orders by rating: no rating 736, 5 stars 588, 4 stars 386, 3 stars 188." decoding="async">
         </figure>
+      </article>
+      <article class="finding">
+        <div>
+          <h3>Most orders are small</h3>
+          <p>Half of the orders cost $14.14 or less. The mean is higher, $16.50, because a smaller group of orders costs $25 or more.</p>
+        </div>
+        <figure>
+          <img src="assets/foodhub-cost.svg" alt="Orders by cost: under $10, 394; $10–15, 614; $15–20, 335; $20–25, 250; $25–30, 205; $30 and over, 100." decoding="async">
+        </figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>One order in ten takes over an hour</h3>
+          <p>200 orders (10.5%) took more than 60 minutes from restaurant confirmation to drop-off. The weekday slowdown happens after pickup, so routes and courier workload are the first place to look.</p>
+        </div>
+      </article>
       </div>
     </section>
 
-    <section class="step" aria-labelledby="limit">
-      <p class="eyebrow">04 · Limitation</p>
-      <h2 id="limit">What to keep in mind</h2>
-      <p class="notice">A descriptive analysis of one sample of orders. It shows where the differences are, for example weekday deliveries are slower, but not why.</p>
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>A descriptive analysis of one sample of orders. It shows where the differences are, not why they occur.</li>
+          <li>The confirmation-to-pickup stage can include waiting for a courier, so it is not pure cooking time.</li>
+          <li>Next, I would check whether the weekday gap survives when comparable orders are matched.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, November 2022.</p>
+        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+      </aside>
     </section>
-
-    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
 
     <nav class="pager" aria-label="Other DSBA projects">
       <span></span>
-      <a href="../index.html#dsba">All DSBA projects</a>
-      <a href="e-news.html">E-news Express →</a>
+      <a class="all" href="../index.html#projects">All projects</a>
+      <a class="next" href="e-news.html"><small>Next →</small>E-news Express</a>
     </nav>
   </main>
   <footer class="wrap">

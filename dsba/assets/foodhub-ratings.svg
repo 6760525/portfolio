@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 226" role="img" aria-label="Orders by rating: no rating 736, 5 stars 588, 4 stars 386, 3 stars 188" font-family="system-ui, -apple-system, sans-serif">
+<text x="118" y="33" text-anchor="end" font-size="17" fill="#152a29">No rating</text>
+<rect x="130" y="12" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="12" width="344.1" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">736</text>
+<text x="118" y="79" text-anchor="end" font-size="17" fill="#152a29">5 stars</text>
+<rect x="130" y="58" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="58" width="274.9" height="30" rx="4" fill="#467b70"/>
+<text x="412.9" y="79" font-size="17" font-weight="650" fill="#152a29">588</text>
+<text x="118" y="125" text-anchor="end" font-size="17" fill="#152a29">4 stars</text>
+<rect x="130" y="104" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="104" width="180.5" height="30" rx="4" fill="#467b70"/>
+<text x="318.5" y="125" font-size="17" font-weight="650" fill="#152a29">386</text>
+<text x="118" y="171" text-anchor="end" font-size="17" fill="#152a29">3 stars</text>
+<rect x="130" y="150" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="150" width="87.9" height="30" rx="4" fill="#467b70"/>
+<text x="225.9" y="171" font-size="17" font-weight="650" fill="#152a29">188</text>
+<text x="12" y="216" font-size="15" fill="#485f5a">Orders by customer rating; no order was rated 1 or 2 stars</text>
+</svg>

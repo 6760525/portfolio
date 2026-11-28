@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 218" role="img" aria-label="Mean minutes from confirmation to pickup: weekdays 27.2, weekends 27.4. From pickup to drop-off: weekdays 28.3, weekends 22.5." font-family="system-ui, -apple-system, sans-serif">
+<rect x="110" y="10" width="16" height="16" rx="3" fill="#8fbfb0"/><text x="132" y="23" font-size="15" fill="#152a29">Confirmation to pickup</text>
+<rect x="329.2" y="10" width="16" height="16" rx="3" fill="#154d43"/><text x="351.2" y="23" font-size="15" fill="#152a29">Pickup to drop-off</text>
+<text x="98" y="77" text-anchor="end" font-size="17" fill="#152a29">Weekdays</text>
+<rect x="110" y="44" width="394" height="24" rx="4" fill="#d5e1d6"/>
+<rect x="110" y="44" width="306.3" height="24" rx="4" fill="#8fbfb0"/>
+<text x="424.3" y="61" font-size="16" font-weight="650" fill="#152a29">27.2 min</text>
+<rect x="110" y="74" width="394" height="24" rx="4" fill="#d5e1d6"/>
+<rect x="110" y="74" width="319.0" height="24" rx="4" fill="#154d43"/>
+<text x="437.0" y="91" font-size="16" font-weight="650" fill="#152a29">28.3 min</text>
+<text x="98" y="153" text-anchor="end" font-size="17" fill="#152a29">Weekends</text>
+<rect x="110" y="120" width="394" height="24" rx="4" fill="#d5e1d6"/>
+<rect x="110" y="120" width="308.9" height="24" rx="4" fill="#8fbfb0"/>
+<text x="426.9" y="137" font-size="16" font-weight="650" fill="#152a29">27.4 min</text>
+<rect x="110" y="150" width="394" height="24" rx="4" fill="#d5e1d6"/>
+<rect x="110" y="150" width="252.9" height="24" rx="4" fill="#154d43"/>
+<text x="370.9" y="167" font-size="16" font-weight="650" fill="#152a29">22.5 min</text>
+<text x="12" y="210" font-size="15" fill="#485f5a">Mean minutes per recorded stage (547 weekday, 1,351 weekend orders)</text>
+</svg>

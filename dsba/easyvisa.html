@@ -12,66 +12,87 @@
   <header class="top wrap">
     <a href="../index.html#main">Alexey Tyurin</a>
     <div>
-      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#projects">Projects</a>
       <a href="../index.html#hackathons">Hackathons</a>
       <a href="../index.html#publications">Publications</a>
     </div>
   </header>
   <main id="main" class="wrap case">
-    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
-    <section class="case-hero">
-      <p class="eyebrow">UT Austin McCombs · Great Learning · April 2023</p>
-      <h1>EasyVisa</h1>
-      <p class="sub">Ensemble models · Work visa outcomes</p>
-      <p class="lead">Can a model screen US work-visa applications, and which factors are linked to approval?</p>
+    <a class="back" href="../index.html#projects">← All Data Science &amp; Business Analytics projects</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">UT Austin McCombs · Great Learning · April 2023</p>
+        <h1 id="title">EasyVisa</h1>
+        <p class="sub">Ensemble models · Work visa outcomes</p>
+        <p class="lead">Can a model screen US work-visa applications, and which factors are linked to approval?</p>
+        <p class="task"><strong>The task.</strong> Employers who hire foreign workers in the US need labor certification, and the number of applications keeps growing. The goal was a model that predicts whether an application will be certified, plus a profile of the applications that tend to succeed.</p>
+        <div class="key"><span class="key-value">87%</span><p>of applications for doctorate holders were certified, against 34% for applicants with a high-school education. Overall, 67% were certified.</p></div>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/easyvisa-education.svg" alt="Share certified by education: high school 34%, bachelor&#x27;s 62%, master&#x27;s 79%, doctorate 87%." decoding="async">
+        </figure>
     </section>
 
-    <section class="step" aria-labelledby="task">
-      <p class="eyebrow">01 · Task</p>
-      <h2 id="task">The task</h2>
-      <p>Employers who hire foreign workers in the US need labor certification, and the number of applications keeps growing. The goal was a model that predicts whether an application will be certified, plus a profile of the applications that tend to succeed.</p>
-    </section>
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>25,480</strong><span>applications</span></li>
+      <li><strong>67%</strong><span>certified</span></li>
+      <li><strong>7</strong><span>model families</span></li>
+      <li><strong>82.8%</strong><span>best test F1</span></li>
+    </ul>
 
-    <section class="step" aria-labelledby="approach">
-      <p class="eyebrow">02 · Approach</p>
-      <h2 id="approach">My approach</h2>
-      <ol>
-          <li>Explored 25,480 applications and held out 30% as a test set.</li>
-          <li>Trained a decision tree, bagging, random forest, AdaBoost, gradient boosting, XGBoost and a stacking ensemble. Some models were also trained with class weights.</li>
-          <li>Tuned each model with grid search and compared all of them on the test set by F1, with precision and recall alongside.</li>
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Explore</h3><p>Profiled 25,480 applications by education, experience, region, wage and employer, and held out 30% as a test set.</p></li>
+        <li><h3>Train</h3><p>Fitted a decision tree, bagging, random forest, AdaBoost, gradient boosting, XGBoost and a stacking ensemble; some also with class weights.</p></li>
+        <li><h3>Tune and compare</h3><p>Tuned each model with grid search and compared them on the test set by F1, with precision and recall alongside.</p></li>
       </ol>
     </section>
 
-    <section class="step result" aria-labelledby="result">
-      <p class="eyebrow">03 · Result</p>
-      <h2 id="result">Verified result</h2>
-      <div class="result-body">
-        <p>Certification rises with education: <strong>34% for high school, 62% for bachelor's, 79% for master's and 87% for doctorate</strong> applicants.</p>
-        <p>The best tuned models reach a test F1 of about 82.5–82.8%. Tuned XGBoost scored 82.76%, random forest 82.75% and gradient boosting 82.61%.</p>
-        <p>Reproduced in 2026 with the 2023 library versions. Tuned random forest matched the original exactly, tuned XGBoost within 0.04 points.</p>
-      </div>
-      <div class="charts">
-        <figure class="chart">
-          <img src="assets/easyvisa-education.svg" alt="Share certified by education: high school 34%, bachelor&#x27;s 62%, master&#x27;s 79%, doctorate 87%." width="600" decoding="async">
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Hourly wages are a warning sign</h3>
+          <p>Only 35% of applications quoting an hourly wage were certified, against 70% of those quoting a yearly wage. Applicants with job experience were certified more often too: 74.5% against 56.1%.</p>
+        </div>
+        <figure>
+          <img src="assets/easyvisa-wage.svg" alt="Share certified by wage unit: hourly 35%, weekly 62%, monthly 62%, yearly 70%." decoding="async">
         </figure>
-        <figure class="chart">
-          <img src="assets/easyvisa-models.svg" alt="Test F1 of tuned models: XGBoost 82.76%, random forest 82.75%, gradient boosting 82.61%, AdaBoost 82.60%, stacking 82.46%." width="600" decoding="async">
+      </article>
+      <article class="finding">
+        <div>
+          <h3>The top five models are a tie</h3>
+          <p>Tuned XGBoost, random forest, gradient boosting, AdaBoost and stacking all reach 82.5–82.8% test F1. Reproduced in 2026: random forest matched exactly, XGBoost within 0.04 points.</p>
+        </div>
+        <figure>
+          <img src="assets/easyvisa-models.svg" alt="Test F1 of tuned models: XGBoost 82.76%, random forest 82.75%, gradient boosting 82.61%, AdaBoost 82.60%, stacking 82.46%." decoding="async">
         </figure>
+      </article>
       </div>
     </section>
 
-    <section class="step" aria-labelledby="limit">
-      <p class="eyebrow">04 · Limitation</p>
-      <h2 id="limit">What to keep in mind</h2>
-      <p class="notice">The top five models are within 0.3 F1 points, which is about as large as the change from re-running with another library version. They are best treated as a tie, not a ranking.</p>
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>The top five models are within 0.3 F1 points, about as much as a change of library version moves them. Treat them as a tie, not a ranking.</li>
+          <li>The profiles describe which applications were certified, not why.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, April 2023.</p>
+        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+      </aside>
     </section>
-
-    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
 
     <nav class="pager" aria-label="Other DSBA projects">
-      <a href="inn-hotels.html">← INN Hotels</a>
-      <a href="../index.html#dsba">All DSBA projects</a>
-      <a href="renewind.html">ReneWind →</a>
+      <a class="prev" href="inn-hotels.html"><small>← Previous</small>INN Hotels</a>
+      <a class="all" href="../index.html#projects">All projects</a>
+      <a class="next" href="renewind.html"><small>Next →</small>ReneWind</a>
     </nav>
   </main>
   <footer class="wrap">

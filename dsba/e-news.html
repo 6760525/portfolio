@@ -12,67 +12,89 @@
   <header class="top wrap">
     <a href="../index.html#main">Alexey Tyurin</a>
     <div>
-      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#projects">Projects</a>
       <a href="../index.html#hackathons">Hackathons</a>
       <a href="../index.html#publications">Publications</a>
     </div>
   </header>
   <main id="main" class="wrap case">
-    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
-    <section class="case-hero">
-      <p class="eyebrow">UT Austin McCombs · Great Learning · January 2023</p>
-      <h1>E-news Express</h1>
-      <p class="sub">Experiment design · Landing-page A/B test</p>
-      <p class="lead">Does a redesigned landing page keep visitors longer and turn more of them into subscribers?</p>
+    <a class="back" href="../index.html#projects">← All Data Science &amp; Business Analytics projects</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">UT Austin McCombs · Great Learning · January 2023</p>
+        <h1 id="title">E-news Express</h1>
+        <p class="sub">Experiment design · Landing-page A/B test</p>
+        <p class="lead">Does a redesigned landing page keep visitors longer and turn more of them into subscribers?</p>
+        <p class="task"><strong>The task.</strong> An online news portal showed its old and redesigned landing pages to randomly chosen visitors. The question was whether the new page increases time on page and conversion to subscription, and whether the effect depends on the reader&#x27;s language.</p>
+        <div class="key"><span class="key-value">66%</span><p>of visitors converted on the new page, against 42% on the old one: 33 vs 21 of 50 (p = 0.008).</p></div>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/enews-conversion.svg" alt="Conversion rate: old page 42% (21 of 50), new page 66% (33 of 50)." decoding="async">
+        </figure>
     </section>
 
-    <section class="step" aria-labelledby="task">
-      <p class="eyebrow">01 · Task</p>
-      <h2 id="task">The task</h2>
-      <p>An online news portal redesigned its landing page and showed the old and new versions to randomly chosen visitors. The question was whether the new page increases time on page and conversion to subscription, and whether the effect depends on the reader&#x27;s preferred language.</p>
-    </section>
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>100</strong><span>visitors</span></li>
+      <li><strong>50 / 50</strong><span>old vs new page</span></li>
+      <li><strong>4</strong><span>hypothesis tests</span></li>
+      <li><strong>5%</strong><span>significance level</span></li>
+    </ul>
 
-    <section class="step" aria-labelledby="approach">
-      <p class="eyebrow">02 · Approach</p>
-      <h2 id="approach">My approach</h2>
-      <ol>
-          <li>Compared 100 visitors, 50 per page.</li>
-          <li>Tested time on page with Welch&#x27;s t-test, after checking normality and equality of variances.</li>
-          <li>Tested conversion with a two-proportion z-test, language and conversion with a chi-square test, and time across languages with one-way ANOVA. The significance level was 5%.</li>
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Frame the questions</h3><p>Four questions: time on page, conversion, conversion by language and time by language.</p></li>
+        <li><h3>Check assumptions</h3><p>Checked normality and equality of variances before choosing Welch&#x27;s t-test for time on page.</p></li>
+        <li><h3>Run the tests</h3><p>A two-proportion z-test for conversion, chi-square for language and conversion, and one-way ANOVA for time across languages, all at the 5% level.</p></li>
       </ol>
     </section>
 
-    <section class="step result" aria-labelledby="result">
-      <p class="eyebrow">03 · Result</p>
-      <h2 id="result">Verified result</h2>
-      <div class="result-body">
-        <p>Visitors spent <strong>6.22 minutes on the new page against 4.53</strong> on the old one (p &lt; 0.001).</p>
-        <p><strong>66% converted on the new page against 42%</strong> (33 vs 21 of 50; p = 0.008).</p>
-        <p>On the new page, language had no significant effect on conversion (p = 0.88) or on time spent (p = 0.43).</p>
-        <p>All four test results were recalculated independently from the data in 2026 and matched the notebook.</p>
-      </div>
-      <div class="charts">
-        <figure class="chart">
-          <img src="assets/enews-time.svg" alt="Mean time on page: old page 4.53 minutes, new page 6.22 minutes, 50 visitors each." width="600" decoding="async">
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Visitors stay longer on the new page</h3>
+          <p>Visitors spent 6.22 minutes on the new page on average, against 4.53 on the old one (p &lt; 0.001).</p>
+        </div>
+        <figure>
+          <img src="assets/enews-time.svg" alt="Mean time on page: old page 4.53 minutes, new page 6.22 minutes, 50 visitors each." decoding="async">
         </figure>
-        <figure class="chart">
-          <img src="assets/enews-conversion.svg" alt="Conversion rate: old page 42% (21 of 50), new page 66% (33 of 50)." width="600" decoding="async">
-        </figure>
+      </article>
+      <article class="finding">
+        <div>
+          <h3>Four tests, two clear effects</h3>
+          <p>The redesign changes time on page and conversion. Language does not: on the new page, neither conversion nor time spent differs significantly between languages.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Question</th><th scope="col">Test</th><th scope="col">p-value</th><th scope="col">Effect</th></tr></thead>
+            <tbody><tr><td>More time on the new page?</td><td>Welch&#x27;s t-test</td><td>&lt; 0.001</td><td>Yes</td></tr><tr><td>Higher conversion on the new page?</td><td>Two-proportion z-test</td><td>0.008</td><td>Yes</td></tr><tr><td>Does conversion depend on language?</td><td>Chi-square</td><td>0.88</td><td>No</td></tr><tr><td>Does time on the new page differ by language?</td><td>One-way ANOVA</td><td>0.43</td><td>No</td></tr></tbody>
+          </table></div></figure>
+      </article>
       </div>
     </section>
 
-    <section class="step" aria-labelledby="limit">
-      <p class="eyebrow">04 · Limitation</p>
-      <h2 id="limit">What to keep in mind</h2>
-      <p class="notice">100 visitors is a small sample. The language questions were tested on the new-page group only, where each language has fewer than 20 visitors.</p>
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>100 visitors is a small sample, so the size of the effect is uncertain even though it is significant.</li>
+          <li>The language questions were tested on the new-page group only, where each language has fewer than 20 visitors.</li>
+          <li>All four results were recalculated independently from the data in 2026 and matched the notebook.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, January 2023.</p>
+        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+      </aside>
     </section>
-
-    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
 
     <nav class="pager" aria-label="Other DSBA projects">
-      <a href="foodhub.html">← FoodHub</a>
-      <a href="../index.html#dsba">All DSBA projects</a>
-      <a href="recell.html">ReCell →</a>
+      <a class="prev" href="foodhub.html"><small>← Previous</small>FoodHub</a>
+      <a class="all" href="../index.html#projects">All projects</a>
+      <a class="next" href="recell.html"><small>Next →</small>ReCell</a>
     </nav>
   </main>
   <footer class="wrap">

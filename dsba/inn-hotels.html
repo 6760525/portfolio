@@ -12,67 +12,89 @@
   <header class="top wrap">
     <a href="../index.html#main">Alexey Tyurin</a>
     <div>
-      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#projects">Projects</a>
       <a href="../index.html#hackathons">Hackathons</a>
       <a href="../index.html#publications">Publications</a>
     </div>
   </header>
   <main id="main" class="wrap case">
-    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
-    <section class="case-hero">
-      <p class="eyebrow">UT Austin McCombs · Great Learning · March 2023</p>
-      <h1>INN Hotels</h1>
-      <p class="sub">Classification · Booking cancellations</p>
-      <p class="lead">Which hotel bookings are likely to be cancelled, and why?</p>
+    <a class="back" href="../index.html#projects">← All Data Science &amp; Business Analytics projects</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">UT Austin McCombs · Great Learning · March 2023</p>
+        <h1 id="title">INN Hotels</h1>
+        <p class="sub">Classification · Booking cancellations</p>
+        <p class="lead">Which hotel bookings are likely to be cancelled, and why?</p>
+        <p class="task"><strong>The task.</strong> A hotel group in Portugal was losing revenue to cancellations and no-shows, especially at the last minute. It wanted a model that flags bookings likely to be cancelled and shows which factors matter.</p>
+        <div class="key"><span class="key-value">74%</span><p>of bookings made more than 180 days ahead were cancelled, against 14% of those made up to 30 days ahead.</p></div>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/inn-lead-time.svg" alt="Cancellation share by lead time: 0–30 days 14%, 31–90 days 25%, 91–180 days 45%, over 180 days 74%." decoding="async">
+        </figure>
     </section>
 
-    <section class="step" aria-labelledby="task">
-      <p class="eyebrow">01 · Task</p>
-      <h2 id="task">The task</h2>
-      <p>A hotel group in Portugal was losing revenue to cancellations and no-shows, especially at the last minute. It wanted a model that flags bookings likely to be cancelled and shows which factors matter.</p>
-    </section>
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>36,275</strong><span>bookings</span></li>
+      <li><strong>33%</strong><span>cancelled</span></li>
+      <li><strong>0.81</strong><span>best test F1</span></li>
+      <li><strong>30%</strong><span>held out for testing</span></li>
+    </ul>
 
-    <section class="step" aria-labelledby="approach">
-      <p class="eyebrow">02 · Approach</p>
-      <h2 id="approach">My approach</h2>
-      <ol>
-          <li>Explored 36,275 bookings, about one third of them cancelled, and held out 30% as a test set.</li>
-          <li>Built a logistic regression, removed multicollinearity (variance inflation factor) and insignificant variables, and chose the decision threshold from ROC and precision–recall curves on the training data.</li>
-          <li>Built decision trees with no pruning, with pre-pruning by grid search, and with cost-complexity post-pruning.</li>
-          <li>Compared the models on the test set, using F1 as the main measure because both missed and false cancellations cost money.</li>
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Explore</h3><p>Studied 36,275 bookings, about one third of them cancelled, and held out 30% as a test set.</p></li>
+        <li><h3>Logistic regression</h3><p>Removed multicollinearity and insignificant variables, then chose the decision threshold from ROC and precision–recall curves on the training data.</p></li>
+        <li><h3>Decision trees</h3><p>Grew a tree without pruning, one pre-pruned by grid search, and one post-pruned by cost complexity.</p></li>
+        <li><h3>Compare</h3><p>Scored all models on the test set, with F1 as the main measure, because both missed and false cancellations cost money.</p></li>
       </ol>
     </section>
 
-    <section class="step result" aria-labelledby="result">
-      <p class="eyebrow">03 · Result</p>
-      <h2 id="result">Verified result</h2>
-      <div class="result-body">
-        <p>Cancellations rise steeply with lead time: <strong>14% of bookings made up to 30 days ahead are cancelled, 74% of those made more than 180 days ahead.</strong></p>
-        <p>On the test set, logistic regression reaches F1 0.70; the pre-pruned tree 0.75; <strong>the post-pruned tree 0.81</strong>.</p>
-        <p>Reproduced exactly in 2026 with the 2023 library versions. Two feature-selection choices that were entered by hand in 2023 were replayed as recorded.</p>
-      </div>
-      <div class="charts">
-        <figure class="chart">
-          <img src="assets/inn-lead-time.svg" alt="Cancellation share by lead time: 0–30 days 14%, 31–90 days 25%, 91–180 days 45%, over 180 days 74%." width="600" decoding="async">
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Special requests go with commitment</h3>
+          <p>43% of bookings without special requests were cancelled. With three or more requests, none were.</p>
+        </div>
+        <figure>
+          <img src="assets/inn-requests.svg" alt="Cancellation share by number of special requests: none 43%, one 24%, two 15%, three or more 0%." decoding="async">
         </figure>
-        <figure class="chart">
-          <img src="assets/inn-models.svg" alt="Test F1: logistic regression 0.70, pre-pruned decision tree 0.75, post-pruned decision tree 0.81." width="600" decoding="async">
+      </article>
+      <article class="finding">
+        <div>
+          <h3>The post-pruned tree scores highest</h3>
+          <p>On the test set, logistic regression reaches F1 0.70, the pre-pruned tree 0.75 and the post-pruned tree 0.81. Reproduced exactly in 2026 with the 2023 library versions.</p>
+        </div>
+        <figure>
+          <img src="assets/inn-models.svg" alt="Test F1: logistic regression 0.70, pre-pruned decision tree 0.75, post-pruned decision tree 0.81." decoding="async">
         </figure>
+      </article>
       </div>
     </section>
 
-    <section class="step" aria-labelledby="limit">
-      <p class="eyebrow">04 · Limitation</p>
-      <h2 id="limit">What to keep in mind</h2>
-      <p class="notice">One random train–test split, and lead time is a correlation, not a cause. The notebook ends by recommending the pre-pruned tree for its balance of precision and recall, although the post-pruned tree has the higher F1.</p>
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>One random train–test split. Lead time and special requests are associations, not causes.</li>
+          <li>The notebook ends by recommending the pre-pruned tree for its balance of precision and recall, although the post-pruned tree has the higher F1.</li>
+          <li>Two feature-selection choices that were entered by hand in 2023 were replayed as recorded.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, March 2023.</p>
+        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+      </aside>
     </section>
-
-    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
 
     <nav class="pager" aria-label="Other DSBA projects">
-      <a href="recell.html">← ReCell</a>
-      <a href="../index.html#dsba">All DSBA projects</a>
-      <a href="easyvisa.html">EasyVisa →</a>
+      <a class="prev" href="recell.html"><small>← Previous</small>ReCell</a>
+      <a class="all" href="../index.html#projects">All projects</a>
+      <a class="next" href="easyvisa.html"><small>Next →</small>EasyVisa</a>
     </nav>
   </main>
   <footer class="wrap">

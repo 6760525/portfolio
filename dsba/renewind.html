@@ -12,63 +12,85 @@
   <header class="top wrap">
     <a href="../index.html#main">Alexey Tyurin</a>
     <div>
-      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#projects">Projects</a>
       <a href="../index.html#hackathons">Hackathons</a>
       <a href="../index.html#publications">Publications</a>
     </div>
   </header>
   <main id="main" class="wrap case">
-    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
-    <section class="case-hero">
-      <p class="eyebrow">UT Austin McCombs · Great Learning · May 2023</p>
-      <h1>ReneWind</h1>
-      <p class="sub">Model tuning · Predictive maintenance</p>
-      <p class="lead">Can sensor readings flag wind-turbine generator failures?</p>
+    <a class="back" href="../index.html#projects">← All Data Science &amp; Business Analytics projects</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">UT Austin McCombs · Great Learning · May 2023</p>
+        <h1 id="title">ReneWind</h1>
+        <p class="sub">Model tuning · Predictive maintenance</p>
+        <p class="lead">Can sensor readings flag wind-turbine generator failures?</p>
+        <p class="task"><strong>The task.</strong> Sensors on wind turbines record environmental and component readings. A generator failure that is predicted can be repaired, which is far cheaper than replacing the part. A missed failure is the most expensive mistake, so the main measure is recall.</p>
+        <div class="key"><span class="key-value">86%</span><p>of the real generator failures in the test set were flagged: 243 of 282. Another 80 alarms were false.</p></div>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/renewind-outcomes.svg" alt="Test set outcomes: 243 of 282 failures caught, 39 missed, 80 false alarms." decoding="async">
+        </figure>
     </section>
 
-    <section class="step" aria-labelledby="task">
-      <p class="eyebrow">01 · Task</p>
-      <h2 id="task">The task</h2>
-      <p>Sensors on wind turbines record environmental and component readings. Predicting a generator failure lets the operator repair the part before it breaks, which is far cheaper than replacing it. A missed failure is the most expensive mistake, so the main measure is recall.</p>
-    </section>
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>40</strong><span>anonymised sensor features</span></li>
+      <li><strong>5.6%</strong><span>of records are failures</span></li>
+      <li><strong>20,000</strong><span>training records</span></li>
+      <li><strong>5,000</strong><span>test records</span></li>
+    </ul>
 
-    <section class="step" aria-labelledby="approach">
-      <p class="eyebrow">02 · Approach</p>
-      <h2 id="approach">My approach</h2>
-      <ol>
-          <li>Worked with 40 anonymised sensor features. Failures make up about 5.6% of records.</li>
-          <li>Split the 20,000 training records into 15,000 for training and 5,000 for validation, and kept the 5,000-record test file aside.</li>
-          <li>Compared seven classifiers by cross-validated recall on the original data, on data oversampled with SMOTE and on undersampled data.</li>
-          <li>Tuned the strongest models with randomized search and selected the final model on validation. The test file was used only after that choice, for the final model and for a pipeline with missing-value imputation.</li>
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Split</h3><p>Divided the 20,000 training records into 15,000 for training and 5,000 for validation, and kept the 5,000-record test file aside.</p></li>
+        <li><h3>Compare</h3><p>Compared seven classifiers by cross-validated recall on the original data, on data oversampled with SMOTE and on undersampled data.</p></li>
+        <li><h3>Tune</h3><p>Tuned the strongest models with randomized search and chose the final model on validation.</p></li>
+        <li><h3>Test once</h3><p>Used the test file only after that choice, for the final model and for a pipeline with missing-value imputation.</p></li>
       </ol>
     </section>
 
-    <section class="step result" aria-labelledby="result">
-      <p class="eyebrow">03 · Result</p>
-      <h2 id="result">Verified result</h2>
-      <div class="result-body">
-        <p>On the test set the final pipeline found <strong>86% of failures (recall 86.2%)</strong>, with precision 75.2% and F1 80.3%.</p>
-        <p>Reproduced in 2026 on current library versions. Recall is identical to the original run; F1 is 0.7 points lower (80.3% vs 81.0%).</p>
-      </div>
-      <div class="charts">
-        <figure class="chart">
-          <img src="assets/renewind-test.svg" alt="Final pipeline on the 5,000-record test set: recall 86.2%, precision 75.2%, F1 80.3%." width="600" decoding="async">
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Recall first, precision alongside</h3>
+          <p>A missed failure means a replacement; a false alarm means an inspection. On the test set the final pipeline reaches recall 86.2%, precision 75.2% and F1 80.3%.</p>
+        </div>
+        <figure>
+          <img src="assets/renewind-test.svg" alt="Final pipeline on the 5,000-record test set: recall 86.2%, precision 75.2%, F1 80.3%." decoding="async">
         </figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Reproduced on current libraries</h3>
+          <p>Re-run in 2026 on current library versions, recall is identical to the original run, and F1 is 0.7 points lower (80.3% against 81.0%).</p>
+        </div>
+      </article>
       </div>
     </section>
 
-    <section class="step" aria-labelledby="limit">
-      <p class="eyebrow">04 · Limitation</p>
-      <h2 id="limit">What to keep in mind</h2>
-      <p class="notice">About one failure in seven is still missed. The sensor features are anonymised, so the model cannot be explained in physical terms.</p>
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>About one failure in seven is still missed.</li>
+          <li>The sensor features are anonymised, so the model cannot be explained in physical terms.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, May 2023.</p>
+        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+      </aside>
     </section>
-
-    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
 
     <nav class="pager" aria-label="Other DSBA projects">
-      <a href="easyvisa.html">← EasyVisa</a>
-      <a href="../index.html#dsba">All DSBA projects</a>
-      <a href="trade-ahead.html">Trade&amp;Ahead →</a>
+      <a class="prev" href="easyvisa.html"><small>← Previous</small>EasyVisa</a>
+      <a class="all" href="../index.html#projects">All projects</a>
+      <a class="next" href="trade-ahead.html"><small>Next →</small>Trade&amp;Ahead</a>
     </nav>
   </main>
   <footer class="wrap">

@@ -12,65 +12,83 @@
   <header class="top wrap">
     <a href="../index.html#main">Alexey Tyurin</a>
     <div>
-      <a href="../index.html#programs">Programs</a>
+      <a href="../index.html#projects">Projects</a>
       <a href="../index.html#hackathons">Hackathons</a>
       <a href="../index.html#publications">Publications</a>
     </div>
   </header>
   <main id="main" class="wrap case">
-    <a class="back" href="../index.html#dsba">← Data Science &amp; Business Analytics</a>
-    <section class="case-hero">
-      <p class="eyebrow">UT Austin McCombs · Great Learning · May 2023</p>
-      <h1>Trade&amp;Ahead</h1>
-      <p class="sub">Clustering · Stock segmentation</p>
-      <p class="lead">Can stocks be grouped by their financial profile to help clients diversify?</p>
+    <a class="back" href="../index.html#projects">← All Data Science &amp; Business Analytics projects</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">UT Austin McCombs · Great Learning · May 2023</p>
+        <h1 id="title">Trade&amp;Ahead</h1>
+        <p class="sub">Clustering · Stock segmentation</p>
+        <p class="lead">Can stocks be grouped by their financial profile to help clients diversify?</p>
+        <p class="task"><strong>The task.</strong> An investment advisory firm wanted to group stocks with similar financial characteristics, so that it could build diversified portfolios and explain how the groups differ.</p>
+        <div class="key"><span class="key-value">81%</span><p>of the 340 stocks fall into one broad cluster. K-means separates three small, distinctive groups from the rest of the market.</p></div>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/tradeahead-clusters.svg" alt="K-means cluster sizes: high-priced 25 stocks; mostly energy 26; large earners 13; broad market 276." decoding="async">
+        </figure>
     </section>
 
-    <section class="step" aria-labelledby="task">
-      <p class="eyebrow">01 · Task</p>
-      <h2 id="task">The task</h2>
-      <p>An investment advisory firm wanted to group stocks with similar financial characteristics, so that it could build diversified portfolios and explain how the groups differ.</p>
-    </section>
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>340</strong><span>stocks</span></li>
+      <li><strong>11</strong><span>financial indicators</span></li>
+      <li><strong>4</strong><span>K-means clusters</span></li>
+      <li><strong>2</strong><span>methods compared</span></li>
+    </ul>
 
-    <section class="step" aria-labelledby="approach">
-      <p class="eyebrow">02 · Approach</p>
-      <h2 id="approach">My approach</h2>
-      <ol>
-          <li>Used 340 US-listed stocks and 11 indicators: price, price change, volatility, return on equity, cash ratio, cash flow, net income, earnings per share, shares outstanding, P/E and P/B.</li>
-          <li>Scaled the indicators. For K-means, chose the number of clusters from the elbow and silhouette scores, then settled on four.</li>
-          <li>Compared hierarchical clustering with several distance and linkage options by cophenetic correlation, and profiled the clusters by indicator and sector.</li>
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Prepare</h3><p>Used 11 indicators, including price, price change, volatility, return on equity, cash ratio, cash flow, net income, earnings per share, P/E and P/B, and scaled them.</p></li>
+        <li><h3>K-means</h3><p>Chose the number of clusters from the elbow and silhouette scores, then settled on four.</p></li>
+        <li><h3>Hierarchical</h3><p>Compared distance and linkage options by cophenetic correlation, and profiled the clusters by indicator and sector.</p></li>
       </ol>
     </section>
 
-    <section class="step result" aria-labelledby="result">
-      <p class="eyebrow">03 · Result</p>
-      <h2 id="result">Verified result</h2>
-      <div class="result-body">
-        <p>K-means produced four clusters:</p>
-        <p><strong>25 high-priced stocks</strong>, mostly health care, IT and consumer discretionary;</p>
-        <p><strong>26 stocks, 22 of them energy</strong>, with falling prices and losses on average;</p>
-        <p><strong>13 large earners</strong> with the highest net income and share counts;</p>
-        <p><strong>276 stocks</strong> covering all 11 sectors.</p>
-        <p>Reproduced in 2026 with the 2023 library versions: the cluster profiles matched the original exactly.</p>
-      </div>
-      <div class="charts">
-        <figure class="chart">
-          <img src="assets/tradeahead-clusters.svg" alt="K-means cluster sizes: high-priced 25 stocks; mostly energy 26; large earners 13; broad market 276." width="600" decoding="async">
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Energy stands apart</h3>
+          <p>22 of the 30 energy stocks fall into one cluster, where they make up 85% of it. Health care leads the high-priced cluster (36%), and financials the large earners (31%).</p>
+        </div>
+        <figure>
+          <img src="assets/tradeahead-mix.svg" alt="Largest sector share per cluster: cluster 0 health care 9 of 25; cluster 1 energy 22 of 26; cluster 2 financials 4 of 13; cluster 3 industrials 52 of 276." decoding="async">
         </figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>The broad cluster mirrors the market</h3>
+          <p>The 276-stock cluster covers all 11 sectors, and its largest sector, industrials, makes up only 19% of it. Reproduced in 2026 with the 2023 library versions: the cluster profiles matched exactly.</p>
+        </div>
+      </article>
       </div>
     </section>
 
-    <section class="step" aria-labelledby="limit">
-      <p class="eyebrow">04 · Limitation</p>
-      <h2 id="limit">What to keep in mind</h2>
-      <p class="notice">One cluster holds 81% of the stocks, so the segmentation mainly separates a few distinctive groups from the rest of the market. The indicators are a single snapshot.</p>
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>One cluster holds 81% of the stocks, so the segmentation mainly separates a few distinctive groups from everything else.</li>
+          <li>The indicators are a single snapshot in time.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, May 2023.</p>
+        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+      </aside>
     </section>
-
-    <p class="legend">Course project, Post Graduate Program in Data Science and Business Analytics. The course data, brief and notebook are not published here; the charts show group totals and model results only.</p>
 
     <nav class="pager" aria-label="Other DSBA projects">
-      <a href="renewind.html">← ReneWind</a>
-      <a href="../index.html#dsba">All DSBA projects</a>
+      <a class="prev" href="renewind.html"><small>← Previous</small>ReneWind</a>
+      <a class="all" href="../index.html#projects">All projects</a>
       <span></span>
     </nav>
   </main>

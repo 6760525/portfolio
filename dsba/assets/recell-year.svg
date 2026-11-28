@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="Mean normalized used price by release year: 2013 3.93; 2014 4.10; 2015 4.27; 2016 4.42; 2017 4.54; 2018 4.70; 2019 4.76; 2020 4.77" font-family="system-ui, -apple-system, sans-serif">
+<line x1="20" x2="580" y1="236" y2="236" stroke="#485f5a" stroke-width="1"/>
+<rect x="30.5" y="86.3" width="49.0" height="149.7" rx="4" fill="#467b70"/>
+<text x="55.0" y="78.3" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">3.93</text>
+<text x="55.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2013</text>
+<rect x="100.5" y="79.6" width="49.0" height="156.4" rx="4" fill="#467b70"/>
+<text x="125.0" y="71.6" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">4.10</text>
+<text x="125.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2014</text>
+<rect x="170.5" y="73.0" width="49.0" height="163.0" rx="4" fill="#467b70"/>
+<text x="195.0" y="65.0" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">4.27</text>
+<text x="195.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2015</text>
+<rect x="240.5" y="67.5" width="49.0" height="168.5" rx="4" fill="#467b70"/>
+<text x="265.0" y="59.5" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">4.42</text>
+<text x="265.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2016</text>
+<rect x="310.5" y="62.9" width="49.0" height="173.1" rx="4" fill="#467b70"/>
+<text x="335.0" y="54.9" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">4.54</text>
+<text x="335.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2017</text>
+<rect x="380.5" y="56.7" width="49.0" height="179.3" rx="4" fill="#467b70"/>
+<text x="405.0" y="48.7" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">4.70</text>
+<text x="405.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2018</text>
+<rect x="450.5" y="54.6" width="49.0" height="181.4" rx="4" fill="#467b70"/>
+<text x="475.0" y="46.6" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">4.76</text>
+<text x="475.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2019</text>
+<rect x="520.5" y="53.9" width="49.0" height="182.1" rx="4" fill="#154d43"/>
+<text x="545.0" y="45.9" text-anchor="middle" font-size="16" font-weight="650" fill="#152a29">4.77</text>
+<text x="545.0" y="258" text-anchor="middle" font-size="16" fill="#152a29">2020</text>
+<text x="12" y="290" font-size="15" fill="#485f5a">Mean normalized used price by release year (log scale of the price)</text>
+</svg>

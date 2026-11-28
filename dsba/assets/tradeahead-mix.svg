@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" role="img" aria-label="Largest sector share per cluster: Cluster 0: high-priced Health care 9 of 25; Cluster 1: mostly energy Energy 22 of 26; Cluster 2: large earners Financials 4 of 13; Cluster 3: broad market Industrials 52 of 276" font-family="system-ui, -apple-system, sans-serif">
+<text x="118" y="33" text-anchor="end" font-size="17" fill="#152a29">Cluster 0</text>
+<rect x="130" y="12" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="12" width="134.6" height="30" rx="4" fill="#467b70"/>
+<text x="272.6" y="33" font-size="17" font-weight="650" fill="#152a29">36%</text>
+<text x="130" y="60" font-size="15" fill="#485f5a">Health care: 9 of 25 stocks</text>
+<text x="118" y="91" text-anchor="end" font-size="17" fill="#152a29">Cluster 1</text>
+<rect x="130" y="70" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="70" width="316.5" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="91" font-size="17" font-weight="650" fill="#152a29">85%</text>
+<text x="130" y="118" font-size="15" fill="#485f5a">Energy: 22 of 26 stocks</text>
+<text x="118" y="149" text-anchor="end" font-size="17" fill="#152a29">Cluster 2</text>
+<rect x="130" y="128" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="128" width="115.1" height="30" rx="4" fill="#467b70"/>
+<text x="253.1" y="149" font-size="17" font-weight="650" fill="#152a29">31%</text>
+<text x="130" y="176" font-size="15" fill="#485f5a">Financials: 4 of 13 stocks</text>
+<text x="118" y="207" text-anchor="end" font-size="17" fill="#152a29">Cluster 3</text>
+<rect x="130" y="186" width="374" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="130" y="186" width="70.5" height="30" rx="4" fill="#467b70"/>
+<text x="208.5" y="207" font-size="17" font-weight="650" fill="#152a29">19%</text>
+<text x="130" y="234" font-size="15" fill="#485f5a">Industrials: 52 of 276 stocks</text>
+<text x="12" y="264" font-size="15" fill="#485f5a">Share of each cluster taken by its largest sector</text>
+</svg>
