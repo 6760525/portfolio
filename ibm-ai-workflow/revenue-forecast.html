@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a small service forecast the next 30 days of revenue for each of a company&#x27;s top markets?">
+  <title>AAVAIL revenue forecast · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← IBM AI Enterprise Workflow</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">IBM · Coursera · January 2024</p>
+        <h1 id="title">AAVAIL revenue forecast</h1>
+        <p class="sub">Capstone project · Forecasting service with an API</p>
+        <p class="lead">Can a small service forecast the next 30 days of revenue for each of a company&#x27;s top markets?</p>
+        <p class="task"><strong>The task.</strong> AAVAIL, the company in the IBM AI Enterprise Workflow capstone, was moving from subscriptions to pay-per-view and wanted to forecast the next 30 days of revenue, overall and for each of its ten biggest markets. I built the whole workflow: data ingestion, exploration, one model per market, and a Flask API for training, prediction and logs, with Docker and unit tests.</p>
+        <div class="key"><span class="key-value">90%</span><p>of revenue came from the United Kingdom, so the all-markets forecast is mostly a UK forecast, and the nine smaller markets have far less revenue to learn from.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/aiwf-markets.svg" alt="Share of revenue by country: United Kingdom 90.0%, Ireland 2.7%, Germany 1.3%, France 1.0%, Norway 1.0%, Spain, Hong Kong, Portugal, Singapore and the Netherlands 0.3–0.4% each, 33 other countries 2.2%." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>815,011</strong><span>transactions, Nov 2017 – Jul 2019</span></li>
+      <li><strong>11</strong><span>models: all markets and the top 10</span></li>
+      <li><strong>6</strong><span>algorithms compared per market</span></li>
+      <li><strong>10</strong><span>unit tests pass</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Ingest</h3><p>Loaded 21 monthly JSON invoice files, unified their column names and turned them into daily time series for all markets and for each of the ten largest.</p></li>
+        <li><h3>Engineer features</h3><p>For every day: revenue over the previous 7, 14, 28, 35 and 54 days and 30-day averages of purchases, invoices, streams and views. Target: revenue over the next 30 days.</p></li>
+        <li><h3>Select a model per market</h3><p>Tuned six regressors with 5-fold grid search on a random 80/20 split, kept the one with the lowest validation RMSE and refit it on all data.</p></li>
+        <li><h3>Serve and test</h3><p>Flask API with train, predict and logging endpoints, training and prediction logs, a Dockerfile, and unit tests for the models, the logger and the API.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Good fits for the big markets, weak ones for small markets</h3>
+          <p>The validation error is 8% of the mean 30-day revenue for all markets together and 11% for the United Kingdom. For Norway (271%) and Singapore (487%) it is larger than the revenue itself, so those two forecasts are not usable.</p>
+        </div>
+        <figure>
+          <img src="assets/aiwf-error.svg" alt="Validation RMSE as a percentage of mean 30-day revenue: all markets 8%, United Kingdom 11%, Ireland 41%, Germany 19%, France 18%, Norway 271%, Spain 34%, Hong Kong 88%, Portugal 29%, Singapore 487%, Netherlands 17%." decoding="async">
+        </figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Reproduced in 2026</h3>
+          <p>Re-trained from the repository with the January 2024 library versions: the same best model and the same RMSE for all 11 markets. The 10 unit tests (7 for the models and the logger, 3 for the API) pass when run directly; the shipped run-tests.py runs none, because the unittests folder has no __init__.py.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>The R² in the notebook is computed the wrong way round</h3>
+          <p>The code calls r2_score(predicted, actual) instead of r2_score(actual, predicted). With the correct order, R² is 0.974 for all markets (0.973 as printed), and 0.13 for Norway and 0.10 for Singapore instead of −12.6 and −1.15.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>The 80/20 split shuffles days at random. Neighbouring days share most of their 30-day windows, so validation scores are optimistic; a time-ordered split is the honest test and has not been run.</li>
+          <li>The workflow, the data and the function outlines come from the IBM course; the code, the analysis and the conclusions are mine.</li>
+          <li>The data are the course&#x27;s invoice records for a fictional company, not a real business.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Capstone project, IBM AI Enterprise Workflow specialization on Coursera, IBM · Coursera, January 2024.</p>
+        <p>"View code" shows the code of the notebook with my notes. Saved outputs, the course data and the assignment text are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <span></span>
+      <a class="all" href="index.html">All projects</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">AAVAIL revenue forecast · code</strong>
+      <select class="nb-pick" aria-label="Choose a notebook"><option value="code/revenue-forecast-1.html">Part 1 · Data and EDA</option><option value="code/revenue-forecast-2.html">Part 2 · Models</option><option value="code/revenue-forecast-3.html">Part 3 · Production</option><option value="code/revenue-forecast-4.html">API (app.py)</option><option value="code/revenue-forecast-5.html">Models (utils_model.py)</option><option value="code/revenue-forecast-6.html">Data (utils_data.py)</option><option value="code/revenue-forecast-7.html">Unit tests: models</option><option value="code/revenue-forecast-8.html">Unit tests: API</option></select>
+      <a href="code/revenue-forecast-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="AAVAIL revenue forecast code" data-src="code/revenue-forecast-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 548" role="img" aria-label="Share of revenue by country: United Kingdom 90.0%; Ireland (EIRE) 2.7%; Germany 1.3%; France 1.0%; Norway 1.0%; Spain 0.4%; Hong Kong 0.4%; Portugal 0.3%; Singapore 0.3%; Netherlands 0.3%; 33 other countries 2.2%" font-family="system-ui, -apple-system, sans-serif">
+<text x="178" y="33" text-anchor="end" font-size="17" fill="#152a29">United Kingdom</text>
+<rect x="190" y="12" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="12" width="282.5" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">90.0%</text>
+<text x="178" y="79" text-anchor="end" font-size="17" fill="#152a29">Ireland (EIRE)</text>
+<rect x="190" y="58" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="58" width="8.6" height="30" rx="4" fill="#467b70"/>
+<text x="206.6" y="79" font-size="17" font-weight="650" fill="#152a29">2.7%</text>
+<text x="178" y="125" text-anchor="end" font-size="17" fill="#152a29">Germany</text>
+<rect x="190" y="104" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="104" width="4.0" height="30" rx="4" fill="#467b70"/>
+<text x="202.0" y="125" font-size="17" font-weight="650" fill="#152a29">1.3%</text>
+<text x="178" y="171" text-anchor="end" font-size="17" fill="#152a29">France</text>
+<rect x="190" y="150" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="150" width="3.3" height="30" rx="4" fill="#467b70"/>
+<text x="201.3" y="171" font-size="17" font-weight="650" fill="#152a29">1.0%</text>
+<text x="178" y="217" text-anchor="end" font-size="17" fill="#152a29">Norway</text>
+<rect x="190" y="196" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="196" width="3.1" height="30" rx="4" fill="#467b70"/>
+<text x="201.1" y="217" font-size="17" font-weight="650" fill="#152a29">1.0%</text>
+<text x="178" y="263" text-anchor="end" font-size="17" fill="#152a29">Spain</text>
+<rect x="190" y="242" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="242" width="2.0" height="30" rx="4" fill="#467b70"/>
+<text x="199.3" y="263" font-size="17" font-weight="650" fill="#152a29">0.4%</text>
+<text x="178" y="309" text-anchor="end" font-size="17" fill="#152a29">Hong Kong</text>
+<rect x="190" y="288" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="288" width="2.0" height="30" rx="4" fill="#467b70"/>
+<text x="199.2" y="309" font-size="17" font-weight="650" fill="#152a29">0.4%</text>
+<text x="178" y="355" text-anchor="end" font-size="17" fill="#152a29">Portugal</text>
+<rect x="190" y="334" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="334" width="2.0" height="30" rx="4" fill="#467b70"/>
+<text x="199.1" y="355" font-size="17" font-weight="650" fill="#152a29">0.3%</text>
+<text x="178" y="401" text-anchor="end" font-size="17" fill="#152a29">Singapore</text>
+<rect x="190" y="380" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="380" width="2.0" height="30" rx="4" fill="#467b70"/>
+<text x="199.1" y="401" font-size="17" font-weight="650" fill="#152a29">0.3%</text>
+<text x="178" y="447" text-anchor="end" font-size="17" fill="#152a29">Netherlands</text>
+<rect x="190" y="426" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="426" width="2.0" height="30" rx="4" fill="#467b70"/>
+<text x="199.0" y="447" font-size="17" font-weight="650" fill="#152a29">0.3%</text>
+<text x="178" y="493" text-anchor="end" font-size="17" fill="#152a29">33 other countries</text>
+<rect x="190" y="472" width="314" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="190" y="472" width="7.0" height="30" rx="4" fill="#467b70"/>
+<text x="205.0" y="493" font-size="17" font-weight="650" fill="#152a29">2.2%</text>
+<text x="12" y="538" font-size="15" fill="#485f5a">Share of revenue by country, Nov 2017 – Jul 2019</text>
+</svg>

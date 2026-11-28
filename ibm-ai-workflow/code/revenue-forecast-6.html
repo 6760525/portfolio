@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Data (utils_data.py)</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>Data (utils_data.py) · utils_data.py</h1><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python</span>
+<span class="sd">"""</span>
+<span class="sd">Collection of Data Loading Functions</span>
+
+<span class="sd">This script contains a set of functions designed to load, process, and manipulate data. These functions are tailored to handle various data formats and structures, ensuring efficient and effective data handling for further analysis or processing.</span>
+
+<span class="sd">Functions included:</span>
+<span class="sd">- load_json_files_to_dataframe(data_dir): Loads JSON formatted files from a specified directory into a single Pandas DataFrame.</span>
+
+<span class="sd">Note:</span>
+<span class="sd">Ensure that necessary libraries (like pandas, numpy) are installed before running this script.</span>
+
+<span class="sd">Author: Alexey Tyurin</span>
+<span class="sd">Date: 1/19/2024</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">shutil</span><span class="o">,</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+
+<span class="n">TS_DIR</span> <span class="o">=</span> <span class="s1">'ts-data'</span>
+<span class="n">TRAIN_DATA_DIR</span> <span class="o">=</span> <span class="s1">'cs-train'</span>
+<span class="n">TOP_COUNTRIES</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">DEV</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_json_files_to_dataframe</span><span class="p">(</span><span class="n">data_dir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Load all JSON formatted files from a specified directory into a single Pandas DataFrame.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">    data_dir (str): The directory containing JSON files.</span>
+<span class="sd">    </span>
+<span class="sd">    Returns:</span>
+<span class="sd">    pd.DataFrame: A DataFrame containing the combined data from all JSON files.</span>
+<span class="sd">    </span>
+<span class="sd">    Raises:</span>
+<span class="sd">    Exception: If the specified directory does not exist or contains no JSON files.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># Check if the specified directory exists</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">data_dir</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The specified directory '</span><span class="si">{</span><span class="n">data_dir</span><span class="si">}</span><span class="s2">' does not exist."</span><span class="p">)</span>
+
+    <span class="c1"># Filter for JSON files in the directory</span>
+    
+    <span class="n">json_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_dir</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'.json'</span><span class="p">)]</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">json_files</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No JSON files found in the directory '</span><span class="si">{</span><span class="n">data_dir</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+
+    <span class="c1"># Correct column names</span>
+    <span class="n">correct_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'country'</span><span class="p">,</span> <span class="s1">'customer_id'</span><span class="p">,</span> <span class="s1">'day'</span><span class="p">,</span> <span class="s1">'invoice_id'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'revenue'</span><span class="p">,</span> <span class="s1">'stream_id'</span><span class="p">,</span> <span class="s1">'times_viewed'</span><span class="p">,</span> <span class="s1">'year'</span><span class="p">]</span>
+    <span class="n">rename_map</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'StreamID'</span><span class="p">:</span> <span class="s1">'stream_id'</span><span class="p">,</span> <span class="s1">'TimesViewed'</span><span class="p">:</span> <span class="s1">'times_viewed'</span><span class="p">,</span> <span class="s1">'total_price'</span><span class="p">:</span> <span class="s1">'revenue'</span><span class="p">,</span> <span class="s1">'invoice'</span><span class="p">:</span> <span class="s1">'invoice_id'</span><span class="p">,</span> <span class="s1">'price'</span><span class="p">:</span> <span class="s1">'revenue'</span><span class="p">}</span>
+
+    <span class="n">all_files</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">json_files</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">rename_map</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">!=</span> <span class="n">correct_columns</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Columns in </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="s2"> do not match the required structure."</span><span class="p">)</span>
+        <span class="n">all_files</span><span class="p">[</span><span class="n">file_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">all_files</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">df</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">'year'</span><span class="p">,</span> <span class="s1">'month'</span><span class="p">,</span> <span class="s1">'day'</span><span class="p">]])</span>
+    <span class="n">df</span><span class="p">[</span><span class="s1">'customer_id'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'customer_id'</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s1">''</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">astype</span><span class="p">({</span><span class="s1">'customer_id'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">,</span>
+                    <span class="s1">'invoice_id'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">,</span>
+                    <span class="s1">'stream_id'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">})</span>
+    
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">'country'</span><span class="p">,</span> <span class="s1">'invoice_date'</span><span class="p">,</span> <span class="s1">'customer_id'</span><span class="p">,</span> <span class="s1">'invoice_id'</span><span class="p">,</span> <span class="s1">'stream_id'</span><span class="p">,</span> <span class="s1">'times_viewed'</span><span class="p">,</span> <span class="s1">'revenue'</span><span class="p">]]</span> \
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">'invoice_date'</span><span class="p">)</span> \
+        <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">df</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">format_elapsed_time</span><span class="p">(</span><span class="n">start_time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Calculate and format elapsed time. """</span>
+    <span class="n">elapsed_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+    <span class="n">hours</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">elapsed_time</span><span class="p">,</span> <span class="mi">3600</span><span class="p">)</span>
+    <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="si">%d</span><span class="s2">:</span><span class="si">%02d</span><span class="s2">:</span><span class="si">%02d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">minutes</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_clean_directory</span><span class="p">(</span><span class="n">directory</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Remove all contents of a directory. """</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_processed_ts_data</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Load processed time series data from CSV files. """</span>
+    <span class="n">tsd</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">filename</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">):</span>
+        <span class="n">rn</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\.csv"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">filename</span><span class="p">)[</span><span class="mi">3</span><span class="p">:]</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">,</span> <span class="n">filename</span><span class="p">))</span>
+        <span class="n">df</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">])</span>
+        <span class="n">tsd</span><span class="p">[</span><span class="n">rn</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span>
+
+    <span class="k">return</span> <span class="n">tsd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_save_ts_data</span><span class="p">(</span><span class="n">dfs</span><span class="p">,</span> <span class="n">ts_data_dir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">""" Save time series data as CSV files. """</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">dfs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">item</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"ts-</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_convert_to_ts</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Convert the original clean dataframe to a time series</span>
+<span class="sd">    by aggregating over each day for the given country.</span>
+<span class="sd">    """</span>
+    
+    <span class="c1"># Group by necessary columns and aggregate</span>
+    <span class="n">group_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'country'</span><span class="p">,</span> <span class="s1">'invoice_date'</span><span class="p">]</span> <span class="k">if</span> <span class="n">country</span> <span class="k">else</span> <span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">]</span>
+    <span class="n">agg_funcs</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'purchases'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'invoice_id'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">),</span>
+        <span class="s1">'unique_invoices'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'invoice_id'</span><span class="p">,</span> <span class="s1">'nunique'</span><span class="p">),</span>
+        <span class="s1">'unique_streams'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'stream_id'</span><span class="p">,</span> <span class="s1">'nunique'</span><span class="p">),</span>
+        <span class="s1">'total_views'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'times_viewed'</span><span class="p">,</span> <span class="s1">'sum'</span><span class="p">),</span>
+        <span class="s1">'revenue'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'revenue'</span><span class="p">,</span> <span class="s1">'sum'</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">ts_data</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">group_cols</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="o">**</span><span class="n">agg_funcs</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">ts_data</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">ts_data</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">])</span>
+
+    <span class="c1"># Handle country-specific data</span>
+    <span class="k">if</span> <span class="n">country</span><span class="p">:</span>
+        <span class="n">ts_data</span> <span class="o">=</span> <span class="n">ts_data</span><span class="p">[</span><span class="n">ts_data</span><span class="p">[</span><span class="s1">'country'</span><span class="p">]</span> <span class="o">==</span> <span class="n">country</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">'country'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">date_range</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">ts_data</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">ts_data</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'1D'</span><span class="p">)</span>
+    <span class="n">complete_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">date_range</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">])</span>
+    <span class="n">ts_data</span> <span class="o">=</span> <span class="n">complete_df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">ts_data</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s1">'left'</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">country</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ts_data</span> <span class="o">=</span> <span class="n">ts_data</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'invoice_date'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+
+    <span class="n">ts_data</span> <span class="o">=</span> <span class="n">ts_data</span><span class="o">.</span><span class="n">astype</span><span class="p">({</span><span class="s1">'purchases'</span><span class="p">:</span> <span class="s1">'int'</span><span class="p">,</span>
+                              <span class="s1">'unique_invoices'</span><span class="p">:</span> <span class="s1">'int'</span><span class="p">,</span>
+                              <span class="s1">'unique_streams'</span><span class="p">:</span> <span class="s1">'int'</span><span class="p">,</span>
+                              <span class="s1">'total_views'</span><span class="p">:</span> <span class="s1">'int'</span><span class="p">,</span>
+                              <span class="s1">'revenue'</span><span class="p">:</span> <span class="s1">'float'</span><span class="p">})</span>
+
+    <span class="k">return</span> <span class="n">ts_data</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_ts_data</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Process and get time series data for the top N countries based on revenue.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">    df (pandas.DataFrame): DataFrame containing time series data with 'country' and 'revenue' columns.</span>
+<span class="sd">    top_n (int, optional): Number of top countries to process. Processes all countries if None.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    dict: A dictionary of time series DataFrames, one for each of the top N countries and 'all'.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Determine the actual number of top countries to process</span>
+    <span class="n">top_n</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">top_n</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="n">df</span><span class="p">[</span><span class="s1">'country'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+
+    <span class="c1"># Identifying top N countries</span>
+    <span class="n">top_countries</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'country'</span><span class="p">)[</span><span class="s1">'revenue'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="n">top_n</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
+
+    <span class="c1"># Creating time series data for all countries and each of the top N countries</span>
+    <span class="n">dfs</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'all'</span><span class="p">:</span> <span class="n">_convert_to_ts</span><span class="p">(</span><span class="n">df</span><span class="p">)}</span>
+    <span class="k">for</span> <span class="n">country</span> <span class="ow">in</span> <span class="n">top_countries</span><span class="p">:</span>
+        <span class="n">country_df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'country'</span><span class="p">]</span> <span class="o">==</span> <span class="n">country</span><span class="p">]</span>
+        <span class="n">dfs</span><span class="p">[</span><span class="n">country</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">)]</span> <span class="o">=</span> <span class="n">_convert_to_ts</span><span class="p">(</span><span class="n">country_df</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">dfs</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_ts</span><span class="p">(</span><span class="n">data_dir</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clean</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Convenience function to read in new time series data.</span>
+<span class="sd">    It loads data from existing CSV files or processes new data if CSV files are not present.</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">    - data_dir (str): Directory containing the raw data.</span>
+<span class="sd">    - clean (bool): If True, existing time series data will be re-created.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    - dict: A dictionary of DataFrames containing the time series data.</span>
+<span class="sd">    """</span>
+
+    <span class="n">ts_data_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data_dir</span><span class="p">,</span> <span class="n">TS_DIR</span><span class="p">)</span>
+
+    <span class="c1"># Clean the directory if requested or create it if it doesn't exist</span>
+    <span class="k">if</span> <span class="n">clean</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"... cleaning existing time series data"</span><span class="p">)</span>
+        <span class="n">_clean_directory</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"... creating time series data directory"</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">)</span>
+
+    <span class="c1"># Load processed data if available</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"... loading time series data from files"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_load_processed_ts_data</span><span class="p">(</span><span class="n">ts_data_dir</span><span class="p">)</span>
+
+    <span class="c1"># Process and save new data if no processed data is found</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"... no processed data found, processing new data"</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">load_json_files_to_dataframe</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span>
+    <span class="n">dfs</span> <span class="o">=</span> <span class="n">_process_ts_data</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="n">top_n</span><span class="p">)</span>
+    <span class="n">_save_ts_data</span><span class="p">(</span><span class="n">dfs</span><span class="p">,</span> <span class="n">ts_data_dir</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dfs</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">engineer_rolling_features</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">shift_days</span><span class="p">,</span> <span class="n">attributes</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="s1">'sum'</span><span class="p">,</span> <span class="n">engineer_target</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Engineer features and/or target based on a rolling window.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">    X (DataFrame): Input data frame.</span>
+<span class="sd">    shift_days (int): Number of days for rolling window.</span>
+<span class="sd">    attributes (list): List of column names to be transformed.</span>
+<span class="sd">    func (str): Function to apply in rolling window ('sum' or 'mean').</span>
+<span class="sd">    engineer_target (bool): If True, shift the result to engineer target.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    DataFrame: Transformed data frame.</span>
+<span class="sd">    """</span>
+    
+    <span class="n">X_indexed</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'invoice_date'</span><span class="p">)</span>
+
+    <span class="n">freq</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">shift_days</span><span class="si">}</span><span class="s1">D'</span>
+
+    <span class="k">if</span> <span class="n">func</span> <span class="o">==</span> <span class="s1">'sum'</span><span class="p">:</span>
+        <span class="n">X_transformed</span> <span class="o">=</span> <span class="n">X_indexed</span><span class="p">[</span><span class="n">attributes</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">freq</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="s1">'left'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">X_transformed</span> <span class="o">=</span> <span class="n">X_indexed</span><span class="p">[</span><span class="n">attributes</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">freq</span><span class="p">,</span> <span class="n">closed</span><span class="o">=</span><span class="s1">'left'</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">engineer_target</span><span class="p">:</span>
+        <span class="n">X_transformed</span> <span class="o">=</span> <span class="n">X_transformed</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="n">shift_days</span><span class="p">)</span>
+
+    <span class="n">suffix</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'_p</span><span class="si">{</span><span class="n">freq</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">engineer_target</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">'_m</span><span class="si">{</span><span class="n">freq</span><span class="si">}</span><span class="s1">'</span>
+    <span class="n">X_transformed</span> <span class="o">=</span> <span class="n">X_indexed</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">X_transformed</span><span class="p">,</span> 
+                                    <span class="n">left_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                    <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                                    <span class="n">how</span><span class="o">=</span><span class="s1">'left'</span><span class="p">,</span>
+                                    <span class="n">suffixes</span><span class="o">=</span><span class="p">[</span><span class="s1">''</span><span class="p">,</span> <span class="n">suffix</span><span class="p">])</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">X_transformed</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">data_for_training</span><span class="p">(</span><span class="n">training</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">clean</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dev</span><span class="o">=</span><span class="n">DEV</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    engineer feature matrix and target value</span>
+<span class="sd">    """</span>
+    <span class="n">ts</span> <span class="o">=</span> <span class="n">fetch_ts</span><span class="p">(</span><span class="n">TRAIN_DATA_DIR</span><span class="p">,</span> <span class="n">clean</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">features</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'purchases'</span><span class="p">,</span> <span class="s1">'unique_invoices'</span><span class="p">,</span> <span class="s1">'unique_streams'</span><span class="p">,</span> <span class="s1">'total_views'</span><span class="p">]</span>
+    <span class="n">all_features</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">country</span> <span class="ow">in</span> <span class="n">ts</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="n">temp</span> <span class="o">=</span> <span class="n">ts</span><span class="p">[</span><span class="n">country</span><span class="p">]</span>
+
+        <span class="c1"># Engineer features</span>
+        <span class="k">for</span> <span class="n">shift</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">54</span><span class="p">]:</span>
+            <span class="n">temp</span> <span class="o">=</span> <span class="n">engineer_rolling_features</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">temp</span><span class="p">,</span> <span class="n">shift_days</span><span class="o">=</span><span class="n">shift</span><span class="p">,</span> <span class="n">attributes</span><span class="o">=</span><span class="p">[</span><span class="s1">'revenue'</span><span class="p">])</span>
+        
+        <span class="n">temp</span> <span class="o">=</span> <span class="n">engineer_rolling_features</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">)</span>
+        
+        <span class="c1"># Engineer target</span>
+        <span class="n">temp</span> <span class="o">=</span> <span class="n">engineer_rolling_features</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="p">[</span><span class="s1">'revenue'</span><span class="p">],</span> <span class="n">engineer_target</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="c1"># Drop original features and keep only engineered ones</span>
+        <span class="n">engineered_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">temp</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="s1">'_m'</span> <span class="ow">in</span> <span class="n">col</span> <span class="ow">or</span> <span class="s1">'_p'</span> <span class="ow">in</span> <span class="n">col</span><span class="p">]</span>
+        <span class="n">temp</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[[</span><span class="s1">'invoice_date'</span><span class="p">]</span> <span class="o">+</span> <span class="n">engineered_cols</span><span class="p">]</span>
+
+        <span class="n">all_features</span><span class="p">[</span><span class="n">country</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'X'</span><span class="p">:</span> <span class="n">temp</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                                <span class="s1">'y'</span><span class="p">:</span> <span class="n">temp</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+                                <span class="s1">'invoice_dates'</span><span class="p">:</span> <span class="n">temp</span><span class="p">[</span><span class="s1">'invoice_date'</span><span class="p">],</span>
+                                <span class="s1">'features'</span><span class="p">:</span> <span class="n">temp</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span><span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">all_features</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">run_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">data_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">TRAIN_DATA_DIR</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Loading data...'</span><span class="p">)</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">fetch_ts</span><span class="p">(</span><span class="n">data_dir</span><span class="p">,</span> <span class="n">clean</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">country</span><span class="p">,</span> <span class="n">ddf</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\t</span><span class="si">{</span><span class="n">country</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">ddf</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\t</span><span class="s1">'</span> <span class="o">+</span> <span class="s1">'-'</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Loading done. Data load time: </span><span class="si">{</span><span class="n">format_elapsed_time</span><span class="p">(</span><span class="n">run_start</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">random_key</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">random_key</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\n</span><span class="s1">Sample Data (</span><span class="si">{</span><span class="n">random_key</span><span class="si">}</span><span class="s1">):'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">DataFrame info:'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">info</span><span class="p">())</span>
+
+    
+    <span class="n">features</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">all_features</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Engineer features</span>
+    <span class="k">for</span> <span class="n">shift</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">54</span><span class="p">]:</span>
+        <span class="n">ds</span> <span class="o">=</span> <span class="n">engineer_rolling_features</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">shift</span><span class="p">,</span> <span class="p">[</span><span class="s1">'revenue'</span><span class="p">])</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">engineer_rolling_features</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">)</span>
+
+    <span class="c1"># Engineer target</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">engineer_rolling_features</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="p">[</span><span class="s1">'revenue'</span><span class="p">],</span> <span class="n">engineer_target</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Drop original features and keep only engineered ones</span>
+    <span class="n">engineered_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">ds</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="s1">'_m'</span> <span class="ow">in</span> <span class="n">col</span> <span class="ow">or</span> <span class="s1">'_p'</span> <span class="ow">in</span> <span class="n">col</span><span class="p">]</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[[</span><span class="s1">'invoice_date'</span><span class="p">]</span> <span class="o">+</span> <span class="n">engineered_cols</span><span class="p">]</span>
+
+    <span class="n">all_features</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
+
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">all_features</span><span class="p">)</span>
+    
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Engineered dataset:'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</body></html>
