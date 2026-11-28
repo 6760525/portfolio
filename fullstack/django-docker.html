@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a Django site be packaged so that one command starts it behind a web server?">
+  <title>Django in Docker · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · September 2022</p>
+        <h1 id="title">Django in Docker</h1>
+        <p class="sub">Course assignment · Docker Compose, gunicorn, nginx</p>
+        <p class="lead">Can a Django site be packaged so that one command starts it behind a web server?</p>
+        <p class="task"><strong>The task.</strong> The deployment assignment: a Django project with one page, a Dockerfile that installs Django and gunicorn, and a Docker Compose file that runs the app next to nginx, which proxies requests to gunicorn and serves static and media files from shared volumes. The page says it is powered by my publishing site.</p>
+        <div class="key"><span class="key-value">2</span><p>configuration slips would stop the setup working as committed: gunicorn starts in the wrong folder and cannot import the project, and static files would be collected where nginx does not look.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/sm-docker-flow.svg" alt="Diagram: the browser reaches nginx on port 8000, which proxies to gunicorn running Django and serves static files from a shared volume. gunicorn starts in the wrong folder, and the static folders of Django and nginx differ." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>2</strong><span>containers</span></li>
+      <li><strong>2</strong><span>shared volumes</span></li>
+      <li><strong>1</strong><span>page</span></li>
+      <li><strong>0</strong><span>users in the committed database</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>App</h3><p>A Django project with one app and one view rendering a template with a static image.</p></li>
+        <li><h3>Image</h3><p>python:3.6 with Django and gunicorn installed; gunicorn serves the WSGI app on port 8000.</p></li>
+        <li><h3>Compose</h3><p>nginx 1.13 publishes port 8000 and proxies to the app; static and media volumes are shared by both containers.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>Docker was not available on the machine. The app was checked with Django 4.1.1, which generated the project, and with Django 3.2.15, which pip installs on the Dockerfile&#x27;s python:3.6 image; the containers&#x27; paths were checked against the configuration.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>manage.py check, Django 4.1.1 and 3.2.15</td><td>No issues</td></tr><tr><td>The page, served by Django</td><td>HTTP 200 on both versions</td></tr><tr><td>gunicorn --chdir hello</td><td>ModuleNotFoundError: django_docker</td></tr><tr><td>Static files</td><td>Collected to /opt/services/static; nginx serves /opt/services/djangoapp/static</td></tr><tr><td>Docker Compose</td><td>Not run</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Where the container would fail</h3>
+          <p>The start command changes into the app folder hello/ before loading django_docker.wsgi, but the project package sits one level up, so gunicorn cannot import it; from the project folder the import works. STATIC_ROOT points two levels above the code, while nginx serves the volume inside the app folder, and nothing runs collectstatic.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Settings for development, not production</h3>
+          <p>DEBUG is on and the secret key is committed in settings.py; the key is hidden in the code view. The committed database is empty.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>Docker Compose was not run; the container behaviour is reproduced from the configuration, not observed.</li>
+          <li>The Dockerfile installs whatever Django pip finds for Python 3.6, which is the 3.2 line, not the 4.1 the project was made with.</li>
+          <li>The assignment comes from the course; the configuration and code are mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, September 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="webpack-build.html"><small>← Previous</small>Webpack build setup</a>
+      <a class="all" href="index.html">All projects</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Django in Docker · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/django-docker-1.html">Dockerfile</option><option value="code/django-docker-2.html">Docker Compose</option><option value="code/django-docker-3.html">Settings (key removed)</option><option value="code/django-docker-4.html">URLs</option><option value="code/django-docker-5.html">View</option><option value="code/django-docker-6.html">Template</option></select>
+      <a href="code/django-docker-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Django in Docker code" data-src="code/django-docker-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

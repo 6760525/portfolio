@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript exercises · demo · Alexey Tyurin</title>
+  
+  <link rel="stylesheet" href="../case.css">
+  <style>.demo{padding:18px 0 48px}.demo h1{font-size:clamp(1.8rem,4.5vw,2.6rem);letter-spacing:-.04em;margin:.3rem 0 .4rem}
+  .demo h1 span{font-size:.55em;color:var(--muted);font-weight:600;letter-spacing:0}.demo-note{max-width:72ch}
+  .app-frame{width:100%;height:70vh;min-height:480px;border:1px solid var(--line);border-radius:18px;background:#fff;margin:.6rem 0 1.4rem}
+  .demo h2{font-size:1.25rem;margin:1.2rem 0 .2rem}
+  .demo-how pre,.task pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem;overflow:auto;font-size:13px;white-space:pre-wrap}
+  .task{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:.8rem 1rem;margin:.7rem 0}
+  .task header{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.task h3{margin:0;font-size:1.05rem}
+  .task button{font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--deep);background:#fff;padding:.3rem .9rem;cursor:pointer}
+  .task .added{color:var(--muted);font-size:.9rem}.task details summary{cursor:pointer;color:var(--muted);margin:.4rem 0}
+  .out:empty{display:none}</style>
+</head>
+<body>
+  <main class="wrap demo">
+    <a class="back" href="../js-exercises.html">← JavaScript exercises: the case</a>
+    <h1>JavaScript exercises <span>· runs in your browser</span></h1>
+    <p class="demo-note">Each button runs the original file in a sandboxed frame of this page and shows what it prints to the
+      console. Task E2 · 1.js asks for a value with prompt(). Output is in Russian, as written.</p>
+    <section class="task" data-id="E2-1"><header><h3>E2 · 1.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 1.
+
+// Напишите программу, которая работала бы следующим образом: в prompt вводится значение. 
+// С помощью унарного плюса (арифметический оператор) необходимо преобразовать его в число, 
+// затем проверить с помощью typeof, принадлежит ли оно к множеству Number.
+//
+// Если это число, то вывести в консоль чётное оно или нечётное.
+// Если передано не число, выведите: «Упс, кажется, вы ошиблись».
+//
+// *NaN, хоть и относится к типу Number, числом не является. Добавьте отдельную проверку для этого значения.
+
+
+let x = prompt(&quot;Введите значение: &quot;);
+
+if ((isNaN(+x)) || (typeof(+x) != &quot;number&quot;) || x == &quot;&quot;)
+   console.log(&quot;Упс, кажется, вы ошиблись&quot;)
+else
+    if (+x % 2 == 0)
+        console.log(&quot;число четное&quot;);
+    else
+        console.log(&quot;число нечетное&quot;);
+</pre></details></section>
+    <section class="task" data-id="E2-2"><header><h3>E2 · 2.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 2.
+
+// Дана переменная Х, которая может принимать любое значение. 
+// Написать программу, которая в зависимости от типа данных Х выводит в консоль сообщение вида: «X — число».
+
+// Опишите три случая: когда х = числу, строке или логическому типу. 
+// В других случаях выводите сообщение: «Тип x не определён».
+
+
+function showType(x) {
+    switch (typeof(x))
+        {
+            case &quot;number&quot;:
+              console.log(`${x} - число`)
+              break;
+            case &quot;string&quot;:
+              console.log(`&quot;${x}&quot; - строка`)
+              break;
+            case &quot;boolean&quot;:
+              console.log(`&lt;${x}&gt; - логическая переменная`)
+              break;
+            default:
+              console.log(&quot;Тип x не определен&quot;)
+          }
+}
+
+
+showType(2022);
+showType(&quot;Привет&quot;);
+showType(1&gt;2);
+showType([1, 2]);
+</pre></details></section>
+    <section class="task" data-id="E2-3"><header><h3>E2 · 3.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 3.
+
+// Дана строка. Необходимо вывести в консоль перевёрнутый вариант. Например, &quot;Hello&quot; -&gt; &quot;olleH&quot;.
+
+let str = &quot;Hello&quot;;
+let newString = &quot;&quot;;
+
+for (var i = str.length - 1; i &gt;= 0; i--)
+    newString += str[i];
+
+console.log(newString);
+</pre></details></section>
+    <section class="task" data-id="E2-4"><header><h3>E2 · 4.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 4.
+
+// Записать в переменную случайное целое число в диапазоне [0; 100]. Используйте объект Math.
+
+let max = 100;
+let x =  Math.floor(Math.random() * max);
+
+console.log(x)</pre></details></section>
+    <section class="task" data-id="E2-5"><header><h3>E2 · 5.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 5.
+
+// Дан произвольный массив. Необходимо вывести количество элементов массива, 
+// затем перебрать его и вывести в консоль каждый элемент массива.
+
+function rnd(max){
+    return Math.floor(Math.random() * max);
+}
+    
+let list = [];
+
+for (let i = 0; i &lt; rnd(20); i++)
+  list.push(rnd(10));
+
+console.log(`Длина массива: ${list.length} элементов`);
+
+for (const element of list)
+  console.log(element);
+</pre></details></section>
+    <section class="task" data-id="E2-6"><header><h3>E2 · 6.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 6.
+
+// Дан массив. Проверить, одинаковые ли элементы в массиве и вывести результат true или false в консоль. 
+// Речь идёт не о двух рядом стоящих одинаковых элементах, а обо всех. 
+// Проверить, все ли элементы в массиве одинаковые.
+
+let arr1 = [1,1,1,1,1];
+let arr2 = [1,1,1,2,3,4,5];
+let res = true;
+
+arr1.forEach(function(item, index, array) {
+    res = res &amp;&amp; item == arr1[0]
+});
+console.log(res)
+
+res = true;
+arr2.forEach(function(item, index, array) {
+    res = res &amp;&amp; item == arr2[0]
+});
+console.log(res)
+</pre></details></section>
+    <section class="task" data-id="E2-7"><header><h3>E2 · 7.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 7.
+
+// Дан массив. Нужно вывести в консоль количество чётных и нечётных элементов в массиве. 
+// Если в массиве есть нулевой элемент, то он учитывается и выводится отдельно. 
+// При выполнении задания необходимо учесть, что массив может содержать не только числа,
+// но и, например, знаки, null и так далее.
+
+let array = [null, &#x27;+&#x27;, 1997, NaN, &#x27;@&#x27;, 0, -16, 1e7, 100500, 0, 0.19, -1.07, 0.00, 2., 14, &#x27;XXI&#x27;, 19];
+
+let odd = 0;
+let even = 0;
+let zero = 0;
+
+array.forEach(function(item, index, array) {
+    if ((!isNaN(item)) &amp;&amp; (typeof(item) == &quot;number&quot;) &amp;&amp; item != 0) {
+        if (item % 2 == 0)
+            even++;
+        else
+            odd++;
+    }
+    else
+        if (item === 0)
+            zero++;
+});
+
+console.log(`Четных чисел: ${even}`)
+console.log(`Нечетных чисел: ${odd}`)
+console.log(`Нулей: ${zero}`)
+</pre></details></section>
+    <section class="task" data-id="E2-8"><header><h3>E2 · 8.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание 8.
+
+// Создайте произвольный массив Map. 
+// Получите его ключи и выведите в консоль все значения в виде «Ключ — Х, значение — Y».
+// Используйте шаблонные строки.
+
+let myMap = new Map()
+
+myMap.set(&#x27;key&#x27;, &#x27;prop&#x27;);
+myMap.set(1, &#x27;prop2&#x27;);
+myMap.set(true, 123);
+
+for (let k of myMap.keys()){
+    console.log(`Ключ — ${k}, значение — ${myMap.get(k)}.`);
+}
+</pre></details></section>
+    <section class="task" data-id="E4-E4_1"><header><h3>E4 · E4_1.js</h3><button type="button">Run</button>
+      <span class="added">+ one call added by the demo: <code>getObjectItems({name: &#x27;Iron&#x27;, power: 1000});</code></span></header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание E4.1.
+
+function getObjectItems(obj){
+    for (let key in obj){
+        if (obj.hasOwnProperty(key)){
+            console.log(`key: ${key}, value: ${obj[key]}`);
+        }
+    }
+}
+</pre></details></section>
+    <section class="task" data-id="E4-E4_2"><header><h3>E4 · E4_2.js</h3><button type="button">Run</button>
+      <span class="added">+ one call added by the demo: <code>console.log(checkObject({a: 1}, &#x27;a&#x27;));</code></span></header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание E4.2.
+
+function checkObject(obj, prop) {
+    return property in obj;
+}
+
+</pre></details></section>
+    <section class="task" data-id="E4-E4_3"><header><h3>E4 · E4_3.js</h3><button type="button">Run</button>
+      <span class="added">+ one call added by the demo: <code>console.log(typeof createObject(), JSON.stringify(createObject()));</code></span></header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание E4.3.
+
+function createObject() {
+    const obj = {};
+    return obj;
+}
+</pre></details></section>
+    <section class="task" data-id="E4-E4_4"><header><h3>E4 · E4_4.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание E4.4.
+
+function Device (power, plugged) {
+    this.power = power;
+    this.plugged = false;
+}
+
+Device.prototype.plugIn = function () {
+    this.plugged = true;
+}
+Device.prototype.plugOut = function () {
+    this.plugged = false;
+}
+Device.prototype.getPower = function () {
+    console.log(`Мощность: ${this.power}`);
+}
+Device.prototype.setPower = function (power) {
+    this.power = power
+}
+
+function Iron (power, plugged, model) {
+    Device.call(this, power, plugged)
+    this.model = model;
+ }
+Iron.prototype = new Device()
+
+function Computer (power, plugged, type) {
+    Device.call(this, power, plugged)
+    this.type = type
+}
+Computer.prototype = new Device()
+
+function TV (power, plugged, size) {
+    Device.call(this, power, plugged)
+    this.size = size
+}
+TV.prototype = new Device()
+
+const iron = new Iron(1000, false, &#x27;Rowenta DG8624U1&#x27;)
+const cPort = new Computer(500, false, &#x27;laptop&#x27;)
+const cDesk = new Computer(800, false, &#x27;desktop&#x27;)
+const tv21 = new TV(200, &#x27;Samsung 21 in&#x27;, 21)
+const tv75 = new TV(400, &#x27;Sony 75 in&#x27;, 75)
+
+const devices = [iron, cPort, cDesk, tv21, tv75]
+
+iron.plugIn()
+iron.setPower(1500)
+cDesk.plugIn()
+tv75.plugIn()
+
+let consumption = 0
+for (const d of devices) {
+  console.log(d)
+  if (d.plugged) {
+    consumption += d.power
+  }
+}
+console.log(`Total power consumption is ${consumption}`)
+</pre></details></section>
+    <section class="task" data-id="E4-E4_5"><header><h3>E4 · E4_5.js</h3><button type="button">Run</button>
+      </header>
+      <pre class="out" aria-live="polite"></pre>
+      <details><summary>Code as committed</summary><pre>// Задание E4.5.
+
+class Device {
+    constructor (power, plugged){
+        this.power = power;
+        this.plugged = false;
+    }
+
+    plugIn () {
+        this.plugged = true;
+    }
+
+    plugOut () {
+        this.plugged = false;
+    }
+
+    getPower () {
+        console.log(`Мощность: ${this.power}`);
+    }
+
+    setPower (power) {
+        this.power = power
+    }
+}
+
+
+class Iron extends Device {
+    constructor (power, plugged, model) {
+        super(power, plugged)
+        this.model = model;
+    }
+}
+
+class Computer extends Device {
+    constructor (power, plugged, type) {
+        super(power, plugged)
+        this.type = type;
+    }
+}
+
+class TV extends Device {
+    constructor (power, plugged, size) {
+        super(power, plugged)
+        this.size = size;
+    }
+}
+
+const iron = new Iron(1000, false, &#x27;Rowenta DG8624U1&#x27;)
+const cPort = new Computer(500, false, &#x27;laptop&#x27;)
+const cDesk = new Computer(800, false, &#x27;desktop&#x27;)
+const tv21 = new TV(200, &#x27;Samsung 21 in&#x27;, 21)
+const tv75 = new TV(400, &#x27;Sony 75 in&#x27;, 75)
+
+const devices = [iron, cPort, cDesk, tv21, tv75]
+
+iron.plugIn()
+iron.setPower(1500)
+cDesk.plugIn()
+tv75.plugIn()
+
+let consumption = 0
+for (const d of devices) {
+  console.log(d)
+  if (d.plugged) {
+    consumption += d.power
+  }
+}
+console.log(`Total power consumption is ${consumption}`)
+</pre></details></section>
+    <script type="application/json" id="tasks">{"E2-1": {"code": "// Задание 1.\n\n// Напишите программу, которая работала бы следующим образом: в prompt вводится значение. \n// С помощью унарного плюса (арифметический оператор) необходимо преобразовать его в число, \n// затем проверить с помощью typeof, принадлежит ли оно к множеству Number.\n//\n// Если это число, то вывести в консоль чётное оно или нечётное.\n// Если передано не число, выведите: «Упс, кажется, вы ошиблись».\n//\n// *NaN, хоть и относится к типу Number, числом не является. Добавьте отдельную проверку для этого значения.\n\n\nlet x = prompt(\"Введите значение: \");\n\nif ((isNaN(+x)) || (typeof(+x) != \"number\") || x == \"\")\n   console.log(\"Упс, кажется, вы ошиблись\")\nelse\n    if (+x % 2 == 0)\n        console.log(\"число четное\");\n    else\n        console.log(\"число нечетное\");\n", "added": ""}, "E2-2": {"code": "// Задание 2.\n\n// Дана переменная Х, которая может принимать любое значение. \n// Написать программу, которая в зависимости от типа данных Х выводит в консоль сообщение вида: «X — число».\n\n// Опишите три случая: когда х = числу, строке или логическому типу. \n// В других случаях выводите сообщение: «Тип x не определён».\n\n\nfunction showType(x) {\n    switch (typeof(x))\n        {\n            case \"number\":\n              console.log(`${x} - число`)\n              break;\n            case \"string\":\n              console.log(`\"${x}\" - строка`)\n              break;\n            case \"boolean\":\n              console.log(`<${x}> - логическая переменная`)\n              break;\n            default:\n              console.log(\"Тип x не определен\")\n          }\n}\n\n\nshowType(2022);\nshowType(\"Привет\");\nshowType(1>2);\nshowType([1, 2]);\n", "added": ""}, "E2-3": {"code": "// Задание 3.\n\n// Дана строка. Необходимо вывести в консоль перевёрнутый вариант. Например, \"Hello\" -> \"olleH\".\n\nlet str = \"Hello\";\nlet newString = \"\";\n\nfor (var i = str.length - 1; i >= 0; i--)\n    newString += str[i];\n\nconsole.log(newString);\n", "added": ""}, "E2-4": {"code": "// Задание 4.\n\n// Записать в переменную случайное целое число в диапазоне [0; 100]. Используйте объект Math.\n\nlet max = 100;\nlet x =  Math.floor(Math.random() * max);\n\nconsole.log(x)", "added": ""}, "E2-5": {"code": "// Задание 5.\n\n// Дан произвольный массив. Необходимо вывести количество элементов массива, \n// затем перебрать его и вывести в консоль каждый элемент массива.\n\nfunction rnd(max){\n    return Math.floor(Math.random() * max);\n}\n    \nlet list = [];\n\nfor (let i = 0; i < rnd(20); i++)\n  list.push(rnd(10));\n\nconsole.log(`Длина массива: ${list.length} элементов`);\n\nfor (const element of list)\n  console.log(element);\n", "added": ""}, "E2-6": {"code": "// Задание 6.\n\n// Дан массив. Проверить, одинаковые ли элементы в массиве и вывести результат true или false в консоль. \n// Речь идёт не о двух рядом стоящих одинаковых элементах, а обо всех. \n// Проверить, все ли элементы в массиве одинаковые.\n\nlet arr1 = [1,1,1,1,1];\nlet arr2 = [1,1,1,2,3,4,5];\nlet res = true;\n\narr1.forEach(function(item, index, array) {\n    res = res && item == arr1[0]\n});\nconsole.log(res)\n\nres = true;\narr2.forEach(function(item, index, array) {\n    res = res && item == arr2[0]\n});\nconsole.log(res)\n", "added": ""}, "E2-7": {"code": "// Задание 7.\n\n// Дан массив. Нужно вывести в консоль количество чётных и нечётных элементов в массиве. \n// Если в массиве есть нулевой элемент, то он учитывается и выводится отдельно. \n// При выполнении задания необходимо учесть, что массив может содержать не только числа,\n// но и, например, знаки, null и так далее.\n\nlet array = [null, '+', 1997, NaN, '@', 0, -16, 1e7, 100500, 0, 0.19, -1.07, 0.00, 2., 14, 'XXI', 19];\n\nlet odd = 0;\nlet even = 0;\nlet zero = 0;\n\narray.forEach(function(item, index, array) {\n    if ((!isNaN(item)) && (typeof(item) == \"number\") && item != 0) {\n        if (item % 2 == 0)\n            even++;\n        else\n            odd++;\n    }\n    else\n        if (item === 0)\n            zero++;\n});\n\nconsole.log(`Четных чисел: ${even}`)\nconsole.log(`Нечетных чисел: ${odd}`)\nconsole.log(`Нулей: ${zero}`)\n", "added": ""}, "E2-8": {"code": "// Задание 8.\n\n// Создайте произвольный массив Map. \n// Получите его ключи и выведите в консоль все значения в виде «Ключ — Х, значение — Y».\n// Используйте шаблонные строки.\n\nlet myMap = new Map()\n\nmyMap.set('key', 'prop');\nmyMap.set(1, 'prop2');\nmyMap.set(true, 123);\n\nfor (let k of myMap.keys()){\n    console.log(`Ключ — ${k}, значение — ${myMap.get(k)}.`);\n}\n", "added": ""}, "E4-E4_1": {"code": "// Задание E4.1.\n\nfunction getObjectItems(obj){\n    for (let key in obj){\n        if (obj.hasOwnProperty(key)){\n            console.log(`key: ${key}, value: ${obj[key]}`);\n        }\n    }\n}\n", "added": "getObjectItems({name: 'Iron', power: 1000});"}, "E4-E4_2": {"code": "// Задание E4.2.\n\nfunction checkObject(obj, prop) {\n    return property in obj;\n}\n\n", "added": "console.log(checkObject({a: 1}, 'a'));"}, "E4-E4_3": {"code": "// Задание E4.3.\n\nfunction createObject() {\n    const obj = {};\n    return obj;\n}\n", "added": "console.log(typeof createObject(), JSON.stringify(createObject()));"}, "E4-E4_4": {"code": "// Задание E4.4.\n\nfunction Device (power, plugged) {\n    this.power = power;\n    this.plugged = false;\n}\n\nDevice.prototype.plugIn = function () {\n    this.plugged = true;\n}\nDevice.prototype.plugOut = function () {\n    this.plugged = false;\n}\nDevice.prototype.getPower = function () {\n    console.log(`Мощность: ${this.power}`);\n}\nDevice.prototype.setPower = function (power) {\n    this.power = power\n}\n\nfunction Iron (power, plugged, model) {\n    Device.call(this, power, plugged)\n    this.model = model;\n }\nIron.prototype = new Device()\n\nfunction Computer (power, plugged, type) {\n    Device.call(this, power, plugged)\n    this.type = type\n}\nComputer.prototype = new Device()\n\nfunction TV (power, plugged, size) {\n    Device.call(this, power, plugged)\n    this.size = size\n}\nTV.prototype = new Device()\n\nconst iron = new Iron(1000, false, 'Rowenta DG8624U1')\nconst cPort = new Computer(500, false, 'laptop')\nconst cDesk = new Computer(800, false, 'desktop')\nconst tv21 = new TV(200, 'Samsung 21 in', 21)\nconst tv75 = new TV(400, 'Sony 75 in', 75)\n\nconst devices = [iron, cPort, cDesk, tv21, tv75]\n\niron.plugIn()\niron.setPower(1500)\ncDesk.plugIn()\ntv75.plugIn()\n\nlet consumption = 0\nfor (const d of devices) {\n  console.log(d)\n  if (d.plugged) {\n    consumption += d.power\n  }\n}\nconsole.log(`Total power consumption is ${consumption}`)\n", "added": ""}, "E4-E4_5": {"code": "// Задание E4.5.\n\nclass Device {\n    constructor (power, plugged){\n        this.power = power;\n        this.plugged = false;\n    }\n\n    plugIn () {\n        this.plugged = true;\n    }\n\n    plugOut () {\n        this.plugged = false;\n    }\n\n    getPower () {\n        console.log(`Мощность: ${this.power}`);\n    }\n\n    setPower (power) {\n        this.power = power\n    }\n}\n\n\nclass Iron extends Device {\n    constructor (power, plugged, model) {\n        super(power, plugged)\n        this.model = model;\n    }\n}\n\nclass Computer extends Device {\n    constructor (power, plugged, type) {\n        super(power, plugged)\n        this.type = type;\n    }\n}\n\nclass TV extends Device {\n    constructor (power, plugged, size) {\n        super(power, plugged)\n        this.size = size;\n    }\n}\n\nconst iron = new Iron(1000, false, 'Rowenta DG8624U1')\nconst cPort = new Computer(500, false, 'laptop')\nconst cDesk = new Computer(800, false, 'desktop')\nconst tv21 = new TV(200, 'Samsung 21 in', 21)\nconst tv75 = new TV(400, 'Sony 75 in', 75)\n\nconst devices = [iron, cPort, cDesk, tv21, tv75]\n\niron.plugIn()\niron.setPower(1500)\ncDesk.plugIn()\ntv75.plugIn()\n\nlet consumption = 0\nfor (const d of devices) {\n  console.log(d)\n  if (d.plugged) {\n    consumption += d.power\n  }\n}\nconsole.log(`Total power consumption is ${consumption}`)\n", "added": ""}}</script>
+    <script>/* demo runner, not part of the project: runs a file in a sandboxed frame and shows what it logs */
+    (function () {
+      var tasks = JSON.parse(document.getElementById('tasks').textContent);
+      var shim = "<script>function f(v){if(typeof v==='string')return v;if(v&&typeof v==='object'){var n=v.constructor&&v.constructor.name;return (n&&n!=='Object'?n+' ':'')+JSON.stringify(v);}return String(v);}" +
+        "console.log=function(){parent.postMessage({id:ID,line:[].map.call(arguments,f).join(' ')},'*');};" +
+        "window.onerror=function(m){parent.postMessage({id:ID,line:'Error: '+m},'*');};<\/script>";
+      window.addEventListener('message', function (e) {
+        var box = document.querySelector('.task[data-id="' + e.data.id + '"] .out');
+        if (box) box.textContent += e.data.line + '\n';
+      });
+      document.querySelectorAll('.task button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var card = b.closest('.task'), id = card.dataset.id, t = tasks[id];
+          card.querySelector('.out').textContent = '';
+          var old = card.querySelector('iframe'); if (old) old.remove();
+          var fr = document.createElement('iframe');
+          fr.setAttribute('sandbox', 'allow-scripts allow-modals'); fr.hidden = true;
+          var esc = function (s) { return s.replace(/<\/script/gi, '<\\/script'); };
+          fr.srcdoc = shim.replace(/ID/g, JSON.stringify(id)) + '<script>' + esc(t.code) + (t.added ? '\n' + esc(t.added) : '') + '<\/script>';
+          card.appendChild(fr);
+        });
+      });
+    })();
+    </script>
+  </main>
+</body>
+</html>

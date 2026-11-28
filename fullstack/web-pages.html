@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a few hand-written pages link up, lay out and animate without any framework?">
+  <title>First web pages · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · March–May 2022</p>
+        <h1 id="title">First web pages</h1>
+        <p class="sub">Course assignments · HTML, CSS and JavaScript</p>
+        <p class="lead">Can a few hand-written pages link up, lay out and animate without any framework?</p>
+        <p class="task"><strong>The task.</strong> Two assignments from the front-end part of the program, both written about characters from the 1986 film Kin-dza-dza!: a three-page site (home, about, contacts) in plain HTML with one stylesheet, and a single profile page with a CSS layout, Bootstrap Icons and a small JavaScript slideshow.</p>
+        <div class="key"><span class="key-value">20 of 20</span><p>local links, images and stylesheets on the four pages resolve in 2026; the only outside resources are an icon font and a Wikipedia link.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/sm-web-pages.svg" alt="Local references per page, all resolving: site home 5, about 5, contacts 4, profile page 6." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>4</strong><span>pages</span></li>
+      <li><strong>2</strong><span>stylesheets</span></li>
+      <li><strong>3</strong><span>slides, 2 s each</span></li>
+      <li><strong>0</strong><span>frameworks</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Site</h3><p>Three pages with the same header menu, linked to each other, and one shared stylesheet.</p></li>
+        <li><h3>Profile</h3><p>A two-column card with a photo, contact details and a text block, laid out in CSS.</p></li>
+        <li><h3>Slideshow</h3><p>A short script hides all slides and shows the next one every two seconds, starting again after the last.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>The pages were opened as committed and every reference in them was checked.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>Local links, images, stylesheets</td><td>20 of 20 resolve</td></tr><tr><td>Slideshow</td><td>3 slides, one every 2 seconds, in a loop</td></tr><tr><td>Outside resources</td><td>Bootstrap Icons from a CDN; a Wikipedia link</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Placeholder text</h3>
+          <p>Both pages fill their body text with quotations and descriptions taken from other sources; they are filler for the layout.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>There is no live demo here: the pages use stills from the film and quoted texts that are not mine to publish.</li>
+          <li>The assignments come from the course; the markup and styles are mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, March–May 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="news-feed.html"><small>← Previous</small>News over WebSocket</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="js-exercises.html"><small>Next →</small>JavaScript exercises</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">First web pages · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/web-pages-1.html">Site: home</option><option value="code/web-pages-2.html">Site: about</option><option value="code/web-pages-3.html">Site: contacts</option><option value="code/web-pages-4.html">Site: styles</option><option value="code/web-pages-5.html">Profile page</option><option value="code/web-pages-6.html">Profile styles</option><option value="code/web-pages-7.html">Slideshow</option></select>
+      <a href="code/web-pages-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="First web pages code" data-src="code/web-pages-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

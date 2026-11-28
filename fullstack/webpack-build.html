@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a front-end project be built, linted and served from configuration alone?">
+  <title>Webpack build setup · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · June 2022</p>
+        <h1 id="title">Webpack build setup</h1>
+        <p class="sub">Course assignment · webpack, Pug, linters</p>
+        <p class="lead">Can a front-end project be built, linted and served from configuration alone?</p>
+        <p class="task"><strong>The task.</strong> An assignment on front-end tooling: separate development, development-server and production webpack configurations, a Pug page template, CSS extraction and minification, ESLint and Stylelint with a pre-commit hook, and a button that loads contacts from json-server.</p>
+        <div class="key"><span class="key-value">NaN</span><p>is what the current source would print as &quot;2pi&quot;: it calls sum(2) instead of multiply(2). The committed build is older and prints &quot;sum = 30&quot;, so the build in the repository does not match its source.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button> <a class="demo-open" href="web/webpack-build.html">Open the app ↗</a></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/sm-webpack.svg" alt="Diagram: source files go through webpack to the dist folder, and the page loads contacts from json-server. The production build fails on the template path, the linters cannot start, and the committed build is older than the source." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>3</strong><span>webpack configurations</span></li>
+      <li><strong>2</strong><span>linters configured</span></li>
+      <li><strong>3</strong><span>contacts in the sample data</span></li>
+      <li><strong>1</strong><span>committed build</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Configure</h3><p>Development, development-server and production configurations, with HtmlWebpackPlugin, CSS extraction, Terser and CSS minimizers.</p></li>
+        <li><h3>Lint</h3><p>ESLint and Stylelint, run by a Husky pre-commit hook.</p></li>
+        <li><h3>Page</h3><p>A Pug template with a button; the script fetches contacts from json-server on port 3000 and lists their fields.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>Installed from package.json with npm (no lock file is committed, so the newest versions within its ranges), then built into separate folders; the committed build was left untouched.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>Production build</td><td>Fails: the page template path points one folder too high</td></tr><tr><td>Development build</td><td>Builds the bundle, with 3 errors</td></tr><tr><td>ESLint</td><td>Cannot start: its config extends a Stylelint config</td></tr><tr><td>Stylelint</td><td>Cannot load stylelint-config-standard, which is not installed</td></tr><tr><td>Committed build vs source</td><td>Different: &quot;sum = 30&quot; against &quot;2pi = NaN&quot;</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>The tooling never ran cleanly</h3>
+          <p>The production template is given as ../src/index.pug, which resolves outside the project, so the production build produces nothing. The ESLint config extends stylelint-config-standard, a Stylelint preset, and that preset is missing from the dependencies, so neither linter can run and the pre-commit hook cannot pass.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>Versions are the newest within the 2022 ranges, not the exact 2022 ones, because no lock file is committed.</li>
+          <li>The demo runs the committed build; it answers its json-server request from the committed sample data.</li>
+          <li>The assignment comes from the course; the configuration and code are mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, June 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button> <a class="demo-open" href="web/webpack-build.html">Open the app ↗</a></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="js-exercises.html"><small>← Previous</small>JavaScript exercises</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="django-docker.html"><small>Next →</small>Django in Docker</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Webpack build setup · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/webpack-build-1.html">package.json</option><option value="code/webpack-build-2.html">Production config</option><option value="code/webpack-build-3.html">Development config</option><option value="code/webpack-build-4.html">Dev server config</option><option value="code/webpack-build-5.html">Page template</option><option value="code/webpack-build-6.html">Script</option><option value="code/webpack-build-7.html">Math module</option><option value="code/webpack-build-8.html">ESLint config</option><option value="code/webpack-build-9.html">Sample data</option></select>
+      <a href="code/webpack-build-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Webpack build setup code" data-src="code/webpack-build-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

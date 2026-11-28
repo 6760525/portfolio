@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img" aria-label="Outcome of 200 games: the player won 68, the computer won 73, and 59 stopped with an error." font-family="system-ui, -apple-system, sans-serif">
+<text x="218" y="33" text-anchor="end" font-size="17" fill="#152a29">Player won</text>
+<rect x="230" y="12" width="300" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="12" width="279.5" height="30" rx="4" fill="#467b70"/>
+<text x="517.5" y="33" font-size="17" font-weight="650" fill="#152a29">68</text>
+<text x="218" y="79" text-anchor="end" font-size="17" fill="#152a29">Computer won</text>
+<rect x="230" y="58" width="300" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="58" width="300.0" height="30" rx="4" fill="#154d43"/>
+<text x="538.0" y="79" font-size="17" font-weight="650" fill="#152a29">73</text>
+<text x="218" y="125" text-anchor="end" font-size="17" fill="#152a29">Stopped with an error</text>
+<rect x="230" y="104" width="300" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="104" width="242.5" height="30" rx="4" fill="#b0473a"/>
+<text x="480.5" y="125" font-size="17" font-weight="650" fill="#152a29">59</text>
+<text x="12" y="170" font-size="15" fill="#485f5a">200 games with the original code; the player shoots at random.</text>
+</svg>

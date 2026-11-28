@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Do the first JavaScript exercises still run and give the right answers?">
+  <title>JavaScript exercises · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · March–April 2022</p>
+        <h1 id="title">JavaScript exercises</h1>
+        <p class="sub">Course assignments · JavaScript basics</p>
+        <p class="lead">Do the first JavaScript exercises still run and give the right answers?</p>
+        <p class="task"><strong>The task.</strong> Two homework sets from the JavaScript modules: eight tasks on types, strings, random numbers, arrays and Map (E2), and five on objects, ending with a small model of household devices and their power use, written once with constructor functions and prototypes and once with classes (E4).</p>
+        <div class="key"><span class="key-value">12 of 13</span><p>files run as written in 2026. The thirteenth defines a function that throws a ReferenceError when called, because it uses a variable name that does not exist.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button> <a class="demo-open" href="web/js-exercises.html">Open the app ↗</a></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/sm-js.svg" alt="JavaScript exercises: 8 E2 tasks and 4 E4 tasks run as written; 1 E4 task fails with a ReferenceError when its function is called." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>13</strong><span>tasks</span></li>
+      <li><strong>2</strong><span>homework sets</span></li>
+      <li><strong>2</strong><span>versions of one model</span></li>
+      <li><strong>2,700</strong><span>watts, same in both</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Basics (E2)</h3><p>Parity of a number typed into prompt(), type checks, reversing a string, a random integer, array length and contents, equal elements, even and odd counts, and Map entries.</p></li>
+        <li><h3>Objects (E4)</h3><p>Listing an object&#x27;s own properties, checking a property, creating an empty object.</p></li>
+        <li><h3>Devices</h3><p>Device, Iron, Computer and TV with power and plug state; the total power of the plugged-in devices, first with prototypes, then with classes.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 re-check covered</h3>
+          <p>Every file was run in Node 18, with the prompt() answers supplied (7, 10 and &quot;abc&quot; for the first task).</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>Parity: 7, 10, &quot;abc&quot;</td><td>odd, even, an error message</td></tr><tr><td>Other E2 tasks</td><td>Run and print the expected values</td></tr><tr><td>Prototypes and classes</td><td>Both print the same five devices and 2,700 W</td></tr><tr><td>checkObject(obj, prop)</td><td>ReferenceError: property is not defined</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>A name slip and a lost argument</h3>
+          <p>checkObject takes prop but tests property, so it fails on its first call. In the device model, the constructor ignores its plugged argument, and the two TVs are created with their model names in that position, so the names are dropped; the totals are still right.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>Short course exercises, shown as part of the program record rather than as projects.</li>
+          <li>The tasks come from the course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, March–April 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button> <a class="demo-open" href="web/js-exercises.html">Open the app ↗</a></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="web-pages.html"><small>← Previous</small>First web pages</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="webpack-build.html"><small>Next →</small>Webpack build setup</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">JavaScript exercises · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/js-exercises-1.html">E2 task 1</option><option value="code/js-exercises-2.html">E2 task 2</option><option value="code/js-exercises-3.html">E2 task 3</option><option value="code/js-exercises-4.html">E2 task 4</option><option value="code/js-exercises-5.html">E2 task 5</option><option value="code/js-exercises-6.html">E2 task 6</option><option value="code/js-exercises-7.html">E2 task 7</option><option value="code/js-exercises-8.html">E2 task 8</option><option value="code/js-exercises-9.html">E4 task 1</option><option value="code/js-exercises-10.html">E4 task 2</option><option value="code/js-exercises-11.html">E4 task 3</option><option value="code/js-exercises-12.html">E4 task 4</option><option value="code/js-exercises-13.html">E4 task 5</option></select>
+      <a href="code/js-exercises-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="JavaScript exercises code" data-src="code/js-exercises-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

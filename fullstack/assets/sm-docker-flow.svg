@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 178" role="img" aria-label="Diagram: the browser reaches nginx on port 8000, which proxies to gunicorn running Django and serves static files from a shared volume. gunicorn starts in the wrong folder, and the static folders of Django and nginx differ." font-family="system-ui, -apple-system, sans-serif">
+<rect x="20" y="30" width="128" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="84" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">Browser</text><text x="84" y="84" text-anchor="middle" font-size="13" fill="#485f5a">localhost:8000</text>
+<rect x="170" y="30" width="128" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="235" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">nginx 1.13</text><text x="235" y="84" text-anchor="middle" font-size="13" fill="#485f5a">proxy, /static/</text>
+<path d="M148 67h15" stroke="#152a29" stroke-width="2"/><path d="M164 62l7 5-7 5z" fill="#152a29"/>
+<rect x="321" y="30" width="128" height="74" rx="10" fill="#f6e8df" stroke="#9a4a2a" stroke-width="1.5"/><text x="385" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">gunicorn</text><text x="385" y="84" text-anchor="middle" font-size="13" fill="#485f5a">--chdir hello</text>
+<path d="M299 67h15" stroke="#152a29" stroke-width="2"/><path d="M314 62l7 5-7 5z" fill="#152a29"/>
+<rect x="472" y="30" width="128" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="536" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">Django</text><text x="536" y="84" text-anchor="middle" font-size="13" fill="#485f5a">one page</text>
+<path d="M450 67h15" stroke="#152a29" stroke-width="2"/><path d="M464 62l7 5-7 5z" fill="#152a29"/>
+<text x="20" y="136" font-size="14" fill="#485f5a">gunicorn starts inside hello/ and cannot import django_docker, the project package one level up.</text>
+<text x="20" y="157" font-size="14" fill="#485f5a">STATIC_ROOT is /opt/services/static; nginx serves /opt/services/djangoapp/static; no collectstatic runs.</text>
+</svg>

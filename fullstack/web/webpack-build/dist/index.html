@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  
+  <script>/* demo adapter, not part of the project: answers the json-server request from database.json */(function(){var f=window.fetch;window.fetch=function(u,o){return /^http:\/\/localhost:3000\/contacts\/?$/.test(String(u))?f('contacts.json',o):f(u,o);};})();</script>
+  <link rel="stylesheet" type="text/css" href="main.css">
+  <title>Webpack App</title>
+<script defer src="main.js"></script><link href="main.css" rel="stylesheet"></head>
+<div class="sum"></div>
+<h3>Get data from JSON-server</h3>
+<button class="btn">Get Contacts</button>
+<div class="jsonData"></div>

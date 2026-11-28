@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News page · demo · Alexey Tyurin</title>
+  <link rel="stylesheet" href="../case.css">
+  <style>.demo{padding:18px 0 48px}.demo h1{font-size:clamp(1.8rem,4.5vw,2.6rem);letter-spacing:-.04em;margin:.3rem 0 .4rem}
+  .demo h1 span{font-size:.55em;color:var(--muted);font-weight:600;letter-spacing:0}.demo-note{max-width:72ch}
+  .app-frame{width:100%;height:460px;border:1px solid var(--line);border-radius:18px;background:#fff;margin:1rem 0 .6rem}
+  .sender{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem}
+  .sender input{flex:1;min-width:200px;font:inherit;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px}
+  .sender button{font:700 .95rem system-ui;border:0;border-radius:999px;padding:.55rem 1rem;background:var(--accent);color:var(--deep);cursor:pointer}
+  .demo-how pre{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem;overflow:auto;font-size:13px}</style>
+</head>
+<body>
+  <main class="wrap demo">
+    <a class="back" href="../news-feed.html">← News page: the case</a>
+    <h1>News page <span>· runs in your browser</span></h1>
+    <p class="demo-note">The original page from August 2022, unchanged, with a stand-in for its WebSocket server. In the frame,
+      press «Подключиться» (connect), then «Получить сообщения» (receive messages). Send a message below as another client,
+      or <a href="news-feed.html" target="_blank" rel="noopener">open the demo in a second tab</a> to see «Someone joined».</p>
+    <iframe class="app-frame" src="news/index.html" title="News page (original)"></iframe>
+    <form class="sender" id="sender"><label for="msg">Another client:</label><input id="msg" value="Breaking: the demo works" autocomplete="off"><button>Send</button></form>
+    <details class="demo-how"><summary>How this demo runs</summary>
+      <p>server.py needs aiohttp, which a static site cannot run. A short script added to the page replaces the browser's
+        WebSocket with one that behaves as server.py's handler does, checked against the real server with aiohttp's test
+        client. jQuery is loaded over https instead of http. The page is otherwise the original.</p><pre>&lt;script&gt;/* demo adapter, not part of the project: see the page around this frame */
+(function () {
+  var ch = new BroadcastChannel(&#x27;fpw40-f9-demo&#x27;);
+  function Fake(url) {
+    var self = this; self.url = url; self.readyState = 0; self.id = Math.random().toString(36).slice(2);
+    self._h = function (e) { var m = e.data; if (m.to === &#x27;all&#x27; &amp;&amp; m.from !== self.id) self._deliver(m.text); };
+    setTimeout(function () {
+      self.readyState = 1; ch.addEventListener(&#x27;message&#x27;, self._h);
+      if (self.onopen) self.onopen({ type: &#x27;open&#x27; });
+      self._deliver(&#x27;Welcome!!!&#x27;);
+      ch.postMessage({ to: &#x27;all&#x27;, from: self.id, text: &#x27;Someone joined&#x27; });
+    }, 150);
+  }
+  Fake.prototype._deliver = function (text) { if (this.readyState === 1 &amp;&amp; this.onmessage) this.onmessage({ data: text }); };
+  Fake.prototype.send = function (text) { ch.postMessage({ to: &#x27;all&#x27;, from: this.id, text: String(text) }); };
+  Fake.prototype.close = function () {
+    if (this.readyState !== 1) return; this.readyState = 3; ch.removeEventListener(&#x27;message&#x27;, this._h);
+    ch.postMessage({ to: &#x27;all&#x27;, from: this.id, text: &#x27;Someone disconnected.&#x27; });
+    var s = this; setTimeout(function () { if (s.onclose) s.onclose({ type: &#x27;close&#x27; }); }, 50);
+  };
+  window.WebSocket = Fake;
+})();&lt;/script&gt;</pre></details>
+  </main>
+  <script>
+    (function () {
+      var ch = new BroadcastChannel('fpw40-f9-demo'), id = 'sender-' + Math.random().toString(36).slice(2);
+      document.getElementById('sender').addEventListener('submit', function (e) {
+        e.preventDefault(); var v = document.getElementById('msg').value.trim();
+        if (v) ch.postMessage({ to: 'all', from: id, text: v });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Game (battleship.py)</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}.note{font:13px system-ui,sans-serif;color:#485f5a;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>Game (battleship.py) · Project1/battleship.py</h1><p class="note">Source as committed. Keys, passwords, mail logins and e-mail addresses are replaced with placeholders.</p><div class="highlight"><pre><span></span><span class="c1"># -*- coding: utf-8 -*-</span>
+<span class="sd">"""Battleship.ipynb</span>
+
+<span class="sd"># Imports and Constants</span>
+<span class="sd">"""</span>
+
+<span class="c1">#Imports</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">randint</span>
+
+<span class="c1">#Constants</span>
+<span class="n">CLASS_OF_SHIP</span> <span class="o">=</span> <span class="p">{</span><span class="mi">4</span><span class="p">:</span> <span class="s1">'Battleship'</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s1">'Cruiser'</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s1">'Destroyer'</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="s1">'Submarine'</span><span class="p">}</span>
+
+<span class="c1"># The game's square field size</span>
+<span class="n">FIELD_SIZE</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="c1">#FIELD_SIZE = 10</span>
+
+<span class="c1"># The game's fleet structure: key - number of decks, value - number of ships</span>
+<span class="n">FLEET</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span> 
+<span class="c1">#FLEET = {4:1, 3: 2, 2: 3, 1: 4}</span>
+
+<span class="n">VAXIS</span> <span class="o">=</span> <span class="p">[</span><span class="nb">chr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="s1">'A'</span><span class="p">),</span> <span class="nb">ord</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span><span class="o">+</span><span class="n">FIELD_SIZE</span><span class="o">+</span><span class="mi">1</span><span class="p">)]</span>
+
+<span class="n">EMPTY_CHAR</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0x25CC</span><span class="p">)</span>
+<span class="n">SHIP_CHAR</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0x25A3</span><span class="p">)</span>
+<span class="n">CONTOUR_CHAR</span> <span class="o">=</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0x25AB</span><span class="p">)</span> 
+<span class="n">DAMAGE_CHAR</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[95m'</span> <span class="o">+</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0x25CF</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[0m'</span>
+<span class="n">DESTROY_CHAR</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[91m'</span> <span class="o">+</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0x25A3</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[0m'</span>
+<span class="n">MISS_CHAR</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[91m'</span> <span class="o">+</span> <span class="nb">chr</span><span class="p">(</span><span class="mh">0x29B8</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\033</span><span class="s1">[0m'</span>
+
+<span class="c1"># empty circle 0x25CB</span>
+
+<span class="sd">"""# Exceptions"""</span>
+
+<span class="c1"># Classes of Exceptions:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoardOutException</span><span class="p">(</span><span class="ne">BaseException</span><span class="p">):</span>
+  <span class="k">pass</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SpotBusyException</span><span class="p">(</span><span class="ne">BaseException</span><span class="p">):</span>
+  <span class="k">pass</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">OutOfSpaceException</span><span class="p">(</span><span class="ne">BaseException</span><span class="p">):</span>
+  <span class="k">pass</span>
+
+<span class="sd">"""# Dot class"""</span>
+
+<span class="c1"># Dot is a class for coordinates on the game's field</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dot</span><span class="p">:</span>
+  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">get_x</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">get_y</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span>
+
+  <span class="c1"># checks if a dot is on the board</span>
+  <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">Dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">VAXIS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">]</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1">'</span>
+
+<span class="sd">"""# Ship class"""</span>
+
+<span class="c1"># Ships</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Ship</span><span class="p">:</span>
+  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">length</span> <span class="o">=</span> <span class="n">length</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">dot</span> <span class="o">=</span> <span class="n">dot</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">dir</span> <span class="o">=</span> <span class="nb">dir</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">lifes</span> <span class="o">=</span> <span class="n">length</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">dots</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="c1"># Returns list of all ship's dots</span>
+    <span class="n">dots_list</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">get_y</span><span class="p">()</span>
+    <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dir</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">):</span>
+      <span class="n">dots_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Dot</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">dy</span><span class="p">))</span>
+    <span class="k">return</span><span class="p">(</span><span class="n">dots_list</span><span class="p">)</span>
+
+<span class="sd">"""# Board class</span>
+
+<span class="sd">"""</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Board</span><span class="p">:</span>
+  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">field</span> <span class="o">=</span> <span class="p">[[</span><span class="n">EMPTY_CHAR</span><span class="p">]</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">)]</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">adots</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># list of dots available on the Board</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">ships</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># list of ships on the Board</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">lifes</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">FLEET</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="c1"># total number of dots occupied by alife ships</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">):</span>
+      <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">adots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Dot</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">))</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">add_ship</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ship</span><span class="p">):</span>
+    <span class="c1"># adds a Ship on the Board</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">adots</span> <span class="o">==</span> <span class="p">[]:</span>
+      <span class="k">raise</span> <span class="n">OutOfSpaceException</span>
+
+    <span class="n">sd</span> <span class="o">=</span> <span class="n">ship</span><span class="o">.</span><span class="n">dots</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adots</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">sd</span><span class="p">):</span> <span class="c1"># if all ship's dots are available</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">adots</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adots</span> <span class="k">if</span> <span class="p">(</span><span class="n">d</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sd</span><span class="p">)]</span> <span class="c1"># reduce the number of available dots</span>
+      <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">sd</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">x</span><span class="p">][</span><span class="n">d</span><span class="o">.</span><span class="n">y</span><span class="p">]</span> <span class="o">=</span> <span class="n">SHIP_CHAR</span> <span class="c1"># put a ship char on the field</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">ships</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ship</span><span class="p">)</span> <span class="c1"># add the Ship on the Board</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">ship</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="c1"># add contour of the Ship on the Board</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="k">raise</span> <span class="n">BoardOutException</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">contour</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ship</span><span class="p">,</span> <span class="n">full</span><span class="p">):</span>
+    <span class="c1"># adds a contour (full or particular) of the ship on the Board's field</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ship</span><span class="o">.</span><span class="n">dots</span><span class="p">():</span>
+      <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+          <span class="n">cx</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">i</span>
+          <span class="n">cy</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">get_y</span><span class="p">()</span> <span class="o">+</span> <span class="n">j</span>
+          <span class="n">cd</span> <span class="o">=</span> <span class="n">Dot</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">)</span>
+          <span class="k">if</span> <span class="n">cd</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adots</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">full</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+              <span class="bp">self</span><span class="o">.</span><span class="n">adots</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">cd</span><span class="p">)</span>
+              <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">cx</span><span class="p">][</span><span class="n">cy</span><span class="p">]</span> <span class="o">==</span> <span class="n">EMPTY_CHAR</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">cx</span><span class="p">][</span><span class="n">cy</span><span class="p">]</span> <span class="o">=</span> <span class="n">CONTOUR_CHAR</span> 
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">show_board</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hid</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">hid</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[90m'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'  '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">' |</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s1">2</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' |'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">)):</span>
+      <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">' </span><span class="si">{</span><span class="n">VAXIS</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s1"> | '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+      <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">i</span><span class="p">])):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s1"> | '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[0m'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">show_boards</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">oppboard</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[2J'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span> <span class="c1"># clear the screen here</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"This is your grid:"</span><span class="p">,</span> <span class="s2">" "</span> <span class="o">*</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"This is your opponent's grid:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">' '</span> <span class="o">*</span> <span class="mi">10</span><span class="p">,</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'  '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">' |</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s1">2</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' |'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' '</span> <span class="o">*</span> <span class="mi">14</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">oppboard</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">' |</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s1">2</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' |'</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">' '</span> <span class="o">*</span> <span class="mi">10</span><span class="p">,</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">))</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">)):</span>
+      <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">' </span><span class="si">{</span><span class="n">VAXIS</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s1"> | '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+      <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">i</span><span class="p">])):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s1"> | '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s1">' '</span> <span class="o">*</span> <span class="mi">10</span><span class="p">,</span> <span class="sa">f</span><span class="s1">' </span><span class="si">{</span><span class="n">VAXIS</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s1"> | '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+      <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">oppboard</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">i</span><span class="p">])):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">oppboard</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s1"> | '</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">' '</span> <span class="o">*</span> <span class="mi">10</span><span class="p">,</span><span class="s1">'-'</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="o">+</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ships</span><span class="p">)</span><span class="si">}</span><span class="s1"> ships afloat'</span><span class="p">,</span> <span class="s1">' '</span> <span class="o">*</span> <span class="mi">24</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">oppboard</span><span class="o">.</span><span class="n">lifes</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">oppboard</span><span class="o">.</span><span class="n">ships</span><span class="p">)</span><span class="si">}</span><span class="s1"> ships afloat'</span><span class="p">)</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">out</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dot</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">dot</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">dot</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">FIELD_SIZE</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">dot</span><span class="o">.</span><span class="n">get_y</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">dot</span><span class="o">.</span><span class="n">get_y</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">FIELD_SIZE</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+      <span class="k">return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">busy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dot</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">dot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adots</span><span class="p">:</span>
+      <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="k">return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">find_ship</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dot</span><span class="p">):</span> <span class="c1"># returns a Ship if a dot is assosiated with the Ship on the Board</span>
+    <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ships</span><span class="p">:</span>
+      <span class="k">if</span> <span class="n">dot</span> <span class="ow">in</span> <span class="n">each</span><span class="o">.</span><span class="n">dots</span><span class="p">():</span>
+        <span class="k">return</span><span class="p">(</span><span class="n">each</span><span class="p">)</span>
+    <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">shot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dot</span><span class="p">):</span> <span class="c1"># returns a Ship if it is destroyed, True if it is damaged, and False if the shot missed the target</span>
+    <span class="n">ship</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_ship</span><span class="p">(</span><span class="n">dot</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ship</span><span class="p">:</span>
+      <span class="n">ship</span><span class="o">.</span><span class="n">lifes</span> <span class="o">-=</span> <span class="mi">1</span>
+      <span class="k">if</span> <span class="n">ship</span><span class="o">.</span><span class="n">lifes</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+      <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span><span class="p">(</span><span class="n">ship</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="sd">"""# Tools"""</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">los</span><span class="p">):</span>
+  <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">los</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">los</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="n">los</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span>
+  <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">los</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">los</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="n">los</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+  <span class="k">else</span><span class="p">:</span> <span class="k">raise</span> <span class="n">BoardOutException</span>
+
+  <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">FIELD_SIZE</span><span class="p">:</span> <span class="n">x</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+  <span class="k">elif</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">VAXIS</span><span class="p">:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">VAXIS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+  <span class="k">else</span><span class="p">:</span> <span class="k">raise</span> <span class="n">BoardOutException</span>
+
+  <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">FIELD_SIZE</span><span class="p">:</span> <span class="n">y</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+  <span class="k">else</span><span class="p">:</span> <span class="k">raise</span> <span class="n">BoardOutException</span>
+
+  <span class="k">return</span><span class="p">(</span><span class="n">Dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+
+<span class="sd">"""# Player class"""</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Player</span><span class="p">:</span>
+  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">board</span><span class="p">,</span> <span class="n">oppboard</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">board</span> <span class="o">=</span> <span class="n">board</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">oppboard</span> <span class="o">=</span> <span class="n">oppboard</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">nextmovearound</span> <span class="o">=</span> <span class="kc">None</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="c1"># the method will be inherited and redefined in the child classes</span>
+    <span class="k">pass</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="c1"># returns a dot for shot</span>
+    <span class="k">return</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ask</span><span class="p">())</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AI</span><span class="p">(</span><span class="n">Player</span><span class="p">):</span>
+  <span class="k">def</span><span class="w"> </span><span class="nf">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nextmovearound</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span> 
+      <span class="k">for</span> <span class="n">dot</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Dot</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Dot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Dot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">Dot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nextmovearound</span> <span class="o">+</span> <span class="n">dot</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">adots</span><span class="p">:</span>
+          <span class="k">return</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nextmovearound</span> <span class="o">+</span> <span class="n">dot</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="c1"># here is a simple AI logic based on a random shot</span>
+      <span class="n">dot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">adots</span><span class="p">[</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">adots</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
+      <span class="k">return</span><span class="p">(</span><span class="n">dot</span><span class="p">)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">Player</span><span class="p">):</span>
+  <span class="k">def</span><span class="w"> </span><span class="nf">ask</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+      <span class="k">try</span><span class="p">:</span>
+        <span class="n">answer</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s1">'Your turn [row, col] (:q to quit): '</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">answer</span> <span class="o">==</span> <span class="p">[</span><span class="s1">':q'</span><span class="p">]:</span> 
+          <span class="k">return</span><span class="p">(</span><span class="n">Dot</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+          <span class="n">dot</span> <span class="o">=</span> <span class="n">parse</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">busy</span><span class="p">(</span><span class="n">dot</span><span class="p">):</span> 
+          <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dot </span><span class="si">{</span><span class="n">dot</span><span class="si">}</span><span class="s1"> is not available for shot! Try again.'</span><span class="p">)</span>
+          <span class="k">continue</span>
+      <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'You have to enter coordinates as a letter (row) and a number (column)! Try again.'</span><span class="p">)</span>
+      <span class="k">except</span> <span class="n">BoardOutException</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The dot is out of the Board! Try again.'</span><span class="p">)</span>
+      <span class="k">else</span><span class="p">:</span> <span class="k">return</span><span class="p">(</span><span class="n">dot</span><span class="p">)</span>
+
+<span class="sd">"""# Game class"""</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Game</span><span class="p">:</span>
+  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span> <span class="o">=</span> <span class="n">Board</span><span class="p">()</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">ai_board</span> <span class="o">=</span> <span class="n">Board</span><span class="p">()</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">user_oppboard</span> <span class="o">=</span> <span class="n">Board</span><span class="p">()</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">ai_oppboard</span> <span class="o">=</span> <span class="n">Board</span><span class="p">()</span>
+
+    <span class="bp">self</span><span class="o">.</span><span class="n">user</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_oppboard</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">ai</span> <span class="o">=</span> <span class="n">AI</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ai_board</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ai_oppboard</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">players</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ai</span><span class="p">]</span>
+
+    <span class="bp">self</span><span class="o">.</span><span class="n">turn</span> <span class="o">=</span> <span class="kc">False</span>
+     
+  <span class="k">def</span><span class="w"> </span><span class="nf">random_board</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">board</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">board</span><span class="o">.</span><span class="n">ships</span><span class="p">)</span> <span class="o">!=</span> <span class="n">board</span><span class="o">.</span><span class="n">lifes</span><span class="p">:</span>
+      <span class="n">board</span><span class="o">.</span><span class="n">adots</span><span class="p">,</span> <span class="n">board</span><span class="o">.</span><span class="n">ships</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+      <span class="n">board</span><span class="o">.</span><span class="n">field</span> <span class="o">=</span> <span class="p">[[</span><span class="n">EMPTY_CHAR</span><span class="p">]</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">)]</span>
+      <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">):</span>
+          <span class="n">board</span><span class="o">.</span><span class="n">adots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Dot</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">))</span>
+
+      <span class="k">for</span> <span class="n">sub_fleet</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">FLEET</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sub_fleet</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+          <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+              <span class="k">if</span> <span class="n">board</span><span class="o">.</span><span class="n">adots</span> <span class="o">==</span> <span class="p">[]:</span> <span class="k">raise</span> <span class="n">OutOfSpaceException</span>
+              <span class="n">dot</span> <span class="o">=</span> <span class="n">board</span><span class="o">.</span><span class="n">adots</span><span class="p">[</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">board</span><span class="o">.</span><span class="n">adots</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
+              <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">vh</span> <span class="o">=</span> <span class="n">dot</span><span class="o">.</span><span class="n">get_x</span><span class="p">(),</span> <span class="n">dot</span><span class="o">.</span><span class="n">get_y</span><span class="p">(),</span> <span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+              <span class="n">board</span><span class="o">.</span><span class="n">add_ship</span><span class="p">(</span><span class="n">Ship</span><span class="p">(</span><span class="n">sub_fleet</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dot</span><span class="p">,</span> <span class="n">vh</span><span class="p">))</span>
+              <span class="k">break</span>
+            <span class="k">except</span> <span class="n">SpotBusyException</span><span class="p">:</span>
+              <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'There is not enough space for the ship here! Try to rotate it.'</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">BoardOutException</span><span class="p">:</span> 
+              <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'This position is busy or out of the Board! You can try to put it horizontally.'</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span> 
+              <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"It's required a letter or a number for the row and a number for the column at least! Try again."</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">OutOfSpaceException</span><span class="p">:</span> 
+              <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'No free spots on the field! Try again.'</span><span class="p">)</span>
+              <span class="k">break</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">manual_board</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">ships</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">lifes</span><span class="p">:</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">adots</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">ships</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">field</span> <span class="o">=</span> <span class="p">[[</span><span class="n">EMPTY_CHAR</span><span class="p">]</span> <span class="o">*</span> <span class="n">FIELD_SIZE</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">)]</span>
+      <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">FIELD_SIZE</span><span class="p">):</span>
+          <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">adots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Dot</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">))</span>
+
+      <span class="nb">print</span><span class="p">(</span><span class="s2">"Enter a letter for the row and a number for the column"</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s2">"Add a dash '-' at the end to place the ship horizontally. Don't use separators."</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s2">"For example: 'B2-' will be located horizontally starting from B2"</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">()</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s1">'Here is your Board. Please put your ships on it (:q to quit):'</span><span class="p">)</span>
+
+      <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">show_board</span><span class="p">()</span>
+
+      <span class="k">for</span> <span class="n">sub_fleet</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">FLEET</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sub_fleet</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+          <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+              <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">adots</span> <span class="o">==</span> <span class="p">[]:</span> <span class="k">raise</span> <span class="n">OutOfSpaceException</span>
+              <span class="n">ship_data</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sub_fleet</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">-deck ship #</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1"> (</span><span class="si">{</span><span class="n">CLASS_OF_SHIP</span><span class="p">[</span><span class="n">sub_fleet</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s1">): [row][col][direction]: '</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+              <span class="k">if</span> <span class="n">ship_data</span> <span class="o">==</span> <span class="s1">':Q'</span><span class="p">:</span> <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+              <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ship_data</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">ValueError</span>
+              <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="k">else</span> <span class="n">VAXIS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ship_data</span><span class="p">[:</span><span class="mi">2</span><span class="p">]]</span>
+              <span class="nb">dir</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">ship_data</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-'</span> <span class="k">else</span> <span class="mi">0</span>
+              <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">add_ship</span><span class="p">(</span><span class="n">Ship</span><span class="p">(</span><span class="n">sub_fleet</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Dot</span><span class="p">(</span><span class="n">row</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="nb">dir</span><span class="p">))</span>
+              <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">show_board</span><span class="p">()</span>
+              <span class="k">break</span>
+            <span class="k">except</span> <span class="n">SpotBusyException</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'There is not enough space for the ship here! Try to rotate it.'</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">BoardOutException</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'This position is busy or out of the Board! You can try to put it horizontally.'</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"It's required a letter or a number for the row and a number for the column at least! Try again."</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">OutOfSpaceException</span><span class="p">:</span> 
+              <span class="nb">print</span><span class="p">(</span><span class="s1">'No free spots on the field! Try again.'</span><span class="p">)</span>
+              <span class="k">break</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">loop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">pronoun</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'You'</span><span class="p">,</span> <span class="s1">'AI'</span><span class="p">]</span>
+    <span class="n">turn</span> <span class="o">=</span> <span class="o">~</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s1">'Do you want to start? [Y/n]'</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'N'</span><span class="p">)</span>
+  
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+      <span class="n">move</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">move</span><span class="p">()</span> <span class="c1"># get a dot to shoot</span>
+      <span class="k">if</span> <span class="n">move</span> <span class="o">==</span> <span class="n">Dot</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span> <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+      <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">pronoun</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="si">}</span><span class="s1"> shot at the </span><span class="si">{</span><span class="n">move</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+      <span class="n">shot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="o">~</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">shot</span><span class="p">(</span><span class="n">move</span><span class="p">)</span>
+      <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">shot</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'Ship'</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[91m</span><span class="si">{</span><span class="n">pronoun</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="si">}</span><span class="s1"> sunk a </span><span class="si">{</span><span class="n">CLASS_OF_SHIP</span><span class="p">[</span><span class="n">shot</span><span class="o">.</span><span class="n">length</span><span class="p">]</span><span class="si">}</span><span class="s1">!</span><span class="se">\033</span><span class="s1">[0m'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="n">shot</span><span class="o">.</span><span class="n">dots</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="o">~</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">each</span><span class="o">.</span><span class="n">get_x</span><span class="p">()][</span><span class="n">each</span><span class="o">.</span><span class="n">get_y</span><span class="p">()]</span> <span class="o">=</span> <span class="n">DESTROY_CHAR</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">each</span><span class="o">.</span><span class="n">get_x</span><span class="p">()][</span><span class="n">each</span><span class="o">.</span><span class="n">get_y</span><span class="p">()]</span> <span class="o">=</span> <span class="n">DESTROY_CHAR</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="o">~</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">shot</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">shot</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="o">~</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">ships</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">shot</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">ships</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">shot</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">nextmovearound</span> <span class="o">=</span> <span class="kc">None</span>
+      <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">shot</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="o">~</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">move</span><span class="o">.</span><span class="n">get_x</span><span class="p">()][</span><span class="n">move</span><span class="o">.</span><span class="n">get_y</span><span class="p">()]</span> <span class="o">=</span> <span class="n">DAMAGE_CHAR</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">move</span><span class="o">.</span><span class="n">get_x</span><span class="p">()][</span><span class="n">move</span><span class="o">.</span><span class="n">get_y</span><span class="p">()]</span> <span class="o">=</span> <span class="n">DAMAGE_CHAR</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="o">~</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">Ship</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">Ship</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="kc">False</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">nextmovearound</span> <span class="o">=</span> <span class="n">move</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[91m</span><span class="si">{</span><span class="n">pronoun</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="si">}</span><span class="s1"> hit a warship!</span><span class="se">\033</span><span class="s1">[0m'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="o">~</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">board</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">move</span><span class="o">.</span><span class="n">get_x</span><span class="p">()][</span><span class="n">move</span><span class="o">.</span><span class="n">get_y</span><span class="p">()]</span> <span class="o">=</span> <span class="n">MISS_CHAR</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">field</span><span class="p">[</span><span class="n">move</span><span class="o">.</span><span class="n">get_x</span><span class="p">()][</span><span class="n">move</span><span class="o">.</span><span class="n">get_y</span><span class="p">()]</span> <span class="o">=</span> <span class="n">MISS_CHAR</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">players</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="o">.</span><span class="n">oppboard</span><span class="o">.</span><span class="n">adots</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">move</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[91m</span><span class="si">{</span><span class="n">pronoun</span><span class="p">[</span><span class="n">turn</span><span class="p">]</span><span class="si">}</span><span class="s1"> missed!</span><span class="se">\033</span><span class="s1">[0m'</span><span class="p">)</span>
+            <span class="n">turn</span> <span class="o">=</span> <span class="o">~</span><span class="n">turn</span>
+
+      <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">move</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">!=</span> <span class="s1">'Dot'</span><span class="p">:</span>
+        <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+      <span class="nb">input</span><span class="p">(</span><span class="s1">'Press Enter to continue...'</span><span class="p">)</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">show_boards</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_oppboard</span><span class="p">)</span>
+
+      <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">ships</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[91mAI won!!!</span><span class="se">\033</span><span class="s1">[0m'</span><span class="p">)</span>
+        <span class="k">return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+      <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ai_board</span><span class="o">.</span><span class="n">ships</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\033</span><span class="s1">[91mYou won!!!</span><span class="se">\033</span><span class="s1">[0m'</span><span class="p">)</span>
+        <span class="k">return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+  <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">input</span><span class="p">(</span><span class="s1">'Do you need help to settle your fleet? [Y/n]'</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">!=</span> <span class="s1">'N'</span><span class="p">:</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">random_board</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="bp">self</span><span class="o">.</span><span class="n">manual_board</span><span class="p">()</span>
+    
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">ships</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">lifes</span><span class="p">:</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s1">'The game is cancelled!'</span><span class="p">)</span>
+      <span class="k">return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+      
+    <span class="bp">self</span><span class="o">.</span><span class="n">random_board</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ai_board</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'This is an AI board. For test purposes only!'</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">ai_board</span><span class="o">.</span><span class="n">show_board</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="bp">self</span><span class="o">.</span><span class="n">user_board</span><span class="o">.</span><span class="n">show_boards</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_oppboard</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">loop</span><span class="p">():</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s1">'The game is over!'</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="nb">print</span><span class="p">(</span><span class="s1">'The game is cancelled!'</span><span class="p">)</span>
+
+<span class="sd">"""# Main"""</span>
+
+
+
+<span class="c1"># Main</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+  <span class="n">game</span> <span class="o">=</span> <span class="n">Game</span><span class="p">()</span>
+  <span class="n">game</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+</pre></div>
+</body></html>

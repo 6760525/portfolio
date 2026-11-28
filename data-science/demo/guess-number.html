@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the number · demo · Alexey Tyurin</title>
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="term.css">
+</head>
+<body>
+  <main class="wrap demo">
+    <a class="back" href="../guess-number.html">← Guess the number: the case</a>
+    <h1>Guess the number <span>· runs in your browser</span></h1>
+    <p class="demo-note">The original 2021 code, unchanged, running in Python 3.14 in this page (Pyodide). The first start downloads Python, about 10 MB.</p>
+    <section class="term" aria-label="Program output and input">
+      <div class="term-bar"><span id="term-status" role="status">Loading…</span><button type="button" id="term-restart">Restart</button></div>
+      <pre id="term-out" tabindex="0"></pre>
+      <form id="term-form" autocomplete="off"><label for="term-in">Input</label><input id="term-in" disabled spellcheck="false" autocapitalize="off"><button>Enter</button></form>
+    </section>
+    <details class="demo-how"><summary>How this demo runs</summary><p>Imports the original game_v3.py (October 2021) and calls its functions. Adapter: a small menu, because the project itself has no interactive mode. Attempts are counted the way each function counts them. The scores print in Russian, as the 2021 code was written.</p><pre>import game_v3 as g
+names = {&#x27;1&#x27;: (&#x27;random guess&#x27;, g.random_predict), &#x27;2&#x27;: (&#x27;random split&#x27;, g.random_division_predict),
+         &#x27;3&#x27;: (&#x27;digit by digit&#x27;, g.by_category_predict), &#x27;4&#x27;: (&#x27;halving&#x27;, g.half_division_predict)}
+print(&#x27;Guess the number: the computer looks for a number from 1 to 100.&#x27;)
+while True:
+    print()
+    print(&#x27;Type a number from 1 to 100 to see how each strategy finds it,&#x27;)
+    print(&#x27;&quot;s&quot; to score all four strategies over 1,000 games, or &quot;q&quot; to quit.&#x27;)
+    a = input(&#x27;&gt; &#x27;).strip().lower()
+    if a in (&#x27;q&#x27;, &#x27;quit&#x27;, &#x27;exit&#x27;):
+        print(&#x27;Bye.&#x27;); break
+    if a == &#x27;s&#x27;:
+        for key, (name, f) in names.items():
+            print(f&#x27;{name:&gt;15}: &#x27;, end=&#x27;&#x27;); g.score_game(f)
+        continue
+    if a.isdigit() and 1 &lt;= int(a) &lt;= 100:
+        for key, (name, f) in names.items():
+            print(f&#x27;{name:&gt;15}: found {a} after {f(int(a))} attempts&#x27;)
+    else:
+        print(&#x27;Please type a number from 1 to 100, &quot;s&quot; or &quot;q&quot;.&#x27;)
+</pre><p>Program file: <a href="game_v3.py">game_v3.py</a>, a copy of the file in the repository.</p></details>
+  </main>
+  <script>window.DEMO = {"packages": ["numpy"], "files": {"game_v3.py": "game_v3.py"}, "code": "import game_v3 as g\nnames = {'1': ('random guess', g.random_predict), '2': ('random split', g.random_division_predict),\n         '3': ('digit by digit', g.by_category_predict), '4': ('halving', g.half_division_predict)}\nprint('Guess the number: the computer looks for a number from 1 to 100.')\nwhile True:\n    print()\n    print('Type a number from 1 to 100 to see how each strategy finds it,')\n    print('\"s\" to score all four strategies over 1,000 games, or \"q\" to quit.')\n    a = input('> ').strip().lower()\n    if a in ('q', 'quit', 'exit'):\n        print('Bye.'); break\n    if a == 's':\n        for key, (name, f) in names.items():\n            print(f'{name:>15}: ', end=''); g.score_game(f)\n        continue\n    if a.isdigit() and 1 <= int(a) <= 100:\n        for key, (name, f) in names.items():\n            print(f'{name:>15}: found {a} after {f(int(a))} attempts')\n    else:\n        print('Please type a number from 1 to 100, \"s\" or \"q\".')\n"};</script>
+  <script src="term.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-tac-toe · JavaScript version · Alexey Tyurin</title>
+  <link rel="stylesheet" href="../case.css">
+  <style>
+    .ttt{padding:18px 0 48px}
+    .ttt h1{font-size:clamp(1.8rem,4.5vw,2.6rem);letter-spacing:-.04em;margin:.3rem 0 .4rem}
+    .ttt h1 span{font-size:.55em;color:var(--muted);font-weight:600;letter-spacing:0}
+    .ttt-note{max-width:70ch}
+    .ttt-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:start;margin-top:1rem}
+    .ttt-board{background:var(--deep);border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(18,56,51,.25)}
+    .ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .ttt-cell{aspect-ratio:1;border:0;border-radius:16px;background:#1c4a43;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s;padding:0}
+    .ttt-cell:hover:not(:disabled){background:#245a52;transform:translateY(-2px)}
+    .ttt-cell:disabled{cursor:default}
+    .ttt-cell:focus-visible{outline:3px solid #b8e9a1;outline-offset:2px}
+    .ttt-cell svg{width:62%;height:62%}
+    .ttt-cell.win{background:#2f6b4f}
+    .mark-x path{stroke:#b8e9a1;stroke-width:12;stroke-linecap:round;fill:none;stroke-dasharray:120;stroke-dashoffset:120;animation:draw .35s ease forwards}
+    .mark-x path+path{animation-delay:.12s}
+    .mark-o circle{stroke:#f2d38b;stroke-width:12;fill:none;stroke-dasharray:240;stroke-dashoffset:240;animation:draw .45s ease forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.mark-x path,.mark-o circle{animation:none;stroke-dashoffset:0}}
+    .ttt-labels{display:grid;grid-template-columns:repeat(3,1fr);color:#9cc8bb;font:600 .8rem system-ui;text-align:center;margin:0 0 6px}
+    .ttt-side{display:grid;gap:14px}
+    .ttt-status{font:700 1.25rem system-ui;color:var(--ink);min-height:1.6em}
+    .ttt-buttons{display:flex;flex-wrap:wrap;gap:8px}
+    .ttt-buttons button{font:700 .95rem system-ui;border:0;border-radius:999px;padding:.6rem 1.1rem;cursor:pointer;background:var(--accent);color:var(--deep)}
+    .ttt-buttons button.alt{background:#fff;border:2px solid var(--accent)}
+    .ttt-score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .ttt-score div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;text-align:center}
+    .ttt-score strong{display:block;font-size:1.6rem;color:var(--deep)}
+    .ttt-score span{font-size:.8rem;color:var(--muted)}
+    .ttt-log{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);min-height:3em}
+    .ttt-rule{font-size:.85rem;color:var(--muted)}
+    @media (max-width:760px){.ttt-wrap{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap ttt">
+    <a class="back" href="../tic-tac-toe.html">← Tic-tac-toe: the case</a>
+    <h1>Tic-tac-toe <span>· JavaScript version</span></h1>
+    <p class="ttt-note">A 2026 port to JavaScript of the computer player from the 2021 program, for comparison with
+      <a href="../demo/tic-tac-toe.html">the original Python running in the terminal</a>. The four rules are the same, in the
+      same order, so the computer makes the same choices and the same mistakes. The interface is new.</p>
+    <div class="ttt-wrap">
+      <div class="ttt-board">
+        <div class="ttt-labels" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+        <div class="ttt-grid" id="grid" role="grid" aria-label="Board"></div>
+      </div>
+      <div class="ttt-side">
+        <div class="ttt-status" id="status" role="status" aria-live="polite"></div>
+        <div class="ttt-buttons">
+          <button type="button" id="you-first">New game: you start (✕)</button>
+          <button type="button" id="ai-first" class="alt">New game: computer starts</button>
+        </div>
+        <div class="ttt-score" aria-label="Score">
+          <div><strong id="s-you">0</strong><span>you</span></div>
+          <div><strong id="s-tie">0</strong><span>draws</span></div>
+          <div><strong id="s-ai">0</strong><span>computer</span></div>
+        </div>
+        <div class="ttt-log" id="log" aria-label="Moves"></div>
+        <p class="ttt-rule" id="rule"></p>
+      </div>
+    </div>
+  </main>
+  <script>
+  // Port of x-0.py (October 2021): crosses always move first; the computer's move() applies, in order:
+  // 1 win now, 2 block the player's win, 3 take the centre, 4 pick among the cells whose rank (open lines through the
+  // cell for its own symbol) is highest, at random.
+  (() => {
+    const X = '✕', O = '◯', N = 3, ROWS = 'ABC', COLS = '123';
+    const grid = document.getElementById('grid'), statusEl = document.getElementById('status');
+    const logEl = document.getElementById('log'), ruleEl = document.getElementById('rule');
+    const score = { you: 0, tie: 0, ai: 0 };
+    let f, me, you, step, over, moves;
+    const name = (i, j) => ROWS[i] + COLS[j];
+    const line = (cells, s) => cells.every((c) => c === s);
+    const free = (cells, s) => cells.every((c) => c !== s);  // no piece of symbol s in the line
+    const row = (i) => f[i], col = (j) => f.map((r) => r[j]);
+    const diag = () => [0, 1, 2].map((k) => f[k][k]), anti = () => [0, 1, 2].map((k) => f[2 - k][k]);
+
+    function checkWin() {
+      for (const s of [X, O]) {
+        for (let i = 0; i < N; i++) if (line(col(i), s) || line(row(i), s)) return s;
+        if (line(diag(), s) || line(anti(), s)) return s;
+      }
+      return f.flat().includes(' ') ? null : '-';
+    }
+    function ranking() {
+      const ranks = [];
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+        if (f[i][j] !== ' ') continue;
+        let xr = free(row(i), O) + free(col(j), O), or = free(row(i), X) + free(col(j), X);
+        if (i === j) { xr += free(diag(), O); or += free(diag(), X); }
+        if (i + j === 2) { xr += free(anti(), O); or += free(anti(), X); }
+        ranks.push({ i, j, x: xr, o: or });
+      }
+      return ranks;
+    }
+    function aiMove() {
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+        if (f[i][j] !== ' ') continue;
+        f[i][j] = me; if (checkWin() === me) { f[i][j] = ' '; return [i, j, 'Rule 1: it wins on this move.']; }
+        f[i][j] = you; if (checkWin() === you) { f[i][j] = ' '; return [i, j, 'Rule 2: it blocks your winning move.']; }
+        f[i][j] = ' ';
+      }
+      if (f[1][1] === ' ') return [1, 1, 'Rule 3: it takes the centre.'];
+      const ranks = ranking(), key = me === X ? 'x' : 'o';
+      const best = Math.max(...ranks.map((r) => r[key]));
+      const pick = ranks.filter((r) => r[key] === best);
+      const r = pick[Math.floor(Math.random() * pick.length)];
+      return [r.i, r.j, `Rule 4: one of ${pick.length} cell${pick.length > 1 ? 's' : ''} with the most open lines (${best}).`];
+    }
+    function mark(s) {
+      return s === X
+        ? '<svg class="mark-x" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 22 78 78"/><path d="M78 22 22 78"/></svg>'
+        : '<svg class="mark-o" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32"/></svg>';
+    }
+    function winningCells() {
+      const all = [];
+      for (let i = 0; i < N; i++) { all.push([[i, 0], [i, 1], [i, 2]]); all.push([[0, i], [1, i], [2, i]]); }
+      all.push([[0, 0], [1, 1], [2, 2]]); all.push([[2, 0], [1, 1], [0, 2]]);
+      return all.filter((l) => l.every(([a, b]) => f[a][b] !== ' ' && f[a][b] === f[l[0][0]][l[0][1]])).flat();
+    }
+    function draw() {
+      const win = over ? winningCells().map(([a, b]) => a * 3 + b) : [];
+      [...grid.children].forEach((cell, k) => {
+        const i = Math.floor(k / 3), j = k % 3, s = f[i][j];
+        if (s !== ' ' && !cell.dataset.s) { cell.innerHTML = mark(s); cell.dataset.s = s; }
+        cell.disabled = over || s !== ' ' || step !== you;
+        cell.setAttribute('aria-label', name(i, j) + (s === ' ' ? ', empty' : s === X ? ', cross' : ', nought'));
+        cell.classList.toggle('win', win.includes(k));
+      });
+      logEl.textContent = moves.length ? moves.map(([s, c]) => s + ' ' + c).join('  ·  ') : 'No moves yet.';
+    }
+    function finish() {
+      const w = checkWin();
+      if (!w) return false;
+      over = true;
+      if (w === '-') { score.tie++; statusEl.textContent = 'A draw.'; }
+      else if (w === me) { score.ai++; statusEl.textContent = 'The computer wins.'; }
+      else { score.you++; statusEl.textContent = 'You win! The four rules missed this.'; }
+      for (const k of ['you', 'tie', 'ai']) document.getElementById('s-' + k).textContent = score[k];
+      return true;
+    }
+    function play(i, j, who) {
+      f[i][j] = who; moves.push([who, name(i, j)]);
+      step = who === X ? O : X;
+      const done = finish();
+      draw();
+      if (!done && step === me) {
+        statusEl.textContent = 'The computer is thinking…';
+        setTimeout(() => { const [a, b, why] = aiMove(); ruleEl.textContent = 'Computer: ' + why; play(a, b, me); }, 380);
+      } else if (!done) statusEl.textContent = 'Your move (' + you + ').';
+    }
+    function start(userFirst) {
+      f = [[' ', ' ', ' '], [' ', ' ', ' '], [' ', ' ', ' ']];
+      [me, you] = userFirst ? [O, X] : [X, O];
+      step = X; over = false; moves = []; ruleEl.textContent = '';
+      grid.innerHTML = '';
+      for (let k = 0; k < 9; k++) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'ttt-cell'; b.setAttribute('role', 'gridcell');
+        b.addEventListener('click', () => { if (!over && step === you) play(Math.floor(k / 3), k % 3, you); });
+        grid.appendChild(b);
+      }
+      draw();
+      if (step === me) play(...aiMove().slice(0, 2), me); else statusEl.textContent = 'Your move (' + you + ').';
+    }
+    document.getElementById('you-first').addEventListener('click', () => start(true));
+    document.getElementById('ai-first').addEventListener('click', () => start(false));
+    start(true);
+  })();
+  </script>
+</body>
+</html>

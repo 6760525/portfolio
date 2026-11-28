@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" role="img" aria-label="JavaScript exercises: 8 E2 tasks and 4 E4 tasks run as written; 1 E4 task fails with a ReferenceError when its function is called." font-family="system-ui, -apple-system, sans-serif">
+<text x="228" y="33" text-anchor="end" font-size="17" fill="#152a29">E2 tasks run as written</text>
+<rect x="240" y="12" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="12" width="264.0" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">8</text>
+<text x="240" y="60" font-size="15" fill="#485f5a">Types, strings, numbers, arrays, Map</text>
+<text x="228" y="91" text-anchor="end" font-size="17" fill="#152a29">E4 tasks run as written</text>
+<rect x="240" y="70" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="70" width="132.0" height="30" rx="4" fill="#154d43"/>
+<text x="380.0" y="91" font-size="17" font-weight="650" fill="#152a29">4</text>
+<text x="240" y="118" font-size="15" fill="#485f5a">Objects; the device model twice</text>
+<text x="228" y="149" text-anchor="end" font-size="17" fill="#152a29">E4 task fails when called</text>
+<rect x="240" y="128" width="264" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="240" y="128" width="33.0" height="30" rx="4" fill="#467b70"/>
+<text x="281.0" y="149" font-size="17" font-weight="650" fill="#152a29">1</text>
+<text x="240" y="176" font-size="15" fill="#485f5a">ReferenceError: a misspelled name</text>
+<text x="12" y="206" font-size="15" fill="#485f5a">The 13 JavaScript files, run in Node 18 in 2026.</text>
+</svg>

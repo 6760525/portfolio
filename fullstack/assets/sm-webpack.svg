@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 199" role="img" aria-label="Diagram: source files go through webpack to the dist folder, and the page loads contacts from json-server. The production build fails on the template path, the linters cannot start, and the committed build is older than the source." font-family="system-ui, -apple-system, sans-serif">
+<rect x="20" y="30" width="128" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="84" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">src/</text><text x="84" y="84" text-anchor="middle" font-size="13" fill="#485f5a">index.js, math.js, Pug</text>
+<rect x="170" y="30" width="128" height="74" rx="10" fill="#f6e8df" stroke="#9a4a2a" stroke-width="1.5"/><text x="235" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">webpack</text><text x="235" y="84" text-anchor="middle" font-size="13" fill="#485f5a">3 configurations</text>
+<path d="M148 67h15" stroke="#152a29" stroke-width="2"/><path d="M164 62l7 5-7 5z" fill="#152a29"/>
+<rect x="321" y="30" width="128" height="74" rx="10" fill="#f6e8df" stroke="#9a4a2a" stroke-width="1.5"/><text x="385" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">dist/</text><text x="385" y="84" text-anchor="middle" font-size="13" fill="#485f5a">committed, older</text>
+<path d="M299 67h15" stroke="#152a29" stroke-width="2"/><path d="M314 62l7 5-7 5z" fill="#152a29"/>
+<rect x="472" y="30" width="128" height="74" rx="10" fill="#e2efe9" stroke="#467b70" stroke-width="1.5"/><text x="536" y="62" text-anchor="middle" font-size="15" font-weight="650" fill="#152a29">json-server</text><text x="536" y="84" text-anchor="middle" font-size="13" fill="#485f5a">database.json</text>
+<path d="M450 67h15" stroke="#152a29" stroke-width="2"/><path d="M464 62l7 5-7 5z" fill="#152a29"/>
+<text x="20" y="136" font-size="14" fill="#485f5a">Production build: the page template path points outside the project, so nothing is produced.</text>
+<text x="20" y="157" font-size="14" fill="#485f5a">Linters: ESLint extends a Stylelint preset that is not installed; neither can start.</text>
+<text x="20" y="178" font-size="14" fill="#485f5a">The committed dist/ prints &quot;sum = 30&quot;; the current source would print &quot;2pi = NaN&quot;.</text>
+</svg>

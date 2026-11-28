@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a React front end and a Django REST API be built as two separate apps that talk over JSON?">
+  <title>Recipes · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · July 2022</p>
+        <h1 id="title">Recipes</h1>
+        <p class="sub">Course project · React front end, Django REST API</p>
+        <p class="lead">Can a React front end and a Django REST API be built as two separate apps that talk over JSON?</p>
+        <p class="task"><strong>The task.</strong> A full-stack project: a Django REST framework API for recipes and categories, with filtering, photo uploads and Swagger documentation, and a separate React and TypeScript front end that lists categories and recipes and shows each recipe with its ingredients, method and photos.</p>
+        <div class="key"><span class="key-value">5 of 5</span><p>pages of the front end work in the 2026 demo: home, categories, all recipes, a category and a recipe, on answers recorded from the project&#x27;s own API and data (5 recipes in 3 categories).</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/fs-recipes-flow.svg" alt="Diagram: a React and TypeScript front end calls a Django REST framework API with axios; the API serves recipes and categories from SQLite, recipe photos, and OpenAPI documentation through Swagger." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>2</strong><span>apps: API and front end</span></li>
+      <li><strong>3</strong><span>models</span></li>
+      <li><strong>10</strong><span>React components</span></li>
+      <li><strong>5</strong><span>recipes in the data</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>API</h3><p>Category and Recipe models with a many-to-many link, model view sets, a category filter and Swagger docs with drf-yasg.</p></li>
+        <li><h3>Front end</h3><p>React with TypeScript and react-router: home, categories, recipes, recipes in a category, recipe page.</p></li>
+        <li><h3>Data</h3><p>axios requests to the API; photos served by Django.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>What the 2026 run checked</h3>
+          <p>Run in a copy with Django 4.0.4 and DRF 3.13 on the committed database, with a dummy key.</p>
+        </div>
+        <figure><div class="table-wrap"><table class="tests">
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+            <tbody><tr><td>manage.py check</td><td>Passes, no issues</td></tr><tr><td>Migrations</td><td>Match the models</td></tr><tr><td>Categories, recipes, filter by category, recipe pages</td><td>All answer</td></tr><tr><td>Front end in the browser on those answers</td><td>All pages work</td></tr></tbody>
+          </table></div></figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Wired to one address</h3>
+          <p>The front end calls http://127.0.0.1:8000 directly and its router assumes it sits at the site root, so it only runs next to a local backend.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>There is no live demo here: the recipe texts and photos in the project&#x27;s data come from other websites.</li>
+          <li>The API needs no sign-in; it is a course project, not a hosted service.</li>
+          <li>The task comes from the SkillFactory course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, July 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="weather.html"><small>← Previous</small>Weather by city</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="news-feed.html"><small>Next →</small>News over WebSocket</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Recipes · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/recipes-1.html">Models</option><option value="code/recipes-2.html">Views</option><option value="code/recipes-3.html">Serializers</option><option value="code/recipes-4.html">Settings (secrets removed)</option><option value="code/recipes-5.html">Routes (index.js)</option><option value="code/recipes-6.html">Recipe page (RecipeDetail.tsx)</option><option value="code/recipes-7.html">Recipe list (Recipes.tsx)</option></select>
+      <a href="code/recipes-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Recipes code" data-src="code/recipes-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

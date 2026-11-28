@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1,
+  "name": "Jane Doe",
+  "email": "(e-mail removed)",
+  "phone ": "(972) 518-4813"
+ },
+ {
+  "id": 2,
+  "name": "James Bond",
+  "email": "(e-mail removed)",
+  "phone": "(972) 518-4827"
+ },
+ {
+  "id": 3,
+  "name": "John Smith",
+  "email": "(e-mail removed)",
+  "phone": "(972) 518-4901"
+ }
+]

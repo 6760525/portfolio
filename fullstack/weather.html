@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a small React app find any city and show its forecast?">
+  <title>Weather by city · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · June 2022</p>
+        <h1 id="title">Weather by city</h1>
+        <p class="sub">Course project · React and TypeScript</p>
+        <p class="lead">Can a small React app find any city and show its forecast?</p>
+        <p class="task"><strong>The task.</strong> A front-end project: a React and TypeScript app, built with webpack, that searches a bundled list of cities as you type, then fetches the forecast for the chosen city from the OpenWeatherMap One Call API and shows it by minute, hour or day, in Celsius or Fahrenheit.</p>
+        <div class="key"><span class="key-value">209,579</span><p>cities in the bundled list the search runs over; the forecast comes from one external API called with a key written into the code.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/fs-weather-flow.svg" alt="Diagram: the React and TypeScript app searches a bundled list of 209,579 cities, then asks OpenWeatherMap One Call 2.5 for the chosen coordinates and shows forecasts by minute, hour and day." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>377</strong><span>lines of TypeScript</span></li>
+      <li><strong>5</strong><span>components</span></li>
+      <li><strong>209,579</strong><span>cities</span></li>
+      <li><strong>3</strong><span>forecast views</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Search</h3><p>Filter the city list by the typed prefix, falling back to &quot;contains&quot;, and show the first 25 with coordinates and country.</p></li>
+        <li><h3>Fetch</h3><p>Call One Call with the city&#x27;s latitude and longitude, in metric units.</p></li>
+        <li><h3>Show</h3><p>Tables for the next minutes, hours or days, with a Celsius/Fahrenheit switch.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding text-only">
+        <div>
+          <h3>No live demo</h3>
+          <p>The app calls One Call 2.5 with an API key written into the code and the committed build. OpenWeatherMap now sells One Call as version 3.0 under a separate subscription. Whether the old address still answers was not tested, so as not to use the key. The code view hides the key.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>A date label is off by one month</h3>
+          <p>The day view labels days as month/date with getMonth(), which counts months from zero, so 28 November shows as 10/28.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>Not run in 2026: it needs a working OpenWeatherMap key and API version.</li>
+          <li>The task comes from the SkillFactory course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, June 2022.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="websocket-chat.html"><small>← Previous</small>WebSocket chat</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="recipes.html"><small>Next →</small>Recipes</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Weather by city · source code</strong>
+      <select class="nb-pick" aria-label="Choose a file"><option value="code/weather-1.html">App (App.tsx)</option><option value="code/weather-2.html">Forecast (Weather.tsx)</option><option value="code/weather-3.html">Search (Search.tsx)</option><option value="code/weather-4.html">City list (Cities.tsx)</option></select>
+      <a href="code/weather-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Weather by city code" data-src="code/weather-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

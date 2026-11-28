@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-tac-toe · demo · Alexey Tyurin</title>
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="../case.css">
+  <link rel="stylesheet" href="term.css">
+</head>
+<body>
+  <main class="wrap demo">
+    <a class="back" href="../tic-tac-toe.html">← Tic-tac-toe: the case</a>
+    <h1>Tic-tac-toe <span>· runs in your browser</span></h1>
+    <p class="demo-note">The original 2021 code, unchanged, running in Python 3.14 in this page (Pyodide). The first start downloads Python, about 10 MB.</p>
+    <section class="term" aria-label="Program output and input">
+      <div class="term-bar"><span id="term-status" role="status">Loading…</span><button type="button" id="term-restart">Restart</button></div>
+      <pre id="term-out" tabindex="0"></pre>
+      <form id="term-form" autocomplete="off"><label for="term-in">Input</label><input id="term-in" disabled spellcheck="false" autocapitalize="off"><button>Enter</button></form>
+    </section>
+    <details class="demo-how"><summary>How this demo runs</summary><p>Runs the original x-0.py (October 2021). Adapter: the program calls Jupyter&#x27;s clear_output, which does not exist outside Jupyter, so the demo supplies one that clears the terminal.</p><pre>import sys, types
+display = types.ModuleType(&#x27;IPython.display&#x27;)
+display.clear_output = lambda *args, **kwargs: print(&#x27;\033[2J&#x27;, end=&#x27;&#x27;)  # adapter: stands in for Jupyter
+ipython = types.ModuleType(&#x27;IPython&#x27;); ipython.display = display
+sys.modules[&#x27;IPython&#x27;] = ipython; sys.modules[&#x27;IPython.display&#x27;] = display
+exec(compile(open(&#x27;x-0.py&#x27;, encoding=&#x27;utf-8&#x27;).read(), &#x27;x-0.py&#x27;, &#x27;exec&#x27;), {&#x27;__name__&#x27;: &#x27;__main__&#x27;})
+</pre><p>Program file: <a href="x-0.py">x-0.py</a>, a copy of the file in the repository.</p></details>
+  </main>
+  <script>window.DEMO = {"packages": ["numpy"], "files": {"x-0.py": "x-0.py"}, "code": "import sys, types\ndisplay = types.ModuleType('IPython.display')\ndisplay.clear_output = lambda *args, **kwargs: print('\\033[2J', end='')  # adapter: stands in for Jupyter\nipython = types.ModuleType('IPython'); ipython.display = display\nsys.modules['IPython'] = ipython; sys.modules['IPython.display'] = display\nexec(compile(open('x-0.py', encoding='utf-8').read(), 'x-0.py', 'exec'), {'__name__': '__main__'})\n"};</script>
+  <script src="term.js"></script>
+</body>
+</html>

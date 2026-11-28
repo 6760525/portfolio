@@ -8,7 +8,7 @@ Static public pages for Alexey Tyurin's portfolio, served with GitHub Pages.
 | `dsba/` | Data Science & Business Analytics (UT Austin McCombs / Great Learning, 2022–2023): program page and seven projects |
 | `ibm/` | IBM Data Science (Coursera, 2024): program page and the Applied Data Science Capstone (SpaceX Falcon 9) |
 | `ibm-ai-workflow/` | IBM AI Enterprise Workflow (Coursera, 2024): program page and the AAVAIL revenue forecast capstone |
-| `fullstack/` | Python Fullstack Developer (SkillFactory, 2021–2022): program page and three Django projects (bulletin board, news portal, WebSocket chat) |
+| `fullstack/` | Python Fullstack Developer (SkillFactory, 2021–2022): program page and twelve projects (console games, Django apps, front ends, small web and deployment assignments); `demo/` and `web/` run some of them in the browser |
 | `data-science/` | Data Science (SkillFactory, 2021–2022): program page and five projects (bank deposit campaign, hyperparameter search, spam filter, gradient descent, guess the number) |
 | `qa/` | QA Automation in Python (SkillFactory, 2021–2022): program page and four projects (UI tests, API tests, currency bot, Python exercises), shown as a 2022 record |
 | `restaurant-turnover.html` | Restaurant Turnover Prediction case (Great Learning hackathon, March 2023) |

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How strong can a tic-tac-toe opponent be with four simple rules?">
+  <title>Tic-tac-toe · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Python Fullstack Developer</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · October 2021</p>
+        <h1 id="title">Tic-tac-toe</h1>
+        <p class="sub">Course project · Python console game</p>
+        <p class="lead">How strong can a tic-tac-toe opponent be with four simple rules?</p>
+        <p class="task"><strong>The task.</strong> The first project of the program: a console game of tic-tac-toe against the computer. The computer plays by four rules in order: win if it can, block the player&#x27;s win, take the centre, otherwise pick the cell that keeps the most lines open.</p>
+        <div class="key"><span class="key-value">5 of 100</span><p>games against a player moving at random were lost by the computer when the player moved first; when the computer moved first it won 98 of 100.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View source code</button> <a class="demo-open" href="demo/tic-tac-toe.html">Play in the browser ↗</a> <a class="demo-open" href="web/tic-tac-toe-js.html">JavaScript version ↗</a></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/fs-x0-outcomes.svg" alt="Results of 200 games against random moves: when the computer starts, it won 98 and drew 2; when the player starts, the computer won 80, drew 15 and lost 5." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>170</strong><span>lines of Python</span></li>
+      <li><strong>4</strong><span>move rules</span></li>
+      <li><strong>3×3</strong><span>board as a NumPy array</span></li>
+      <li><strong>200</strong><span>games checked</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Board</h3><p>A 3×3 NumPy array of strings, with cell names like A1 to C3.</p></li>
+        <li><h3>Rules</h3><p>Win if possible, block the opponent&#x27;s win, take the centre, then rank empty cells by how many open lines pass through them.</p></li>
+        <li><h3>Loop</h3><p>Ask who starts, alternate moves with input checks, redraw the board and print the result and the list of moves.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding text-only">
+        <div>
+          <h3>Strong, not perfect</h3>
+          <p>Moving first, the computer won 98 of 100 games against random moves and drew the rest. Moving second, it lost 5 of 100: the four rules do not see a fork set up by the player&#x27;s first two moves.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Written for Jupyter</h3>
+          <p>The program clears the screen with Jupyter&#x27;s clear_output, so it does not run as a plain script. The demo supplies a stand-in that clears the terminal; the code is otherwise unchanged.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>Checked against random moves, not against a perfect player.</li>
+          <li>The task comes from the SkillFactory course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Python Fullstack Developer program, SkillFactory, October 2021.</p>
+        <p>"View source code" shows the main files as committed. Keys, passwords and e-mail addresses are replaced with placeholders, and the projects' databases are not included.</p>
+        <p><button class="nb-open" type="button">View source code</button> <a class="demo-open" href="demo/tic-tac-toe.html">Play in the browser ↗</a> <a class="demo-open" href="web/tic-tac-toe-js.html">JavaScript version ↗</a></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="battleship.html"><small>← Previous</small>Battleship</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="bulletin-board.html"><small>Next →</small>MMORPG bulletin board</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Tic-tac-toe · source code</strong>
+      
+      <a href="code/tic-tac-toe.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Tic-tac-toe code" data-src="code/tic-tac-toe.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

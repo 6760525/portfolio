@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 272" role="img" aria-label="Tic-tac-toe results: computer starts, won 98 and drew 2; player starts, computer won 80, drew 15 and lost 5." font-family="system-ui, -apple-system, sans-serif">
+<text x="268" y="33" text-anchor="end" font-size="17" fill="#152a29">Computer starts: won</text>
+<rect x="280" y="12" width="250" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="280" y="12" width="250.0" height="30" rx="4" fill="#154d43"/>
+<text x="538.0" y="33" font-size="17" font-weight="650" fill="#152a29">98</text>
+<text x="268" y="79" text-anchor="end" font-size="17" fill="#152a29">Computer starts: draw</text>
+<rect x="280" y="58" width="250" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="280" y="58" width="5.1" height="30" rx="4" fill="#467b70"/>
+<text x="293.1" y="79" font-size="17" font-weight="650" fill="#152a29">2</text>
+<text x="268" y="125" text-anchor="end" font-size="17" fill="#152a29">Player starts: computer won</text>
+<rect x="280" y="104" width="250" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="280" y="104" width="204.1" height="30" rx="4" fill="#154d43"/>
+<text x="492.1" y="125" font-size="17" font-weight="650" fill="#152a29">80</text>
+<text x="268" y="171" text-anchor="end" font-size="17" fill="#152a29">Player starts: draw</text>
+<rect x="280" y="150" width="250" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="280" y="150" width="38.3" height="30" rx="4" fill="#467b70"/>
+<text x="326.3" y="171" font-size="17" font-weight="650" fill="#152a29">15</text>
+<text x="268" y="217" text-anchor="end" font-size="17" fill="#152a29">Player starts: computer lost</text>
+<rect x="280" y="196" width="250" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="280" y="196" width="12.8" height="30" rx="4" fill="#b0473a"/>
+<text x="300.8" y="217" font-size="17" font-weight="650" fill="#152a29">5</text>
+<text x="12" y="262" font-size="15" fill="#485f5a">200 games against random moves, 100 with each side starting.</text>
+</svg>
