@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 264" role="img" aria-label="Test metrics, Multinomial and Complement naive Bayes: accuracy 99.6% and 99.5%, precision 99.2% and 98.4%, recall 98.4% for both." font-family="system-ui, -apple-system, sans-serif">
+<rect x="130" y="8" width="16" height="16" rx="3" fill="#154d43"/><text x="152" y="21" font-size="15" fill="#152a29">Multinomial NB</text>
+<rect x="320" y="8" width="16" height="16" rx="3" fill="#9cc8bb"/><text x="342" y="21" font-size="15" fill="#152a29">Complement NB</text>
+<text x="118" y="68" text-anchor="end" font-size="17" fill="#152a29">Accuracy</text>
+<rect x="130" y="40" width="390" height="22" rx="4" fill="#d5e1d6"/><rect x="130" y="40" width="374.4" height="22" rx="4" fill="#154d43"/><text x="512.4" y="56" font-size="15" font-weight="650" fill="#152a29">99.6%</text>
+<rect x="130" y="66" width="390" height="22" rx="4" fill="#d5e1d6"/><rect x="130" y="66" width="370.5" height="22" rx="4" fill="#9cc8bb"/><text x="508.5" y="82" font-size="15" font-weight="650" fill="#152a29">99.5%</text>
+<text x="118" y="134" text-anchor="end" font-size="17" fill="#152a29">Precision</text>
+<rect x="130" y="106" width="390" height="22" rx="4" fill="#d5e1d6"/><rect x="130" y="106" width="358.8" height="22" rx="4" fill="#154d43"/><text x="496.8" y="122" font-size="15" font-weight="650" fill="#152a29">99.2%</text>
+<rect x="130" y="132" width="390" height="22" rx="4" fill="#d5e1d6"/><rect x="130" y="132" width="327.6" height="22" rx="4" fill="#9cc8bb"/><text x="465.6" y="148" font-size="15" font-weight="650" fill="#152a29">98.4%</text>
+<text x="118" y="200" text-anchor="end" font-size="17" fill="#152a29">Recall</text>
+<rect x="130" y="172" width="390" height="22" rx="4" fill="#d5e1d6"/><rect x="130" y="172" width="327.6" height="22" rx="4" fill="#154d43"/><text x="465.6" y="188" font-size="15" font-weight="650" fill="#152a29">98.4%</text>
+<rect x="130" y="198" width="390" height="22" rx="4" fill="#d5e1d6"/><rect x="130" y="198" width="327.6" height="22" rx="4" fill="#9cc8bb"/><text x="465.6" y="214" font-size="15" font-weight="650" fill="#152a29">98.4%</text>
+<text x="12" y="256" font-size="15" fill="#485f5a">Test set: 750 of 3,000 e-mails; 16.7% of all e-mails are spam. Axis starts at 90%.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 396" role="img" aria-label="Test F1 by search method. Logistic regression: Default settings 0.79, Grid search 0.79, Random search 0.78, Hyperopt 0.78, Optuna 0.79. Random forest: Default settings 0.81, Grid search 0.81, Random search 0.82, Hyperopt 0.82, Optuna 0.82." font-family="system-ui, -apple-system, sans-serif">
+<rect x="170" y="8" width="16" height="16" rx="3" fill="#154d43"/><text x="192" y="21" font-size="15" fill="#152a29">Logistic regression</text>
+<rect x="360" y="8" width="16" height="16" rx="3" fill="#9cc8bb"/><text x="382" y="21" font-size="15" fill="#152a29">Random forest</text>
+<text x="158" y="68" text-anchor="end" font-size="17" fill="#152a29">Default settings</text>
+<rect x="170" y="40" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="40" width="210.0" height="22" rx="4" fill="#154d43"/><text x="388.0" y="56" font-size="15" font-weight="650" fill="#152a29">0.79</text>
+<rect x="170" y="66" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="66" width="256.7" height="22" rx="4" fill="#9cc8bb"/><text x="434.7" y="82" font-size="15" font-weight="650" fill="#152a29">0.81</text>
+<text x="158" y="134" text-anchor="end" font-size="17" fill="#152a29">Grid search</text>
+<rect x="170" y="106" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="106" width="210.0" height="22" rx="4" fill="#154d43"/><text x="388.0" y="122" font-size="15" font-weight="650" fill="#152a29">0.79</text>
+<rect x="170" y="132" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="132" width="256.7" height="22" rx="4" fill="#9cc8bb"/><text x="434.7" y="148" font-size="15" font-weight="650" fill="#152a29">0.81</text>
+<text x="158" y="200" text-anchor="end" font-size="17" fill="#152a29">Random search</text>
+<rect x="170" y="172" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="172" width="186.7" height="22" rx="4" fill="#154d43"/><text x="364.7" y="188" font-size="15" font-weight="650" fill="#152a29">0.78</text>
+<rect x="170" y="198" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="198" width="280.0" height="22" rx="4" fill="#9cc8bb"/><text x="458.0" y="214" font-size="15" font-weight="650" fill="#152a29">0.82</text>
+<text x="158" y="266" text-anchor="end" font-size="17" fill="#152a29">Hyperopt</text>
+<rect x="170" y="238" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="238" width="186.7" height="22" rx="4" fill="#154d43"/><text x="364.7" y="254" font-size="15" font-weight="650" fill="#152a29">0.78</text>
+<rect x="170" y="264" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="264" width="280.0" height="22" rx="4" fill="#9cc8bb"/><text x="458.0" y="280" font-size="15" font-weight="650" fill="#152a29">0.82</text>
+<text x="158" y="332" text-anchor="end" font-size="17" fill="#152a29">Optuna</text>
+<rect x="170" y="304" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="304" width="210.0" height="22" rx="4" fill="#154d43"/><text x="388.0" y="320" font-size="15" font-weight="650" fill="#152a29">0.79</text>
+<rect x="170" y="330" width="350" height="22" rx="4" fill="#d5e1d6"/><rect x="170" y="330" width="280.0" height="22" rx="4" fill="#9cc8bb"/><text x="458.0" y="346" font-size="15" font-weight="650" fill="#152a29">0.82</text>
+<text x="12" y="388" font-size="15" fill="#485f5a">F1 on the test set (751 molecules), as printed in 2022. Axis starts at 0.70.</text>
+</svg>

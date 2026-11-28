@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" role="img" aria-label="Share of clients who opened a deposit by call length: Under 2 min 9%, 2–4 min 35%, 4–8 min 53%, 8 min or more 82%." font-family="system-ui, -apple-system, sans-serif">
+<text x="158" y="33" text-anchor="end" font-size="17" fill="#152a29">Under 2 min</text>
+<rect x="170" y="12" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="12" width="29.4" height="30" rx="4" fill="#467b70"/>
+<text x="207.4" y="33" font-size="17" font-weight="650" fill="#152a29">9%</text>
+<text x="170" y="60" font-size="15" fill="#485f5a">2,111 calls</text>
+<text x="158" y="91" text-anchor="end" font-size="17" fill="#152a29">2–4 min</text>
+<rect x="170" y="70" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="70" width="116.7" height="30" rx="4" fill="#467b70"/>
+<text x="294.7" y="91" font-size="17" font-weight="650" fill="#152a29">35%</text>
+<text x="170" y="118" font-size="15" fill="#485f5a">2,710 calls</text>
+<text x="158" y="149" text-anchor="end" font-size="17" fill="#152a29">4–8 min</text>
+<rect x="170" y="128" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="128" width="177.7" height="30" rx="4" fill="#467b70"/>
+<text x="355.7" y="149" font-size="17" font-weight="650" fill="#152a29">53%</text>
+<text x="170" y="176" font-size="15" fill="#485f5a">2,704 calls</text>
+<text x="158" y="207" text-anchor="end" font-size="17" fill="#152a29">8 min or more</text>
+<rect x="170" y="186" width="334" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="170" y="186" width="273.0" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="207" font-size="17" font-weight="650" fill="#152a29">82%</text>
+<text x="170" y="234" font-size="15" fill="#485f5a">2,580 calls</text>
+<text x="12" y="264" font-size="15" fill="#485f5a">Share of clients who opened a deposit, by length of the last call. 10,105 clients.</text>
+</svg>

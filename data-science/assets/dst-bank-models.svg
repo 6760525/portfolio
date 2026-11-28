@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 272" role="img" aria-label="Test F1 by model: Decision tree, tuned 0.81, Random forest 0.84, Stacking 0.84, Gradient boosting 0.84, Forest tuned by Optuna 0.85." font-family="system-ui, -apple-system, sans-serif">
+<text x="218" y="33" text-anchor="end" font-size="17" fill="#152a29">Decision tree, tuned</text>
+<rect x="230" y="12" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="12" width="221.9" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">0.81</text>
+<text x="218" y="79" text-anchor="end" font-size="17" fill="#152a29">Random forest</text>
+<rect x="230" y="58" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="58" width="229.1" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="79" font-size="17" font-weight="650" fill="#152a29">0.836</text>
+<text x="218" y="125" text-anchor="end" font-size="17" fill="#152a29">Stacking</text>
+<rect x="230" y="104" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="104" width="230.2" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="125" font-size="17" font-weight="650" fill="#152a29">0.84</text>
+<text x="218" y="171" text-anchor="end" font-size="17" fill="#152a29">Gradient boosting</text>
+<rect x="230" y="150" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="150" width="231.5" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="171" font-size="17" font-weight="650" fill="#152a29">0.845</text>
+<text x="218" y="217" text-anchor="end" font-size="17" fill="#152a29">Forest tuned by Optuna</text>
+<rect x="230" y="196" width="274" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="230" y="196" width="232.9" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="217" font-size="17" font-weight="650" fill="#152a29">0.85</text>
+<text x="12" y="262" font-size="15" fill="#485f5a">F1 on the test set (3,335 clients), as in the notebook and the 2026 re-run.</text>
+</svg>

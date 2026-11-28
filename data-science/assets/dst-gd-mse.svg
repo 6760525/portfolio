@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" role="img" aria-label="Mean squared error: mean as forecast 27.09, coordinate descent 2.78, stochastic gradient descent 2.79." font-family="system-ui, -apple-system, sans-serif">
+<text x="238" y="33" text-anchor="end" font-size="17" fill="#152a29">Mean as forecast</text>
+<rect x="250" y="12" width="254" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="250" y="12" width="254.0" height="30" rx="4" fill="#467b70"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">27.09</text>
+<text x="238" y="91" text-anchor="end" font-size="17" fill="#152a29">Coordinate descent</text>
+<rect x="250" y="70" width="254" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="250" y="70" width="26.1" height="30" rx="4" fill="#154d43"/>
+<text x="284.1" y="91" font-size="17" font-weight="650" fill="#152a29">2.78</text>
+<text x="250" y="118" font-size="15" fill="#485f5a">Same weights as scikit-learn</text>
+<text x="238" y="149" text-anchor="end" font-size="17" fill="#152a29">Stochastic gradient descent</text>
+<rect x="250" y="128" width="254" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="250" y="128" width="26.2" height="30" rx="4" fill="#154d43"/>
+<text x="284.2" y="149" font-size="17" font-weight="650" fill="#152a29">2.79</text>
+<text x="250" y="176" font-size="15" fill="#485f5a">50,000 steps</text>
+<text x="12" y="206" font-size="15" fill="#485f5a">Mean squared error of the sales forecast, 200 markets (thousand units squared).</text>
+</svg>

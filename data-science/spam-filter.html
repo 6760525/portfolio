@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How well does a naive Bayes classifier separate spam from ordinary e-mail?">
+  <title>Spam filter with naive Bayes · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Data Science</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · July 2022</p>
+        <h1 id="title">Spam filter with naive Bayes</h1>
+        <p class="sub">Mathematics practical · Text classification</p>
+        <p class="lead">How well does a naive Bayes classifier separate spam from ordinary e-mail?</p>
+        <p class="task"><strong>The task.</strong> A practical in the probability unit: turn 3,000 e-mails into word counts, train multinomial and complement naive Bayes, evaluate them with several metrics and a ROC curve, and check with cross-validation how the smoothing parameter alpha affects the result.</p>
+        <div class="key"><span class="key-value">99.6%</span><p>of the 750 test e-mails were classified correctly by multinomial naive Bayes; one e-mail in six is spam.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/dst-spam-metrics.svg" alt="Test metrics, Multinomial and Complement naive Bayes: accuracy 99.6% and 99.5%, precision 99.2% and 98.4%, recall 98.4% for both." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>3,000</strong><span>e-mails</span></li>
+      <li><strong>34,116</strong><span>word features</span></li>
+      <li><strong>2</strong><span>naive Bayes variants</span></li>
+      <li><strong>16</strong><span>alpha values tried</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Prepare</h3><p>Dropped the one empty e-mail and turned the text into word counts with CountVectorizer.</p></li>
+        <li><h3>Split</h3><p>A 75/25 split with a fixed seed; 16.4% of the test e-mails are spam.</p></li>
+        <li><h3>Train</h3><p>Multinomial and complement naive Bayes with alpha 0.01; accuracy, precision, recall and the ROC curve.</p></li>
+        <li><h3>Tune</h3><p>5-fold grid search over 16 alpha values for complement naive Bayes.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding text-only">
+        <div>
+          <h3>Both variants are nearly perfect here</h3>
+          <p>Precision is 99.2% for the multinomial model and 98.4% for the complement model, with the same recall of 98.4%. Re-run in 2026, all six metrics match the notebook.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Smoothing barely matters on this data</h3>
+          <p>Grid search over 16 alpha values picks 0.14, with 99.1% cross-validated accuracy and 99.6% on the test set, the same in 2022 and 2026. The search copies the dense 2,249 × 34,116 count matrix into every parallel worker, so on a machine with many cores it runs out of memory unless the number of workers is capped; the 2026 run used two, as in Colab.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>One split; with 123 spam e-mails in the test set, one error moves recall by about 0.8 points.</li>
+          <li>The data and the assignment come from the SkillFactory course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Data Science program, SkillFactory, July 2022.</p>
+        <p>"View code" shows the code only: the notebooks' code cells and the project's Python file. Text cells, comment lines (mostly the course's task prompts), saved outputs, the course data and its download links are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="hyperparameter-search.html"><small>← Previous</small>Hyperparameter search compared</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="gradient-descent.html"><small>Next →</small>Gradient descent from scratch</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Spam filter with naive Bayes · code</strong>
+      
+      <a href="code/spam-filter.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Spam filter with naive Bayes code" data-src="code/spam-filter.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

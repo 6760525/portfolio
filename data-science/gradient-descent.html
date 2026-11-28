@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a hand-written optimizer find the same linear regression as scikit-learn?">
+  <title>Gradient descent from scratch · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Data Science</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · July 2022</p>
+        <h1 id="title">Gradient descent from scratch</h1>
+        <p class="sub">Mathematics practical · Optimization</p>
+        <p class="lead">Can a hand-written optimizer find the same linear regression as scikit-learn?</p>
+        <p class="task"><strong>The task.</strong> A practical in the optimization unit: fit a linear regression of sales on TV, radio and newspaper advertising with two optimizers written from scratch in NumPy, coordinate descent and stochastic gradient descent, and compare the weights and the error with scikit-learn and with a naive forecast.</p>
+        <div class="key"><span class="key-value">2.78</span><p>is the mean squared error of my coordinate descent, with the same weights as scikit-learn to five decimals; forecasting every market by the mean gives 27.09.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/dst-gd-mse.svg" alt="Mean squared error: mean as forecast 27.09, coordinate descent 2.78, stochastic gradient descent 2.79." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>200</strong><span>markets</span></li>
+      <li><strong>3</strong><span>advertising channels</span></li>
+      <li><strong>1,000</strong><span>coordinate descent passes</span></li>
+      <li><strong>50,000</strong><span>stochastic steps</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Prepare</h3><p>Features as NumPy arrays with a column of ones for the intercept.</p></li>
+        <li><h3>Coordinate descent</h3><p>Normalised the columns and updated one weight at a time for 1,000 passes; compared with scikit-learn&#x27;s LinearRegression.</p></li>
+        <li><h3>Stochastic descent</h3><p>Standardised the features and took one random row per step, with a learning rate of 0.01 and a stopping tolerance.</p></li>
+        <li><h3>Compare</h3><p>Mean squared error of both optimizers against predicting the mean.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding text-only">
+        <div>
+          <h3>Both optimizers reach the least-squares fit</h3>
+          <p>Coordinate descent returns weights 41.56, 110.13, 73.53 and −0.55 on the normalised features, the same as scikit-learn. Stochastic descent ends at an error of 2.79. The 2026 re-run prints the same numbers.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Asked for 100,000 steps, ran 50,000</h3>
+          <p>The stochastic descent function ignores its iter argument and stops at a step limit written inside it, 50,000. The error had flattened long before, so the result stands, but the call does not do what it says.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>No train-test split: the assignment compares optimizers on the same 200 rows, not forecasts on new data.</li>
+          <li>The data and the outline of the algorithms come from the SkillFactory course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Data Science program, SkillFactory, July 2022.</p>
+        <p>"View code" shows the code only: the notebooks' code cells and the project's Python file. Text cells, comment lines (mostly the course's task prompts), saved outputs, the course data and its download links are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="spam-filter.html"><small>← Previous</small>Spam filter with naive Bayes</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="guess-number.html"><small>Next →</small>Guess the number</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Gradient descent from scratch · code</strong>
+      
+      <a href="code/gradient-descent.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Gradient descent from scratch code" data-src="code/gradient-descent.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

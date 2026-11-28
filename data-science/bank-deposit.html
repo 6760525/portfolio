@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a bank tell in advance which clients will open a deposit after a marketing call?">
+  <title>Bank deposit campaign · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Data Science</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · May 2022</p>
+        <h1 id="title">Bank deposit campaign</h1>
+        <p class="sub">Course project · Classification</p>
+        <p class="lead">Can a bank tell in advance which clients will open a deposit after a marketing call?</p>
+        <p class="task"><strong>The task.</strong> Project 4 of the program: a bank ran a phone campaign offering term deposits and wants to know whom to call next time. I cleaned the client data (balances stored as text, missing values, outliers), explored who said yes, encoded the features, and compared logistic regression, decision trees, a random forest, gradient boosting and stacking, then tuned the forest with Optuna.</p>
+        <div class="key"><span class="key-value">82%</span><p>of clients whose last call lasted 8 minutes or more opened a deposit, against 9% when it lasted under 2 minutes. Call length is the strongest signal in the data, and it is only known once the call is over.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/dst-bank-duration.svg" alt="Share of clients who opened a deposit by call length: Under 2 min 9%, 2–4 min 35%, 4–8 min 53%, 8 min or more 82%." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>11,162</strong><span>clients in the data</span></li>
+      <li><strong>46%</strong><span>opened a deposit</span></li>
+      <li><strong>6</strong><span>models compared</span></li>
+      <li><strong>0.85</strong><span>test F1, best model</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Clean</h3><p>Parsed balances written as text with currency signs, filled 25 missing balances with the median, replaced &quot;unknown&quot; job and education with the most common value, and dropped balance outliers outside 1.5 IQR: 10,105 clients left.</p></li>
+        <li><h3>Explore</h3><p>Class balance, descriptive statistics, and deposit rates by previous campaign outcome, month, age group, marital status, education and job.</p></li>
+        <li><h3>Prepare</h3><p>Age groups, label and one-hot encoding, a stratified 67/33 split and min-max scaling. The 15 best features by ANOVA F-test are listed, but the models use all of them.</p></li>
+        <li><h3>Model</h3><p>Logistic regression, a decision tree tuned with grid search, random forest, gradient boosting, stacking, and a random forest tuned with Optuna.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding">
+        <div>
+          <h3>Ensembles beat a single tree, by a little</h3>
+          <p>Gradient boosting, stacking and the forests reach F1 0.84–0.85 on the test set against 0.81 for the tuned tree. Re-run in 2026 with the 2022 library versions, every printed metric matches the notebook.</p>
+        </div>
+        <figure>
+          <img src="assets/dst-bank-models.svg" alt="Test F1 by model: Decision tree, tuned 0.81, Random forest 0.84, Stacking 0.84, Gradient boosting 0.84, Forest tuned by Optuna 0.85." decoding="async">
+        </figure>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>The best predictor arrives too late</h3>
+          <p>Call duration is the most important feature of the random forest. A model that needs it can only score a client after the call has happened, so it explains past calls rather than choosing whom to call. Leaving duration out is the honest test; it was not part of the assignment and has not been run.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Optuna tuned on the training set</h3>
+          <p>The Optuna objective scores each forest on the data it was trained on (F1 0.95), so the search rewards trees that memorise. The study also has no seed: the 2026 run picked other settings (139 trees, depth 30 instead of 180 and 22), with the same test F1 of 0.85.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>A single stratified split; differences of 0.01 in F1 between models are within what another split could change.</li>
+          <li>The tasks, the data and the expected answers come from the SkillFactory course; the code and the conclusions are mine.</li>
+          <li>The data describe a bank&#x27;s campaign as provided by the course; it is not my client data.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Data Science program, SkillFactory, May 2022.</p>
+        <p>"View code" shows the code only: the notebooks' code cells and the project's Python file. Text cells, comment lines (mostly the course's task prompts), saved outputs, the course data and its download links are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <span></span>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="hyperparameter-search.html"><small>Next →</small>Hyperparameter search compared</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Bank deposit campaign · code</strong>
+      
+      <a href="code/bank-deposit.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Bank deposit campaign code" data-src="code/bank-deposit.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

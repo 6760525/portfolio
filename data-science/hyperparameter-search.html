@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Which hyperparameter search finds better settings, and at what cost?">
+  <title>Hyperparameter search compared · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Data Science</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · May 2022</p>
+        <h1 id="title">Hyperparameter search compared</h1>
+        <p class="sub">Practice assignment · Model tuning</p>
+        <p class="lead">Which hyperparameter search finds better settings, and at what cost?</p>
+        <p class="task"><strong>The task.</strong> A practice assignment in the machine-learning unit: predict whether a molecule is biologically active from 1,776 numeric descriptors, then tune a logistic regression and a random forest four ways (grid search, randomized search, Hyperopt and Optuna) and compare the test F1 and the time each search takes.</p>
+        <div class="key"><span class="key-value">0.01</span><p>is the largest F1 gain any search achieved over the default settings, for either model, on 751 test molecules.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/dst-tuning-f1.svg" alt="Test F1 by search method. Logistic regression: Default settings 0.79, Grid search 0.79, Random search 0.78, Hyperopt 0.78, Optuna 0.79. Random forest: Default settings 0.81, Grid search 0.81, Random search 0.82, Hyperopt 0.82, Optuna 0.82." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>3,751</strong><span>molecules</span></li>
+      <li><strong>1,776</strong><span>descriptors each</span></li>
+      <li><strong>2</strong><span>models</span></li>
+      <li><strong>4</strong><span>search methods</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Split</h3><p>A stratified 80/20 split with a fixed seed.</p></li>
+        <li><h3>Baselines</h3><p>Logistic regression and a random forest with default settings.</p></li>
+        <li><h3>Search</h3><p>Grid search and randomized search with 5-fold cross-validation, Hyperopt (TPE) and Optuna over the same kind of ranges.</p></li>
+        <li><h3>Compare</h3><p>Test F1 of each tuned model, the settings found and the time each search took.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding text-only">
+        <div>
+          <h3>Every method lands in the same place</h3>
+          <p>Test F1 stays between 0.78 and 0.79 for logistic regression and between 0.81 and 0.82 for the forest, whatever the search. On this data the defaults are already close to the best these ranges allow. Re-run in 2026, the grid searches and the seeded Hyperopt give the same results; randomized search and Optuna have no seed and moved by 0.01.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>Two slips in the search code</h3>
+          <p>The randomized forest search sets min_samples_leaf with np.linspace(1, 10, 1), which yields the single value 1, so that setting was never searched. The Hyperopt and Optuna timings print a few microseconds because %time stands on its own line and times nothing; the progress bars show the real times (2 min 20 s and 7 min 9 s in 2022).</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>One split and one run per method; randomized search and Optuna have no fixed seed, so their settings change from run to run.</li>
+          <li>The data and the assignment come from the SkillFactory course; the code and the conclusions are mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Data Science program, SkillFactory, May 2022.</p>
+        <p>"View code" shows the code only: the notebooks' code cells and the project's Python file. Text cells, comment lines (mostly the course's task prompts), saved outputs, the course data and its download links are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="bank-deposit.html"><small>← Previous</small>Bank deposit campaign</a>
+      <a class="all" href="index.html">All projects</a>
+      <a class="next" href="spam-filter.html"><small>Next →</small>Spam filter with naive Bayes</a>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Hyperparameter search compared · code</strong>
+      
+      <a href="code/hyperparameter-search.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Hyperparameter search compared code" data-src="code/hyperparameter-search.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>

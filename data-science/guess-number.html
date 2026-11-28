@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How few guesses does it take to find a number from 1 to 100?">
+  <title>Guess the number · Alexey Tyurin</title>
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="../index.html#main">Alexey Tyurin</a>
+    <div>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#hackathons">Hackathons</a>
+      <a href="../index.html#publications">Publications</a>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <a class="back" href="index.html">← Data Science</a>
+
+    <section class="case-top" aria-labelledby="title">
+      <div class="case-hero">
+        <p class="eyebrow">SkillFactory · October 2021</p>
+        <h1 id="title">Guess the number</h1>
+        <p class="sub">Course project · Algorithms</p>
+        <p class="lead">How few guesses does it take to find a number from 1 to 100?</p>
+        <p class="task"><strong>The task.</strong> Project 0 of the program, the first exercise with Git and a Python module: the computer picks a number from 1 to 100 and has to find it, being told only &quot;higher&quot; or &quot;lower&quot;. I wrote four strategies (random guessing, random splitting, digit by digit and halving) and compared their average number of guesses over the same 1,000 numbers.</p>
+        <div class="key"><span class="key-value">5.8</span><p>guesses on average for halving, every guess counted. The notebook prints 4, because the search methods skip their first guess and the average is cut to a whole number.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
+      </div>
+      <figure class="hero-chart">
+          <img src="assets/dst-guess.svg" alt="Average guesses, every guess counted: random guess 99.8, random split 9.0, digit by digit 6.1, halving 5.8." decoding="async">
+        </figure>
+    </section>
+
+    <ul class="facts" aria-label="Key facts">
+      <li><strong>4</strong><span>strategies</span></li>
+      <li><strong>1,000</strong><span>games each</span></li>
+      <li><strong>1–100</strong><span>number range</span></li>
+      <li><strong>42</strong><span>fixed random seed</span></li>
+    </ul>
+
+    <section class="band" aria-labelledby="approach">
+      <header><div><p class="eyebrow">How I solved it</p><h2 id="approach">Approach</h2></div></header>
+      <ol class="steps">
+        <li><h3>Write</h3><p>Four guessing functions in a Python module, each returning the number of guesses.</p></li>
+        <li><h3>Score</h3><p>One scoring function plays the same 1,000 numbers (seed 42) with each strategy and reports the mean.</p></li>
+        <li><h3>Compare</h3><p>A notebook that runs all four and prints the average and the time per 1,000 games.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="results">
+      <header><div><p class="eyebrow">Verified results</p><h2 id="results">What the analysis shows</h2></div></header>
+      <div class="findings">
+      <article class="finding text-only">
+        <div>
+          <h3>Halving wins, as it should</h3>
+          <p>Halving needs at most 7 guesses for 100 numbers; random guessing needs about 100. The ranking in the notebook is right, and the 2026 re-run prints the same averages.</p>
+        </div>
+      </article>
+      <article class="finding text-only">
+        <div>
+          <h3>The counts are not comparable as printed</h3>
+          <p>Random guessing counts every guess, while the other three start counting after their first guess, and the scoring function cuts the mean to a whole number. Counted the same way, the averages are 99.8, 9.0, 6.1 and 5.8 guesses.</p>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="limits" aria-labelledby="limits">
+        <h2 id="limits">What to keep in mind</h2>
+        <ul>
+          <li>A warm-up project about Git and code style rather than data; it is shown because it is the program&#x27;s first project.</li>
+          <li>The task comes from the SkillFactory course; the code is mine.</li>
+        </ul>
+      </div>
+      <aside class="about" aria-labelledby="about">
+        <h2 id="about">About this project</h2>
+        <p>Course project, Data Science program, SkillFactory, October 2021.</p>
+        <p>"View code" shows the code only: the notebooks' code cells and the project's Python file. Text cells, comment lines (mostly the course's task prompts), saved outputs, the course data and its download links are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Other projects in this program">
+      <a class="prev" href="gradient-descent.html"><small>← Previous</small>Gradient descent from scratch</a>
+      <a class="all" href="index.html">All projects</a>
+      <span></span>
+    </nav>
+  </main>
+  <footer class="wrap">
+    <span>Alexey Tyurin</span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Guess the number · code</strong>
+      <select class="nb-pick" aria-label="Choose a notebook"><option value="code/guess-number-1.html">Project 0 · notebook</option><option value="code/guess-number-2.html">Project 0 · game_v3.py</option></select>
+      <a href="code/guess-number-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Guess the number code" data-src="code/guess-number-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
+</body>
+</html>
