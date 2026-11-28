@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dash app (Python)</title><style>body{margin:0;padding:1.2rem;font:14px/1.5 ui-monospace,Consolas,monospace;background:#fff}h1{font:600 1.1rem system-ui,sans-serif;margin:0 0 .8rem}pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */</style></head><body><h1>Dash app (Python) · spacex_dash_app.py</h1><div class="highlight"><pre><span></span><span class="c1"># Import required libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dash</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dash_html_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">html</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">dash_core_components</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dcc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dash.dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">Input</span><span class="p">,</span> <span class="n">Output</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.express</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">px</span>
+
+<span class="c1"># Read the airline data into pandas dataframe</span>
+<span class="n">spacex_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"spacex_launch_dash.csv"</span><span class="p">)</span>
+<span class="n">max_payload</span> <span class="o">=</span> <span class="n">spacex_df</span><span class="p">[</span><span class="s1">'Payload Mass (kg)'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="n">min_payload</span> <span class="o">=</span> <span class="n">spacex_df</span><span class="p">[</span><span class="s1">'Payload Mass (kg)'</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+
+<span class="c1"># Create a dash application</span>
+<span class="n">app</span> <span class="o">=</span> <span class="n">dash</span><span class="o">.</span><span class="n">Dash</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+
+<span class="c1"># Create an app layout</span>
+<span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s1">'SpaceX Launch Records Dashboard'</span><span class="p">,</span>
+                                        <span class="n">style</span><span class="o">=</span><span class="p">{</span><span class="s1">'textAlign'</span><span class="p">:</span> <span class="s1">'center'</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">:</span> <span class="s1">'#503D36'</span><span class="p">,</span>
+                                               <span class="s1">'font-size'</span><span class="p">:</span> <span class="mi">40</span><span class="p">}),</span>
+                                <span class="c1"># TASK 1: Add a dropdown list to enable Launch Site selection</span>
+                                <span class="c1"># The default select value is for ALL sites</span>
+                                <span class="n">dcc</span><span class="o">.</span><span class="n">Dropdown</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'site-dropdown'</span><span class="p">,</span>
+                                             <span class="n">options</span><span class="o">=</span><span class="p">[</span>
+                                                <span class="p">{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'All Sites'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">:</span> <span class="s1">'ALL'</span><span class="p">},</span>
+                                                <span class="p">{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'CCAFS LC-40'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">:</span> <span class="s1">'CCAFS LC-40'</span><span class="p">},</span>
+                                                <span class="p">{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'VAFB SLC-4E'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">:</span> <span class="s1">'VAFB SLC-4E'</span><span class="p">},</span>
+                                                <span class="p">{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'KSC LC-39A'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">:</span> <span class="s1">'KSC LC-39A'</span><span class="p">},</span>
+                                                <span class="p">{</span><span class="s1">'label'</span><span class="p">:</span> <span class="s1">'CCAFS SLC-40'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">:</span> <span class="s1">'CCAFS SLC-40'</span><span class="p">}</span>
+                                                <span class="p">],</span>
+                                             <span class="n">value</span><span class="o">=</span><span class="s1">'ALL'</span><span class="p">,</span>
+                                             <span class="n">placeholder</span><span class="o">=</span><span class="s1">'Select a Launch Site here'</span><span class="p">,</span>
+                                             <span class="n">searchable</span><span class="o">=</span><span class="kc">True</span>
+                                             <span class="p">),</span>                                
+                                <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+
+                                <span class="c1"># TASK 2: Add a pie chart to show the total successful launches count for all sites</span>
+                                <span class="c1"># If a specific launch site was selected, show the Success vs. Failed counts for the site</span>
+                                <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'success-pie-chart'</span><span class="p">)),</span>
+                                <span class="n">html</span><span class="o">.</span><span class="n">Br</span><span class="p">(),</span>
+
+                                <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="s2">"Payload range (Kg):"</span><span class="p">),</span>
+                                <span class="c1"># TASK 3: Add a slider to select payload range</span>
+                                <span class="c1">#dcc.RangeSlider(id='payload-slider',...)</span>
+                                <span class="n">dcc</span><span class="o">.</span><span class="n">RangeSlider</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'payload-slider'</span><span class="p">,</span>
+                                                <span class="nb">min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+                                                <span class="n">value</span><span class="o">=</span><span class="p">[</span><span class="n">min_payload</span><span class="p">,</span> <span class="n">max_payload</span><span class="p">]</span>
+                                                <span class="p">),</span>
+                                <span class="c1"># TASK 4: Add a scatter chart to show the correlation between payload and launch success</span>
+                                <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="n">dcc</span><span class="o">.</span><span class="n">Graph</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'success-payload-scatter-chart'</span><span class="p">)),</span>
+                                <span class="p">])</span>
+
+<span class="c1"># TASK 2:</span>
+<span class="c1"># Add a callback function for `site-dropdown` as input, `success-pie-chart` as output</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="n">component_id</span><span class="o">=</span><span class="s1">'success-pie-chart'</span><span class="p">,</span> <span class="n">component_property</span><span class="o">=</span><span class="s1">'figure'</span><span class="p">),</span>
+              <span class="n">Input</span><span class="p">(</span><span class="n">component_id</span><span class="o">=</span><span class="s1">'site-dropdown'</span><span class="p">,</span> <span class="n">component_property</span><span class="o">=</span><span class="s1">'value'</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_pie_chart</span><span class="p">(</span><span class="n">entered_site</span><span class="p">):</span>
+    <span class="n">filtered_df</span> <span class="o">=</span> <span class="n">spacex_df</span>
+    <span class="k">if</span> <span class="n">entered_site</span> <span class="o">==</span> <span class="s1">'ALL'</span><span class="p">:</span>
+        <span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">filtered_df</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">'class'</span><span class="p">,</span> 
+        <span class="n">names</span><span class="o">=</span><span class="s1">'Launch Site'</span><span class="p">,</span> 
+        <span class="n">title</span><span class="o">=</span><span class="s1">'Success Count for all launch sites'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fig</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># return the outcomes piechart for a selected site</span>
+        <span class="n">filtered_df</span> <span class="o">=</span> <span class="n">spacex_df</span><span class="p">[</span><span class="n">spacex_df</span><span class="p">[</span><span class="s1">'Launch Site'</span><span class="p">]</span> <span class="o">==</span> <span class="n">entered_site</span><span class="p">]</span>
+        <span class="n">filtered_df</span> <span class="o">=</span> <span class="n">filtered_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'Launch Site'</span><span class="p">,</span><span class="s1">'class'</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'class count'</span><span class="p">)</span>
+
+        <span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">filtered_df</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">'class count'</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="s1">'class'</span><span class="p">,</span> 
+                        <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Total Success Launches for site </span><span class="si">{</span><span class="n">entered_site</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fig</span>
+
+<span class="c1"># TASK 4:</span>
+<span class="c1"># Add a callback function for `site-dropdown` and `payload-slider` as inputs, `success-payload-scatter-chart` as output</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">Output</span><span class="p">(</span><span class="n">component_id</span><span class="o">=</span><span class="s1">'success-payload-scatter-chart'</span><span class="p">,</span><span class="n">component_property</span><span class="o">=</span><span class="s1">'figure'</span><span class="p">),</span>
+             <span class="p">[</span><span class="n">Input</span><span class="p">(</span><span class="n">component_id</span><span class="o">=</span><span class="s1">'site-dropdown'</span><span class="p">,</span><span class="n">component_property</span><span class="o">=</span><span class="s1">'value'</span><span class="p">),</span>
+              <span class="n">Input</span><span class="p">(</span><span class="n">component_id</span><span class="o">=</span><span class="s1">'payload-slider'</span><span class="p">,</span><span class="n">component_property</span><span class="o">=</span><span class="s1">'value'</span><span class="p">)])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">scatter</span><span class="p">(</span><span class="n">entered_site</span><span class="p">,</span><span class="n">payload</span><span class="p">):</span>
+    <span class="n">filtered_df</span> <span class="o">=</span> <span class="n">spacex_df</span><span class="p">[</span><span class="n">spacex_df</span><span class="p">[</span><span class="s1">'Payload Mass (kg)'</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">payload</span><span class="p">[</span><span class="mi">1</span><span class="p">])]</span>
+    <span class="k">if</span> <span class="n">entered_site</span> <span class="o">==</span> <span class="s1">'ALL'</span><span class="p">:</span>
+        <span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">filtered_df</span><span class="p">,</span> 
+                         <span class="n">x</span><span class="o">=</span><span class="s1">'Payload Mass (kg)'</span><span class="p">,</span> 
+                         <span class="n">y</span><span class="o">=</span><span class="s1">'class'</span><span class="p">,</span> 
+                         <span class="n">color</span><span class="o">=</span><span class="s1">'Booster Version Category'</span><span class="p">,</span>
+                         <span class="n">title</span><span class="o">=</span><span class="s1">'Success count on Payload mass for all sites'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fig</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">filtered_df</span><span class="p">[</span><span class="n">filtered_df</span><span class="p">[</span><span class="s1">'Launch Site'</span><span class="p">]</span> <span class="o">==</span> <span class="n">entered_site</span><span class="p">],</span> 
+                         <span class="n">x</span><span class="o">=</span><span class="s1">'Payload Mass (kg)'</span><span class="p">,</span>
+                         <span class="n">y</span><span class="o">=</span><span class="s1">'class'</span><span class="p">,</span>
+                         <span class="n">color</span><span class="o">=</span><span class="s1">'Booster Version Category'</span><span class="p">,</span>
+                         <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Success count on Payload mass for site </span><span class="si">{</span><span class="n">entered_site</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fig</span>
+
+<span class="c1"># Run the app</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">run_server</span><span class="p">()</span>
+</pre></div>
+</body></html>

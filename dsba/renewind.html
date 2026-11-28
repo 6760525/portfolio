@@ -6,6 +6,7 @@
   <meta name="description" content="Can sensor readings flag wind-turbine generator failures?">
   <title>ReneWind · Alexey Tyurin</title>
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +29,7 @@
         <p class="lead">Can sensor readings flag wind-turbine generator failures?</p>
         <p class="task"><strong>The task.</strong> Sensors on wind turbines record environmental and component readings. A generator failure that is predicted can be repaired, which is far cheaper than replacing the part. A missed failure is the most expensive mistake, so the main measure is recall.</p>
         <div class="key"><span class="key-value">86%</span><p>of the real generator failures in the test set were flagged: 243 of 282. Another 80 alarms were false.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
       </div>
       <figure class="hero-chart">
           <img src="assets/renewind-outcomes.svg" alt="Test set outcomes: 243 of 282 failures caught, 39 missed, 80 false alarms." decoding="async">
@@ -83,7 +85,8 @@
       <aside class="about" aria-labelledby="about">
         <h2 id="about">About this project</h2>
         <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, May 2023.</p>
-        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+        <p>"View code" shows the code of the notebook with my notes. Saved outputs, the course data and the assignment text are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
       </aside>
     </section>
 
@@ -97,5 +100,27 @@
     <span>Alexey Tyurin</span>
     <a href="#main">Back to top ↑</a>
   </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">ReneWind · code</strong>
+      
+      <a href="code/renewind.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="ReneWind code" data-src="code/renewind.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
 </body>
 </html>

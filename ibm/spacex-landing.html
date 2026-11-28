@@ -6,6 +6,7 @@
   <meta name="description" content="Can public launch data predict whether a Falcon 9 first stage will land?">
   <title>SpaceX Falcon 9 · Alexey Tyurin</title>
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +29,7 @@
         <p class="lead">Can public launch data predict whether a Falcon 9 first stage will land?</p>
         <p class="task"><strong>The task.</strong> Falcon 9 launches are cheaper than most because the first stage can land and be reused, so a landing forecast is also a cost forecast. In the IBM Applied Data Science Capstone I collected public launch data, looked for what goes with a successful landing, and trained models to predict it.</p>
         <div class="key"><span class="key-value">60 of 90</span><p>Falcon 9 first stages landed between 2010 and 2020. None of the first five launches landed; 90% did in 2019.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
       </div>
       <figure class="hero-chart">
           <img src="assets/spacex-years.svg" alt="Landing success by year: 2010–13 0% of 5 launches; 2014 33% of 6; 2015 33% of 6; 2016 62% of 8; 2017 83% of 18; 2018 61% of 18; 2019 90% of 10; 2020 84% of 19." decoding="async">
@@ -111,7 +113,8 @@
       <aside class="about" aria-labelledby="about">
         <h2 id="about">About this project</h2>
         <p>Capstone project, IBM Applied Data Science Capstone on Coursera, IBM · Coursera, January 2024.</p>
-        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+        <p>"View code" shows the code of the notebook with my notes. Saved outputs, the course data and the assignment text are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
       </aside>
     </section>
 
@@ -125,5 +128,27 @@
     <span>Alexey Tyurin</span>
     <a href="#main">Back to top ↑</a>
   </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">SpaceX Falcon 9 · code</strong>
+      <select class="nb-pick" aria-label="Choose a notebook"><option value="code/spacex-landing-1.html">Data collection: SpaceX API</option><option value="code/spacex-landing-2.html">Data collection: web scraping</option><option value="code/spacex-landing-3.html">Data wrangling</option><option value="code/spacex-landing-4.html">EDA with SQL</option><option value="code/spacex-landing-5.html">EDA with charts</option><option value="code/spacex-landing-6.html">Launch site map</option><option value="code/spacex-landing-7.html">Landing prediction</option><option value="code/spacex-landing-8.html">Dash app (Python)</option></select>
+      <a href="code/spacex-landing-1.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="SpaceX Falcon 9 code" data-src="code/spacex-landing-1.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
 </body>
 </html>

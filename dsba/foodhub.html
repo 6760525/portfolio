@@ -6,6 +6,7 @@
   <meta name="description" content="Where do food-delivery orders concentrate, and where does the delivery time go?">
   <title>FoodHub · Alexey Tyurin</title>
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +29,7 @@
         <p class="lead">Where do food-delivery orders concentrate, and where does the delivery time go?</p>
         <p class="task"><strong>The task.</strong> FoodHub connects diners, restaurants and couriers in New York. Using a sample of 1,898 orders, I looked at which cuisines drive demand, how long each recorded stage of an order takes, and how much feedback the service actually receives.</p>
         <div class="key"><span class="key-value">5.9 min</span><p>Weekday orders spend 5.9 minutes longer between pickup and drop-off (28.3 vs 22.5). Time from restaurant confirmation to pickup barely changes (27.2 vs 27.4).</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
       </div>
       <figure class="hero-chart">
           <img src="assets/foodhub-stages.svg" alt="Mean minutes from confirmation to pickup: weekdays 27.2, weekends 27.4. From pickup to drop-off: weekdays 28.3, weekends 22.5." decoding="async">
@@ -101,7 +103,8 @@
       <aside class="about" aria-labelledby="about">
         <h2 id="about">About this project</h2>
         <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, November 2022.</p>
-        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+        <p>"View code" shows the code of the notebook with my notes. Saved outputs, the course data and the assignment text are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
       </aside>
     </section>
 
@@ -115,5 +118,27 @@
     <span>Alexey Tyurin</span>
     <a href="#main">Back to top ↑</a>
   </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">FoodHub · code</strong>
+      
+      <a href="code/foodhub.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="FoodHub code" data-src="code/foodhub.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
 </body>
 </html>

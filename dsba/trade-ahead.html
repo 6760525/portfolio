@@ -6,6 +6,7 @@
   <meta name="description" content="Can stocks be grouped by their financial profile to help clients diversify?">
   <title>Trade&amp;Ahead · Alexey Tyurin</title>
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +29,7 @@
         <p class="lead">Can stocks be grouped by their financial profile to help clients diversify?</p>
         <p class="task"><strong>The task.</strong> An investment advisory firm wanted to group stocks with similar financial characteristics, so that it could build diversified portfolios and explain how the groups differ.</p>
         <div class="key"><span class="key-value">81%</span><p>of the 340 stocks fall into one broad cluster. K-means separates three small, distinctive groups from the rest of the market.</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
       </div>
       <figure class="hero-chart">
           <img src="assets/tradeahead-clusters.svg" alt="K-means cluster sizes: high-priced 25 stocks; mostly energy 26; large earners 13; broad market 276." decoding="async">
@@ -82,7 +84,8 @@
       <aside class="about" aria-labelledby="about">
         <h2 id="about">About this project</h2>
         <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, May 2023.</p>
-        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+        <p>"View code" shows the code of the notebook with my notes. Saved outputs, the course data and the assignment text are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
       </aside>
     </section>
 
@@ -96,5 +99,27 @@
     <span>Alexey Tyurin</span>
     <a href="#main">Back to top ↑</a>
   </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">Trade&amp;Ahead · code</strong>
+      
+      <a href="code/trade-ahead.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="Trade&amp;Ahead code" data-src="code/trade-ahead.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
 </body>
 </html>

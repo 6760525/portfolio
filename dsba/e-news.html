@@ -6,6 +6,7 @@
   <meta name="description" content="Does a redesigned landing page keep visitors longer and turn more of them into subscribers?">
   <title>E-news Express · Alexey Tyurin</title>
   <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="notebook.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +29,7 @@
         <p class="lead">Does a redesigned landing page keep visitors longer and turn more of them into subscribers?</p>
         <p class="task"><strong>The task.</strong> An online news portal showed its old and redesigned landing pages to randomly chosen visitors. The question was whether the new page increases time on page and conversion to subscription, and whether the effect depends on the reader&#x27;s language.</p>
         <div class="key"><span class="key-value">66%</span><p>of visitors converted on the new page, against 42% on the old one: 33 vs 21 of 50 (p = 0.008).</p></div>
+        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
       </div>
       <figure class="hero-chart">
           <img src="assets/enews-conversion.svg" alt="Conversion rate: old page 42% (21 of 50), new page 66% (33 of 50)." decoding="async">
@@ -87,7 +89,8 @@
       <aside class="about" aria-labelledby="about">
         <h2 id="about">About this project</h2>
         <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, January 2023.</p>
-        <p>The course data, brief and notebook are not published here. Charts show group totals and model results only.</p>
+        <p>"View code" shows the code of the notebook with my notes. Saved outputs, the course data and the assignment text are left out.</p>
+        <p><button class="nb-open" type="button">View code</button></p>
       </aside>
     </section>
 
@@ -101,5 +104,27 @@
     <span>Alexey Tyurin</span>
     <a href="#main">Back to top ↑</a>
   </footer>
+  <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
+    <div class="nb-bar">
+      <strong id="nb-title">E-news Express · code</strong>
+      
+      <a href="code/e-news.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
+    </div>
+    <iframe title="E-news Express code" data-src="code/e-news.html"></iframe>
+  </dialog>
+  <script>
+    (() => {
+      const box = document.getElementById('notebook'), frame = box.querySelector('iframe'), pick = box.querySelector('.nb-pick'), tab = box.querySelector('.nb-bar a');
+      let opener = null;
+      if (pick) pick.addEventListener('change', () => { frame.src = pick.value; tab.href = pick.value; });
+      const open = e => { opener = e && e.currentTarget; if (!frame.src) frame.src = frame.dataset.src; box.showModal(); document.body.classList.add('nb-lock'); };
+      document.querySelectorAll('.nb-open').forEach(b => b.addEventListener('click', open));
+      box.querySelector('.nb-close').addEventListener('click', () => box.close());
+      box.addEventListener('click', e => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => { document.body.classList.remove('nb-lock'); if (opener) opener.focus(); });
+      if (location.hash === '#notebook') open();
+    })();
+  </script>
 </body>
 </html>
