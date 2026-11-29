@@ -11,6 +11,7 @@
   const COLORS = { 30: '#1f2a2a', 31: '#c0392b', 32: '#1e7d4f', 33: '#9a6b00', 34: '#2b5fa6', 35: '#8e3b8e', 36: '#1f7c84', 37: '#555',
                    90: '#8a9693', 91: '#d0352b', 92: '#21915a', 93: '#b07d00', 94: '#3b6fc0', 95: '#b13fb1', 96: '#1d8e96', 97: '#333' };
   let color = null, pending = '', worker = null, state = null, bytes = null, waiting = false, files = null;
+  const SYMBOL = /([←-⯿]|[\u{1f000}-\u{1faff}])/u;  // one symbol per match; split keeps it
 
   function write(text) {
     pending += text;
@@ -28,7 +29,14 @@
       if (!p) continue;
       const span = document.createElement('span');
       if (color) span.style.color = color;
-      span.textContent = p;
+      // symbols (arrows, shapes, dingbats, emoji) often come from a fallback font with another width; each one gets a
+      // cell exactly one character wide so the programs' grids stay aligned. The text itself is unchanged.
+      for (const run of p.split(SYMBOL)) {
+        if (!run) continue;
+        if (SYMBOL.test(run)) { const g = document.createElement('span'); g.className = 'g'; g.textContent = run; span.appendChild(g); }
+        else span.appendChild(document.createTextNode(run));
+        SYMBOL.lastIndex = 0;
+      }
       screen.appendChild(span);
     }
     screen.scrollTop = screen.scrollHeight;

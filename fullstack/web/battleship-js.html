@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battleship · JavaScript version · Alexey Tyurin</title>
+  <link rel="stylesheet" href="../case.css">
+  <style>
+    .bs{padding:18px 0 48px}
+    .bs h1{font-size:clamp(1.8rem,4.5vw,2.6rem);letter-spacing:-.04em;margin:.3rem 0 .4rem}
+    .bs h1 span{font-size:.55em;color:var(--muted);font-weight:600;letter-spacing:0}
+    .bs-note{max-width:72ch}
+    .bs-boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:1rem}
+    .bs-board{background:var(--deep);border-radius:22px;padding:14px;box-shadow:0 14px 34px rgba(18,56,51,.22)}
+    .bs-board h2{color:#e2efe9;font:700 1rem system-ui;margin:0 0 .5rem;display:flex;justify-content:space-between;gap:8px}
+    .bs-board h2 small{color:#9cc8bb;font-weight:600}
+    .bs-grid{display:grid;grid-template-columns:22px repeat(6,1fr);gap:5px;align-items:center}
+    .bs-grid .lab{color:#9cc8bb;font:600 .8rem system-ui;text-align:center}
+    .bs-cell{aspect-ratio:1;border:0;border-radius:9px;background:#1c4a43;display:grid;place-items:center;padding:0;
+      font:700 clamp(1.15rem,3.4vw,1.8rem)/1 "Segoe UI Symbol","DejaVu Sans",system-ui,sans-serif;color:#9cc8bb}
+    button.bs-cell{cursor:pointer;transition:background .15s,transform .15s}
+    button.bs-cell:hover:not(:disabled){background:#245a52;transform:translateY(-2px)}
+    button.bs-cell:disabled{cursor:default}
+    button.bs-cell:focus-visible{outline:3px solid #b8e9a1;outline-offset:2px}
+    .bs-cell.ship{background:#2f6b4f;color:#b8e9a1}
+    .bs-cell.contour{color:#6f9c90}
+    .bs-cell.damage{background:#5b2f55;color:#ff8bf0}
+    .bs-cell.destroy{background:#6b2a2a;color:#ff9b8b}
+    .bs-cell.miss{color:#ff9b8b}
+    .bs-cell.ghost{box-shadow:inset 0 0 0 2px #b8e9a1}
+    .bs-cell.last{outline:3px solid #f2d38b;outline-offset:-3px}
+    .bs-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+    .bs-status{font:700 1.2rem system-ui;color:var(--ink);min-height:1.6em;grid-column:1/-1}
+    .bs-buttons{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;align-items:center}
+    .bs-buttons button{font:700 .95rem system-ui;border:0;border-radius:999px;padding:.6rem 1.1rem;cursor:pointer;background:var(--accent);color:var(--deep)}
+    .bs-buttons button.alt{background:#fff;border:2px solid var(--accent)}
+    .bs-buttons label{font-size:.9rem;color:var(--muted);display:flex;gap:.4rem;align-items:center}
+    .bs-log{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;font:13px/1.55 ui-monospace,Consolas,monospace;color:var(--muted);height:13.5em;overflow:auto;grid-column:1/-1}
+    .bs-log .hit{color:#8a2c7f}.bs-log .sunk{color:#a33a2c;font-weight:700}.bs-log .port{color:#8a6a12}
+    .bs-key{font-size:.85rem;color:var(--muted);grid-column:1/-1}
+    @media (max-width:760px){.bs-boards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap bs">
+    <a class="back" href="../battleship.html">← Battleship: the case</a>
+    <h1>Battleship <span>· JavaScript version</span></h1>
+    <p class="bs-note">A 2026 port to JavaScript of the 2021 game, for comparison with
+      <a href="../demo/battleship.html">the original Python running in the terminal</a>. The field, the fleet, the placement
+      rules, the contours, the turn rules and the computer's shots are the same; the interface is new. One deliberate
+      difference: where the 2021 computer player stops with an error (after a hit with no free cell next to it), the port
+      shoots at random and says so in the log.</p>
+    <div class="bs-boards">
+      <section class="bs-board" aria-label="Your grid"><h2>Your grid <small id="you-afloat"></small></h2><div class="bs-grid" id="mine"></div></section>
+      <section class="bs-board" aria-label="Opponent's grid"><h2>Opponent's grid <small id="ai-afloat"></small></h2><div class="bs-grid" id="theirs"></div></section>
+    </div>
+    <div class="bs-side">
+      <div class="bs-status" id="status" role="status" aria-live="polite"></div>
+      <div class="bs-buttons">
+        <button type="button" id="you-first">New game: you start</button>
+        <button type="button" id="ai-first" class="alt">New game: computer starts</button>
+        <button type="button" id="shuffle" class="alt">Place my fleet again</button>
+        <label><input type="checkbox" id="peek"> Show the computer's fleet (the 2021 game prints it once, "for test purposes")</label>
+      </div>
+      <div class="bs-log" id="log" aria-label="Moves" aria-live="polite"></div>
+      <p class="bs-key">◌ water · ▣ ship · ▫ contour (no ship can be there) · <span style="color:#8a2c7f">●</span> hit ·
+        <span style="color:#a33a2c">▣</span> sunk · <span style="color:#a33a2c">⦸</span> miss. Fleet: one 3-deck, two 2-deck and four 1-deck ships on a 6 × 6 field.</p>
+    </div>
+  </main>
+  <script>
+  // Port of Battleship.ipynb (sf_fullstack/Project1, October 2021). The block between the core markers is checked
+  // against the original Python by tools/release/verify_games/compare_battleship_js.py.
+  /* core:start */
+  const N = 6, ROWS = 'ABCDEF', FLEET = [[3, 1], [2, 2], [1, 4]];
+  const CLASS = { 4: 'Battleship', 3: 'Cruiser', 2: 'Destroyer', 1: 'Submarine' };
+  const key = (x, y) => x + ',' + y;
+  const name = (x, y) => ROWS[x] + (y + 1);
+  function newBoard() {
+    const b = { field: [], adots: [], ships: [], lifes: FLEET.reduce((s, [, n]) => s + n, 0) };
+    for (let i = 0; i < N; i++) { b.field.push(Array(N).fill('empty')); for (let j = 0; j < N; j++) b.adots.push(key(i, j)); }
+    return b;
+  }
+  function shipDots(s) {  // dir 1 runs along a row (columns grow), dir 0 down a column
+    const [dx, dy] = s.dir === 1 ? [0, 1] : [1, 0], out = [];
+    for (let i = 0; i < s.len; i++) out.push([s.x + i * dx, s.y + i * dy]);
+    return out;
+  }
+  function removeDot(b, k) { const i = b.adots.indexOf(k); if (i >= 0) b.adots.splice(i, 1); }
+  function contour(b, s, full) {  // full: the whole ring; otherwise the dot itself and its diagonals only
+    for (const [x, y] of shipDots(s)) for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) {
+      const cx = x + i, cy = y + j, k = key(cx, cy);
+      if (b.adots.includes(k) && (full || Math.abs(i + j) !== 1)) {
+        removeDot(b, k);
+        if (b.field[cx][cy] === 'empty') b.field[cx][cy] = 'contour';
+      }
+    }
+  }
+  function addShip(b, s) {  // throws like the original: 'out_of_space' or 'board_out'
+    if (b.adots.length === 0) throw 'out_of_space';
+    const sd = shipDots(s);
+    if (!sd.every(([x, y]) => b.adots.includes(key(x, y)))) throw 'board_out';
+    for (const [x, y] of sd) { removeDot(b, key(x, y)); b.field[x][y] = 'ship'; }
+    b.ships.push({ ...s, lifes: s.len });
+    contour(b, s, true);
+  }
+  function randomBoard(b, rnd) {  // as Game.random_board: retry the whole fleet until every ship fits
+    while (b.ships.length !== b.lifes) {
+      Object.assign(b, newBoard());
+      for (const [len, count] of FLEET) for (let n = 0; n < count; n++) {
+        for (;;) {
+          if (b.adots.length === 0) break;  // OutOfSpaceException: give up on this ship, the outer loop retries
+          const [x, y] = b.adots[Math.floor(rnd() * b.adots.length)].split(',').map(Number);
+          try { addShip(b, { len, x, y, dir: Math.floor(rnd() * 2) }); break; } catch (e) { if (e !== 'board_out') throw e; }
+        }
+      }
+    }
+    return b;
+  }
+  function findShip(b, x, y) { return b.ships.find((s) => shipDots(s).some(([a, c]) => a === x && c === y)) || null; }
+  // one shot by `p` (a player with board, opp and next) at the other player's board; returns 'sunk' | 'hit' | 'miss'
+  function applyShot(p, q, x, y) {
+    const ship = findShip(q.board, x, y);
+    if (ship) {
+      ship.lifes -= 1;
+      if (ship.lifes <= 0) {
+        for (const [a, c] of shipDots(ship)) { q.board.field[a][c] = 'destroy'; p.opp.field[a][c] = 'destroy'; contour(q.board, ship, true); contour(p.opp, ship, true); }
+        q.board.ships.splice(q.board.ships.indexOf(ship), 1); p.opp.ships.push(ship); p.next = null;
+        return 'sunk';
+      }
+      q.board.field[x][y] = 'damage'; p.opp.field[x][y] = 'damage';
+      const one = { len: 1, x, y, dir: 0 };
+      contour(q.board, one, false); contour(p.opp, one, false); p.next = [x, y];
+      return 'hit';
+    }
+    q.board.field[x][y] = 'miss'; p.opp.field[x][y] = 'miss'; removeDot(p.opp, key(x, y));
+    return 'miss';
+  }
+  // the computer's choice, as AI.ask: after a hit, the first free cell up, down, left, right of the last hit;
+  // otherwise a random free cell. Returns null where the original returns None (and then fails).
+  function aiAsk(ai, rnd) {
+    if (ai.next) {
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const k = key(ai.next[0] + dx, ai.next[1] + dy); if (ai.opp.adots.includes(k)) return k.split(',').map(Number); }
+      return null;
+    }
+    return ai.opp.adots[Math.floor(rnd() * ai.opp.adots.length)].split(',').map(Number);
+  }
+  /* core:end */
+
+  const $ = (id) => document.getElementById(id);
+  const GLYPH = { empty: '◌', ship: '▣', contour: '▫', damage: '●', destroy: '▣', miss: '⦸' };
+  let you, ai, turn, over, busy, last;
+  function log(text, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; $('log').prepend(d); }
+  function grid(el, board, clickable, shown) {
+    el.innerHTML = '<span></span>' + [1, 2, 3, 4, 5, 6].map((c) => `<span class="lab">${c}</span>`).join('');
+    for (let i = 0; i < N; i++) {
+      el.insertAdjacentHTML('beforeend', `<span class="lab">${ROWS[i]}</span>`);
+      for (let j = 0; j < N; j++) {
+        const st = board.field[i][j], ghost = shown && shown.field[i][j] === 'ship' && st === 'empty';
+        const cell = document.createElement(clickable ? 'button' : 'span');
+        cell.className = 'bs-cell ' + st + (ghost ? ' ghost' : '') + (last && last.el === el && last.x === i && last.y === j ? ' last' : '');
+        cell.textContent = GLYPH[st];
+        cell.setAttribute('aria-label', name(i, j) + ' ' + st);
+        if (clickable) {
+          cell.type = 'button';
+          cell.disabled = over || busy || turn !== 'you' || !you.opp.adots.includes(key(i, j));
+          cell.onclick = () => userShot(i, j);
+        }
+        el.appendChild(cell);
+      }
+    }
+  }
+  function draw() {
+    grid($('mine'), you.board, false);
+    grid($('theirs'), you.opp, true, $('peek').checked ? ai.board : null);
+    $('you-afloat').textContent = you.board.ships.length + ' ships afloat';
+    $('ai-afloat').textContent = (you.opp.lifes - you.opp.ships.length) + ' ships afloat';
+    $('shuffle').disabled = !!last;
+  }
+  function report(who, x, y, r, p) {
+    const s = who === 'you' ? 'You' : 'AI';
+    log(`${s} shot at ${name(x, y)}: ` + (r === 'sunk' ? `sunk a ${CLASS[p.opp.ships[p.opp.ships.length - 1].len]}!` : r === 'hit' ? 'hit a warship!' : 'missed.'),
+      r === 'sunk' ? 'sunk' : r === 'hit' ? 'hit' : '');
+  }
+  function checkEnd() {
+    if (you.board.ships.length === 0) { over = true; $('status').textContent = 'AI won!!!'; log('AI won!!!', 'sunk'); }
+    else if (ai.board.ships.length === 0) { over = true; $('status').textContent = 'You won!!!'; log('You won!!!', 'sunk'); }
+    return over;
+  }
+  function userShot(x, y) {
+    if (over || busy || turn !== 'you') return;
+    const r = applyShot(you, ai, x, y); last = { el: $('theirs'), x, y };
+    report('you', x, y, r, you);
+    if (checkEnd()) return draw();
+    if (r === 'miss') { turn = 'ai'; draw(); setTimeout(aiTurn, 650); }
+    else { $('status').textContent = 'Your turn again: pick a cell on the opponent\'s grid.'; draw(); }
+  }
+  function aiTurn() {
+    if (over) return;
+    busy = true; $('status').textContent = 'The computer is shooting…';
+    let m = aiAsk(ai, Math.random);
+    if (!m) {
+      log('The 2021 computer player stops with an error here (no free cell next to its last hit); the port shoots at random instead.', 'port');
+      ai.next = null; m = aiAsk(ai, Math.random);
+    }
+    const [x, y] = m, r = applyShot(ai, you, x, y); last = { el: $('mine'), x, y };
+    report('ai', x, y, r, ai);
+    if (checkEnd()) { busy = false; return draw(); }
+    draw();
+    if (r === 'miss') { turn = 'you'; busy = false; $('status').textContent = 'Your turn: pick a cell on the opponent\'s grid.'; draw(); }
+    else setTimeout(aiTurn, 650);
+  }
+  function start(first) {
+    you = { board: randomBoard(newBoard(), Math.random), opp: newBoard(), next: null };
+    ai = { board: randomBoard(newBoard(), Math.random), opp: newBoard(), next: null };
+    turn = first; over = false; busy = false; last = null; $('log').innerHTML = '';
+    log(first === 'you' ? 'New game: you start.' : 'New game: the computer starts.');
+    $('status').textContent = first === 'you' ? 'Your turn: pick a cell on the opponent\'s grid.' : 'The computer starts.';
+    draw();
+    if (first === 'ai') setTimeout(aiTurn, 650);
+  }
+  $('you-first').onclick = () => start('you');
+  $('ai-first').onclick = () => start('ai');
+  $('shuffle').onclick = () => { if (!last) { you.board = randomBoard(newBoard(), Math.random); draw(); log('Your fleet was placed again.'); } };
+  $('peek').onchange = draw;
+  start('you');
+  </script>
+</body>
+</html>
