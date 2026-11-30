@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 272" role="img" aria-label="Orders by restaurant, top five" font-family="system-ui, -apple-system, sans-serif">
+<text x="213" y="33" text-anchor="end" font-size="17" fill="#152a29">Shake Shack</text>
+<rect x="225" y="12" width="279" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="225" y="12" width="279.0" height="30" rx="4" fill="#154d43"/>
+<text x="512.0" y="33" font-size="17" font-weight="650" fill="#152a29">219</text>
+<text x="213" y="79" text-anchor="end" font-size="17" fill="#152a29">The Meatball Shop</text>
+<rect x="225" y="58" width="279" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="225" y="58" width="168.2" height="30" rx="4" fill="#467b70"/>
+<text x="401.2" y="79" font-size="17" font-weight="650" fill="#152a29">132</text>
+<text x="213" y="125" text-anchor="end" font-size="17" fill="#152a29">Blue Ribbon Sushi</text>
+<rect x="225" y="104" width="279" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="225" y="104" width="151.6" height="30" rx="4" fill="#467b70"/>
+<text x="384.6" y="125" font-size="17" font-weight="650" fill="#152a29">119</text>
+<text x="213" y="171" text-anchor="end" font-size="17" fill="#152a29">Blue Ribbon Fried Chicken</text>
+<rect x="225" y="150" width="279" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="225" y="150" width="122.3" height="30" rx="4" fill="#467b70"/>
+<text x="355.3" y="171" font-size="17" font-weight="650" fill="#152a29">96</text>
+<text x="213" y="217" text-anchor="end" font-size="17" fill="#152a29">Parm</text>
+<rect x="225" y="196" width="279" height="30" rx="4" fill="#d5e1d6"/>
+<rect x="225" y="196" width="86.6" height="30" rx="4" fill="#467b70"/>
+<text x="319.6" y="217" font-size="17" font-weight="650" fill="#152a29">68</text>
+<text x="12" y="262" font-size="15" fill="#485f5a">Orders in the five busiest of 178 restaurants</text>
+</svg>

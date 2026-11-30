@@ -7,8 +7,28 @@
   <title>FoodHub · Alexey Tyurin</title>
   <link rel="stylesheet" href="case.css">
   <link rel="stylesheet" href="notebook.css">
+<meta property="og:title" content="FoodHub · Alexey Tyurin">
+  <meta property="og:image" content="https://portfolio.tyurin.me/dsba/assets/foodhub-art.jpg">
+  <style>
+.hero-chart.art{padding:0;overflow:hidden;background:#0f3c37;display:flex;align-items:center}
+.hero-chart.art img{width:100%;height:100%;object-fit:contain}
+.hero-actions .repo,.about .repo{display:inline-block;font-weight:700;text-decoration:none;border-radius:999px;padding:.6rem 1.1rem;margin-left:.4rem;background:#fff;color:var(--deep);border:2px solid var(--accent)}
+@media(min-width:681px){.finding:nth-child(2n){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.next-note{color:var(--muted);margin:-.2rem 0 1rem}
+.about .repo{margin-left:0;border-color:var(--deep)}
+.data-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:start}
+.data-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1rem,2.4vw,1.6rem)}
+.data-card h3{margin:.1rem 0 .5rem}
+.data-card ol{padding-left:1.2rem;color:var(--muted)}
+.data-card code{font-size:.85em;overflow-wrap:anywhere}
+.downloads{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}
+.downloads a{font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;text-decoration:none}
+.preview-note{background:#fbf7ee;border-bottom:1px solid #e4d9bf;text-align:center;padding:.5rem 1rem;font-size:.9rem;color:#5b4a14}
+@media(max-width:860px){.data-grid{grid-template-columns:minmax(0,1fr)}.hero-chart.art{aspect-ratio:1/1}}
+</style>
 </head>
 <body>
+
   <a class="skip" href="#main">Skip to content</a>
   <header class="top wrap">
     <a href="../index.html#main">Alexey Tyurin</a>
@@ -27,20 +47,18 @@
         <h1 id="title">FoodHub</h1>
         <p class="sub">Exploratory analysis · Order and delivery analysis</p>
         <p class="lead">Where do food-delivery orders concentrate, and where does the delivery time go?</p>
-        <p class="task"><strong>The task.</strong> FoodHub connects diners, restaurants and couriers in New York. Using a sample of 1,898 orders, I looked at which cuisines drive demand, how long each recorded stage of an order takes, and how much feedback the service actually receives.</p>
+        <p class="task"><strong>The task.</strong> FoodHub connects diners, restaurants and couriers in New York. The company wants to understand demand across restaurants and cuisines and to improve its service. Using a sample of 1,898 orders, I looked at where orders concentrate, how long each recorded stage takes, and how much feedback the service receives.</p>
         <div class="key"><span class="key-value">5.9 min</span><p>Weekday orders spend 5.9 minutes longer between pickup and drop-off (28.3 vs 22.5). Time from restaurant confirmation to pickup barely changes (27.2 vs 27.4).</p></div>
-        <p class="hero-actions"><button class="nb-open" type="button">View code</button></p>
+        <p class="hero-actions"><button class="nb-open" type="button">View code and results</button> <a class="repo" href="https://github.com/6760525/dsba-foodhub-orders">GitHub repository ↗</a></p>
       </div>
-      <figure class="hero-chart">
-          <img src="assets/foodhub-stages.svg" alt="Mean minutes from confirmation to pickup: weekdays 27.2, weekends 27.4. From pickup to drop-off: weekdays 28.3, weekends 22.5." decoding="async">
-        </figure>
+      <figure class="hero-chart art"><img src="assets/foodhub-art.jpg" alt="Illustration for the food delivery project" decoding="async"></figure>
     </section>
 
     <ul class="facts" aria-label="Key facts">
       <li><strong>1,898</strong><span>orders</span></li>
       <li><strong>178</strong><span>restaurants</span></li>
       <li><strong>1,200</strong><span>customers</span></li>
-      <li><strong>71%</strong><span>placed at weekends</span></li>
+      <li><strong>71%</strong><span>at weekends; 6.2× more per day than on weekdays</span></li>
     </ul>
 
     <section class="band" aria-labelledby="approach">
@@ -57,11 +75,38 @@
       <div class="findings">
       <article class="finding">
         <div>
+          <h3>Weekday delivery takes 5.9 minutes longer</h3>
+          <p>From pickup to drop-off, weekday orders average 28.3 minutes and weekend orders 22.5. Time from restaurant confirmation to pickup barely changes (27.2 and 27.4). This describes one sample; it does not show the cause.</p>
+        </div>
+        <figure>
+          <img src="assets/foodhub-stages.svg" alt="Mean minutes from confirmation to pickup: weekdays 27.2, weekends 27.4. From pickup to drop-off: weekdays 28.3, weekends 22.5." decoding="async">
+        </figure>
+      </article>
+      <article class="finding">
+        <div>
+          <h3>Weekday orders pass an hour far more often</h3>
+          <p>On weekdays 21.8% of orders took more than 60 minutes from restaurant confirmation to drop-off, against 6.0% at weekends. Across all days it is 200 orders (10.5%).</p>
+        </div>
+        <figure>
+          <img src="assets/foodhub-over-hour.svg" alt="Orders over 60 minutes: weekdays 21.8% (119 of 547), weekends 6.0% (81 of 1,351)." decoding="async">
+        </figure>
+      </article>
+      <article class="finding">
+        <div>
           <h3>Four cuisines take 83% of orders</h3>
           <p>American, Japanese, Italian and Chinese food account for 83% of orders. Mexican comes fifth with 4%, and nine other cuisines share the remaining 13%.</p>
         </div>
         <figure>
           <img src="assets/foodhub-cuisines.svg" alt="Share of orders by cuisine: American 31%, Japanese 25%, Italian 16%, Chinese 11%, Mexican 4%, nine other cuisines 13%." decoding="async">
+        </figure>
+      </article>
+      <article class="finding">
+        <div>
+          <h3>Five restaurants take a third of orders</h3>
+          <p>Shake Shack alone has 219 orders (11.5%). The five busiest of 178 restaurants account for 33% of orders, and the ten busiest for 47%.</p>
+        </div>
+        <figure>
+          <img src="assets/foodhub-restaurants.svg" alt="Orders: Shake Shack 219, The Meatball Shop 132, Blue Ribbon Sushi 119, Blue Ribbon Fried Chicken 96, Parm 68." decoding="async">
         </figure>
       </article>
       <article class="finding">
@@ -82,12 +127,43 @@
           <img src="assets/foodhub-cost.svg" alt="Orders by cost: under $10, 394; $10–15, 614; $15–20, 335; $20–25, 250; $25–30, 205; $30 and over, 100." decoding="async">
         </figure>
       </article>
-      <article class="finding text-only">
-        <div>
-          <h3>One order in ten takes over an hour</h3>
-          <p>200 orders (10.5%) took more than 60 minutes from restaurant confirmation to drop-off. The weekday slowdown happens after pickup, so routes and courier workload are the first place to look.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="next">
+      <header><div><p class="eyebrow">What it means</p><h2 id="next">Conclusions and next steps</h2></div></header>
+      <p class="next-note">The data show where the differences are, not what causes them. These are checks to make, not proven fixes.</p>
+      <ol class="steps">
+        <li><h3>Weekday delivery</h3><p>Weekday orders spend longer between pickup and drop-off and pass an hour more often. Next, I would collect distances, timestamps and courier availability, then compare similar orders before changing anything.</p></li>
+        <li><h3>Ratings</h3><p>39% of orders have no rating. Next, I would test ways to collect more ratings and check whether customers who rate differ from those who do not before ranking restaurants.</p></li>
+        <li><h3>Concentrated demand</h3><p>A weekend day brings 6.2 times as many orders as a weekday, and five restaurants take a third of all orders. Next, I would check courier and restaurant capacity at weekends and how much the business depends on these five.</p></li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="data">
+      <header><div><p class="eyebrow">Reproduce it</p><h2 id="data">Data and how to run</h2></div></header>
+      <div class="data-grid">
+        <div class="data-card">
+          <h3>Original data</h3>
+          <p>1,898 orders with 9 fields. The course dataset is not published here.</p>
+          <div class="table-wrap"><table class="tests"><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>order_id, customer_id</code></td><td>identifiers</td></tr><tr><td><code>restaurant_name, cuisine_type</code></td><td>restaurant and cuisine</td></tr><tr><td><code>cost_of_the_order</code></td><td>order amount in US dollars</td></tr><tr><td><code>day_of_the_week</code></td><td>Weekday or Weekend</td></tr><tr><td><code>rating</code></td><td>customer rating, or &quot;Not given&quot;</td></tr><tr><td><code>food_preparation_time</code></td><td>minutes from restaurant confirmation to courier pickup</td></tr><tr><td><code>delivery_time</code></td><td>minutes from pickup to drop-off</td></tr></tbody></table></div>
         </div>
-      </article>
+        <div class="data-card">
+          <h3>Sample data</h3>
+          <p>A script generates 1,600 artificial orders with the same fields (seed 2026). Some proportions and ranges were chosen to look
+             like the original. Use it only to check that the notebook runs: its numbers and charts do not reproduce the results on this
+             page and support no conclusions.</p>
+          <p class="downloads"><a href="data/foodhub_sample.csv" download>Download sample data (CSV)</a>
+             <a href="data/generate_sample_data.py" download>Download the script</a>
+             <a href="https://github.com/6760525/dsba-foodhub-orders/blob/main/scripts/generate_sample_data.py">Script on GitHub ↗</a></p>
+          <h3>Run the notebook</h3>
+          <ol>
+            <li>Get the repository and use Python 3.12.</li>
+            <li>Install the pinned packages: <code>pip install -r requirements.txt</code>.</li>
+            <li>Open <code>FoodHub.ipynb</code> in Jupyter or VS Code (installed separately) and run all cells. Without the course CSV the
+                notebook generates the sample data itself.</li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -97,14 +173,16 @@
         <ul>
           <li>A descriptive analysis of one sample of orders. It shows where the differences are, not why they occur.</li>
           <li>The confirmation-to-pickup stage can include waiting for a courier, so it is not pure cooking time.</li>
-          <li>Next, I would check whether the weekday gap survives when comparable orders are matched.</li>
+          <li>The data have no timestamps, distances or courier details, so the reasons for the differences cannot be tested here.</li>
         </ul>
       </div>
       <aside class="about" aria-labelledby="about">
         <h2 id="about">About this project</h2>
         <p>Course project, Post Graduate Program in Data Science and Business Analytics, UT Austin McCombs · Great Learning, November 2022.</p>
-        <p>"View code" shows the code of the notebook with my notes. Saved outputs, the course data and the assignment text are left out.</p>
-        <p><button class="nb-open" type="button">View code</button></p>
+        <p>"View code and results" shows the notebook code and my notes. It includes the results saved in 2022 and two printed results from a 2026 run. The course data and two tables with its raw rows are left out. Short headings replace the course questions.</p>
+        <p>The analysis is my November 2022 course work. In 2026 it was cleaned up: compatibility fixes, a data file selection cell, one bug fix, one added calculation, marked corrections to observations, a sample data generator and documentation. The repository keeps my original code, without course data and course texts, under the <code>original</code> tag and lists later changes in its changelog.</p>
+        <p><a class="repo" href="https://github.com/6760525/dsba-foodhub-orders">GitHub repository ↗</a></p>
+        <p><button class="nb-open" type="button">View code and results</button></p>
       </aside>
     </section>
 
@@ -120,12 +198,12 @@
   </footer>
   <dialog class="nb-modal" id="notebook" aria-labelledby="nb-title">
     <div class="nb-bar">
-      <strong id="nb-title">FoodHub · code</strong>
+      <strong id="nb-title">FoodHub · code and results</strong>
       
       <a href="code/foodhub.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
       <button class="nb-close" type="button" aria-label="Close the notebook">✕</button>
     </div>
-    <iframe title="FoodHub code" data-src="code/foodhub.html"></iframe>
+    <iframe title="FoodHub code and results" data-src="code/foodhub.html"></iframe>
   </dialog>
   <script>
     (() => {

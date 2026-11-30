@@ -1,0 +1,1601 @@
+order_id,customer_id,restaurant_name,cuisine_type,cost_of_the_order,day_of_the_week,rating,food_preparation_time,delivery_time
+200001,50614,Harbor Burger Co.,American,35.99,Weekday,3,33,34
+200002,50848,Harbor Burger Co.,American,24.24,Weekend,4,34,22
+200003,50002,Cedar Sushi Kitchen,Japanese,7.99,Weekday,5,35,32
+200004,50506,Cedar Sushi Kitchen,Japanese,11.12,Weekend,3,32,31
+200005,50840,Trattoria Verde,Italian,12.83,Weekday,Not given,34,24
+200006,50820,Trattoria Verde,Italian,21.79,Weekend,4,31,26
+200007,50192,Lantern Dumpling House,Chinese,13.95,Weekday,5,23,28
+200008,50868,Lantern Dumpling House,Chinese,29.87,Weekend,5,28,28
+200009,50590,Maple Diner,American,16.28,Weekday,5,24,22
+200010,50635,Maple Diner,American,18.90,Weekend,5,27,18
+200011,50567,Koto Ramen Bar,Japanese,20.39,Weekday,3,28,30
+200012,50415,Koto Ramen Bar,Japanese,17.06,Weekend,4,32,28
+200013,50375,Olive & Fig,Mediterranean,31.29,Weekday,4,35,27
+200014,50366,Olive & Fig,Mediterranean,20.98,Weekend,4,35,28
+200015,50134,Saffron Courtyard,Indian,27.23,Weekday,3,23,29
+200016,50903,Saffron Courtyard,Indian,14.48,Weekend,3,28,30
+200017,50299,Café Lumière,French,22.98,Weekday,5,20,23
+200018,50010,Café Lumière,French,17.03,Weekend,5,26,22
+200019,50145,Sol Mesa Taqueria,Mexican,23.15,Weekday,5,31,24
+200020,50011,Sol Mesa Taqueria,Mexican,17.89,Weekend,3,35,19
+200021,50584,Lotus Curry Room,Thai,18.01,Weekday,4,29,23
+200022,50263,Lotus Curry Room,Thai,35.99,Weekend,3,29,31
+200023,50927,Seoul Grill House,Korean,8.94,Weekday,5,23,28
+200024,50152,Seoul Grill House,Korean,27.39,Weekend,3,20,15
+200025,50435,Sol Mesa Taqueria,Mexican,15.30,Weekend,Not given,26,28
+200026,50569,Saffron Courtyard,Indian,6.74,Weekend,Not given,25,16
+200027,50149,Maple Diner,American,9.84,Weekday,4,24,32
+200028,50904,Piazza Oven,Italian,8.68,Weekday,Not given,28,28
+200029,50180,Lantern Dumpling House,Chinese,9.54,Weekend,3,33,24
+200030,50433,Olive & Fig,Mediterranean,16.59,Weekend,Not given,23,21
+200031,50195,Bento & Broth,Japanese,14.13,Weekend,4,25,15
+200032,50260,Lantern Dumpling House,Chinese,24.97,Weekday,5,28,30
+200033,50848,Trattoria Verde,Italian,11.45,Weekend,Not given,28,18
+200034,50275,Harbor Burger Co.,American,13.14,Weekend,5,23,31
+200035,50702,Seoul Grill House,Korean,12.34,Weekend,Not given,33,23
+200036,50115,Harbor Burger Co.,American,12.25,Weekend,5,31,25
+200037,50721,Café Lumière,French,5.45,Weekday,5,34,28
+200038,50222,Sol Mesa Taqueria,Mexican,20.61,Weekday,5,31,22
+200039,50547,Bento & Broth,Japanese,12.65,Weekend,4,23,24
+200040,50426,Saffron Courtyard,Indian,6.25,Weekend,Not given,23,18
+200041,50009,Lantern Dumpling House,Chinese,19.84,Weekend,5,31,28
+200042,50345,Via Roma Pasta,Italian,24.16,Weekend,Not given,32,23
+200043,50333,Harbor Burger Co.,American,15.55,Weekend,Not given,22,20
+200044,50765,Canal Street Deli,American,26.52,Weekday,5,30,22
+200045,50111,Café Lumière,French,6.33,Weekend,5,24,27
+200046,50468,Bistro Marais,French,27.08,Weekend,Not given,31,29
+200047,50661,Chili Lime Cantina,Mexican,20.36,Weekday,Not given,33,24
+200048,50105,Bistro Marais,French,27.47,Weekday,4,25,23
+200049,50659,Northside Smokehouse,American,22.66,Weekend,Not given,26,24
+200050,50502,Lantern Dumpling House,Chinese,16.36,Weekday,Not given,23,23
+200051,50498,Lantern Dumpling House,Chinese,5.62,Weekend,4,25,24
+200052,50392,Lantern Dumpling House,Chinese,9.84,Weekday,Not given,35,28
+200053,50890,Golden Bamboo,Chinese,16.35,Weekday,5,25,22
+200054,50627,Café Lumière,French,23.79,Weekday,Not given,29,25
+200055,50713,Saffron Courtyard,Indian,30.51,Weekend,5,29,18
+200056,50610,Cedar Sushi Kitchen,Japanese,27.06,Weekend,5,31,17
+200057,50002,Chili Lime Cantina,Mexican,11.39,Weekday,Not given,33,30
+200058,50430,Golden Bamboo,Chinese,29.08,Weekday,Not given,34,25
+200059,50456,Bayside Izakaya,Japanese,27.25,Weekend,Not given,34,19
+200060,50436,Seoul Grill House,Korean,27.89,Weekend,Not given,28,22
+200061,50246,Olive & Fig,Mediterranean,11.94,Weekend,5,20,25
+200062,50444,Harbor Burger Co.,American,15.89,Weekday,5,26,28
+200063,50438,Harbor Burger Co.,American,9.50,Weekend,4,24,25
+200064,50726,Maple Diner,American,15.49,Weekday,Not given,21,34
+200065,50223,Café Lumière,French,12.57,Weekday,4,28,31
+200066,50180,Olive & Fig,Mediterranean,23.89,Weekend,Not given,27,29
+200067,50789,Cedar Sushi Kitchen,Japanese,17.52,Weekend,4,24,18
+200068,50007,Harbor Burger Co.,American,16.29,Weekend,3,35,25
+200069,50425,Saffron Courtyard,Indian,31.41,Weekend,Not given,35,19
+200070,50013,Lantern Dumpling House,Chinese,15.29,Weekday,5,32,26
+200071,50155,Chili Lime Cantina,Mexican,22.14,Weekday,5,29,29
+200072,50621,Sakura Roll,Japanese,15.77,Weekend,5,22,20
+200073,50640,Olive & Fig,Mediterranean,7.87,Weekend,Not given,34,22
+200074,50620,Canal Street Deli,American,10.31,Weekend,4,35,19
+200075,50433,Lantern Dumpling House,Chinese,16.71,Weekend,Not given,24,19
+200076,50935,Jade Wok Express,Chinese,25.50,Weekend,Not given,29,20
+200077,50653,Sol Mesa Taqueria,Mexican,9.39,Weekend,4,24,28
+200078,50601,Cardamom Spice,Indian,12.08,Weekday,4,22,29
+200079,50516,Cedar Sushi Kitchen,Japanese,17.96,Weekend,4,28,25
+200080,50267,Koto Ramen Bar,Japanese,7.40,Weekday,Not given,25,25
+200081,50606,Cedar Sushi Kitchen,Japanese,14.43,Weekend,4,29,29
+200082,50672,Saffron Courtyard,Indian,32.91,Weekend,Not given,22,26
+200083,50737,Sol Mesa Taqueria,Mexican,10.15,Weekend,3,33,15
+200084,50248,Café Lumière,French,24.86,Weekday,5,20,29
+200085,50379,Seoul Grill House,Korean,8.69,Weekend,5,31,29
+200086,50748,Saffron Courtyard,Indian,20.26,Weekday,Not given,22,29
+200087,50659,Lotus Curry Room,Thai,16.66,Weekend,Not given,21,17
+200088,50171,Olive & Fig,Mediterranean,7.94,Weekend,4,34,30
+200089,50256,Golden Bamboo,Chinese,7.84,Weekend,5,28,15
+200090,50866,Parkview Sandwiches,American,16.45,Weekday,4,30,33
+200091,50582,Trattoria Verde,Italian,15.34,Weekday,Not given,30,28
+200092,50004,Saffron Courtyard,Indian,23.88,Weekend,5,35,31
+200093,50004,Maple Diner,American,15.28,Weekend,Not given,30,23
+200094,50852,Saffron Courtyard,Indian,16.66,Weekend,4,22,20
+200095,50927,Harbor Burger Co.,American,11.34,Weekend,5,31,17
+200096,50137,Trattoria Verde,Italian,25.56,Weekday,3,21,27
+200097,50810,Koto Ramen Bar,Japanese,19.12,Weekday,3,26,32
+200098,50593,Harbor Burger Co.,American,19.72,Weekend,Not given,21,30
+200099,50173,Piazza Oven,Italian,9.38,Weekday,5,27,29
+200100,50654,Lantern Dumpling House,Chinese,15.25,Weekend,Not given,32,17
+200101,50737,Cedar Sushi Kitchen,Japanese,17.32,Weekend,Not given,28,20
+200102,50119,Lantern Dumpling House,Chinese,8.50,Weekday,4,27,29
+200103,50252,Sol Mesa Taqueria,Mexican,15.89,Weekend,Not given,32,17
+200104,50609,Café Lumière,French,12.80,Weekend,Not given,20,23
+200105,50486,Bento & Broth,Japanese,18.18,Weekday,3,25,26
+200106,50110,Parkview Sandwiches,American,22.53,Weekend,5,27,30
+200107,50262,Saffron Courtyard,Indian,20.02,Weekend,Not given,29,19
+200108,50358,Harbor Burger Co.,American,18.98,Weekend,Not given,27,25
+200109,50169,Seoul Grill House,Korean,14.74,Weekday,3,29,26
+200110,50736,Maple Diner,American,12.31,Weekend,5,20,21
+200111,50815,Trattoria Verde,Italian,20.97,Weekday,4,27,28
+200112,50443,Café Lumière,French,18.74,Weekend,5,32,23
+200113,50563,Trattoria Verde,Italian,5.42,Weekend,Not given,25,28
+200114,50228,Maple Diner,American,15.93,Weekend,Not given,21,31
+200115,50405,Seoul Grill House,Korean,20.93,Weekend,4,29,31
+200116,50459,Bayside Izakaya,Japanese,4.50,Weekend,5,31,22
+200117,50486,Lantern Dumpling House,Chinese,10.40,Weekday,5,25,28
+200118,50482,Harbor Burger Co.,American,7.73,Weekend,Not given,31,31
+200119,50741,Harbor Burger Co.,American,32.18,Weekend,5,34,28
+200120,50208,Lotus Curry Room,Thai,25.28,Weekend,Not given,25,18
+200121,50342,Cedar Sushi Kitchen,Japanese,14.44,Weekend,Not given,34,28
+200122,50164,Maple Diner,American,15.49,Weekend,3,33,20
+200123,50170,Trattoria Verde,Italian,11.06,Weekend,3,20,19
+200124,50910,Lantern Dumpling House,Chinese,14.66,Weekday,Not given,22,28
+200125,50184,Saffron Courtyard,Indian,12.43,Weekend,4,29,22
+200126,50719,Olive & Fig,Mediterranean,11.15,Weekend,Not given,34,24
+200127,50366,Cedar Sushi Kitchen,Japanese,22.21,Weekday,Not given,29,26
+200128,50720,Trattoria Verde,Italian,18.34,Weekday,Not given,23,32
+200129,50762,Maple Diner,American,13.52,Weekend,5,33,29
+200130,50683,Lantern Dumpling House,Chinese,13.14,Weekend,4,35,15
+200131,50577,Harbor Burger Co.,American,21.53,Weekend,5,21,18
+200132,50542,Trattoria Verde,Italian,29.70,Weekend,Not given,26,16
+200133,50003,Harbor Burger Co.,American,30.10,Weekend,5,21,24
+200134,50528,Trattoria Verde,Italian,6.64,Weekday,4,32,22
+200135,50675,Northside Smokehouse,American,29.48,Weekday,5,34,25
+200136,50524,Lantern Dumpling House,Chinese,18.48,Weekend,Not given,33,30
+200137,50751,Cedar Sushi Kitchen,Japanese,8.46,Weekend,3,34,31
+200138,50310,Lantern Dumpling House,Chinese,7.78,Weekday,Not given,32,23
+200139,50110,Lantern Dumpling House,Chinese,11.61,Weekend,Not given,22,24
+200140,50213,Lotus Curry Room,Thai,10.60,Weekend,4,24,20
+200141,50665,Trattoria Verde,Italian,11.12,Weekend,5,26,20
+200142,50585,Harbor Burger Co.,American,8.62,Weekend,4,21,26
+200143,50331,Northside Smokehouse,American,35.99,Weekend,Not given,34,27
+200144,50830,Harbor Burger Co.,American,11.26,Weekend,5,35,25
+200145,50234,Parkview Sandwiches,American,27.35,Weekday,Not given,33,23
+200146,50769,Cedar Sushi Kitchen,Japanese,5.03,Weekend,Not given,30,18
+200147,50633,Seoul Grill House,Korean,16.89,Weekday,Not given,35,32
+200148,50539,Harbor Burger Co.,American,16.54,Weekend,5,22,15
+200149,50798,Harbor Burger Co.,American,15.42,Weekend,5,23,26
+200150,50370,Cedar Sushi Kitchen,Japanese,19.53,Weekend,Not given,20,18
+200151,50009,Koto Ramen Bar,Japanese,33.56,Weekend,Not given,26,24
+200152,50868,Maple Diner,American,14.69,Weekend,Not given,32,26
+200153,50722,Olive & Fig,Mediterranean,23.83,Weekend,Not given,30,22
+200154,50926,Northside Smokehouse,American,17.10,Weekday,4,25,23
+200155,50325,Northside Smokehouse,American,12.23,Weekend,4,21,23
+200156,50837,Piazza Oven,Italian,27.38,Weekend,Not given,22,27
+200157,50623,Maple Diner,American,7.44,Weekend,Not given,21,31
+200158,50353,Bistro Marais,French,35.18,Weekday,Not given,28,22
+200159,50274,Olive & Fig,Mediterranean,15.60,Weekend,5,22,19
+200160,50372,Maple Diner,American,14.05,Weekend,Not given,20,17
+200161,50001,Sakura Roll,Japanese,12.32,Weekend,Not given,21,15
+200162,50210,Maple Diner,American,23.16,Weekend,5,27,16
+200163,50133,Cedar Sushi Kitchen,Japanese,21.02,Weekend,Not given,33,27
+200164,50207,Lantern Dumpling House,Chinese,4.93,Weekend,3,21,24
+200165,50004,Harbor Burger Co.,American,9.36,Weekend,5,22,28
+200166,50445,Cardamom Spice,Indian,18.10,Weekend,Not given,24,28
+200167,50623,Sol Mesa Taqueria,Mexican,24.21,Weekday,5,20,27
+200168,50718,Northside Smokehouse,American,18.81,Weekend,4,22,21
+200169,50162,Seoul Grill House,Korean,20.71,Weekday,5,31,30
+200170,50238,Chili Lime Cantina,Mexican,18.17,Weekday,Not given,35,22
+200171,50582,Lotus Curry Room,Thai,16.99,Weekend,5,27,25
+200172,50610,Maple Diner,American,8.89,Weekday,Not given,34,25
+200173,50842,Harbor Burger Co.,American,15.07,Weekend,4,25,27
+200174,50933,Bellini Trattoria,Italian,13.89,Weekday,4,20,32
+200175,50911,Sakura Roll,Japanese,22.32,Weekend,Not given,29,19
+200176,50127,Bayside Izakaya,Japanese,9.28,Weekend,5,20,26
+200177,50001,Bento & Broth,Japanese,16.93,Weekend,5,34,15
+200178,50420,Cedar Sushi Kitchen,Japanese,6.18,Weekday,Not given,24,27
+200179,50493,Saffron Courtyard,Indian,14.71,Weekday,3,35,30
+200180,50923,Cedar Sushi Kitchen,Japanese,21.05,Weekend,Not given,32,18
+200181,50294,Olive & Fig,Mediterranean,9.35,Weekend,5,32,25
+200182,50326,Cedar Sushi Kitchen,Japanese,13.89,Weekend,Not given,22,21
+200183,50864,Lantern Dumpling House,Chinese,21.33,Weekend,5,35,17
+200184,50882,Koto Ramen Bar,Japanese,8.34,Weekday,4,27,25
+200185,50174,Maple Diner,American,5.31,Weekend,5,20,18
+200186,50322,Harbor Burger Co.,American,9.96,Weekend,Not given,25,26
+200187,50002,Lantern Dumpling House,Chinese,13.36,Weekend,Not given,24,23
+200188,50927,Koto Ramen Bar,Japanese,16.62,Weekend,3,32,17
+200189,50483,Jade Wok Express,Chinese,9.54,Weekday,4,32,25
+200190,50908,Olive & Fig,Mediterranean,5.83,Weekend,Not given,25,24
+200191,50632,Sol Mesa Taqueria,Mexican,9.03,Weekend,5,28,17
+200192,50260,Saffron Courtyard,Indian,19.05,Weekday,Not given,34,28
+200193,50382,Lotus Curry Room,Thai,15.31,Weekday,Not given,21,32
+200194,50121,Trattoria Verde,Italian,14.23,Weekend,Not given,27,22
+200195,50576,Aegean Table,Mediterranean,18.36,Weekday,4,34,23
+200196,50013,Aegean Table,Mediterranean,11.18,Weekend,5,21,22
+200197,50127,Lantern Dumpling House,Chinese,26.49,Weekend,4,32,15
+200198,50498,Koto Ramen Bar,Japanese,13.09,Weekday,Not given,21,29
+200199,50279,Harbor Burger Co.,American,11.07,Weekday,4,21,31
+200200,50552,Maple Diner,American,22.14,Weekend,5,22,18
+200201,50013,Olive & Fig,Mediterranean,16.00,Weekend,Not given,24,20
+200202,50605,Harbor Burger Co.,American,18.75,Weekend,5,29,20
+200203,50628,Cedar Sushi Kitchen,Japanese,22.45,Weekday,Not given,28,25
+200204,50008,Via Roma Pasta,Italian,10.29,Weekend,Not given,35,29
+200205,50262,Harbor Burger Co.,American,13.44,Weekend,4,29,24
+200206,50908,Saffron Courtyard,Indian,14.75,Weekend,4,22,16
+200207,50321,Cedar Sushi Kitchen,Japanese,14.61,Weekend,5,25,20
+200208,50191,Trattoria Verde,Italian,23.92,Weekend,5,35,17
+200209,50128,Piazza Oven,Italian,19.33,Weekend,5,25,16
+200210,50275,Lantern Dumpling House,Chinese,15.91,Weekday,5,35,33
+200211,50403,Lantern Dumpling House,Chinese,25.23,Weekend,3,28,25
+200212,50014,Harbor Burger Co.,American,18.62,Weekend,5,33,26
+200213,50645,Trattoria Verde,Italian,19.15,Weekday,Not given,29,30
+200214,50100,Harbor Burger Co.,American,6.54,Weekday,5,28,34
+200215,50667,Sol Mesa Taqueria,Mexican,15.25,Weekend,Not given,30,28
+200216,50001,Harbor Burger Co.,American,21.50,Weekend,Not given,29,23
+200217,50166,Lantern Dumpling House,Chinese,20.24,Weekday,5,22,22
+200218,50459,Trattoria Verde,Italian,5.50,Weekday,4,25,32
+200219,50663,Café Lumière,French,17.96,Weekend,4,29,20
+200220,50741,Trattoria Verde,Italian,19.55,Weekend,5,23,28
+200221,50395,Cedar Sushi Kitchen,Japanese,11.40,Weekend,Not given,28,31
+200222,50007,Lantern Dumpling House,Chinese,13.09,Weekend,4,24,25
+200223,50378,Lantern Dumpling House,Chinese,6.95,Weekday,3,26,26
+200224,50006,Maple Diner,American,15.89,Weekend,5,29,20
+200225,50495,Café Lumière,French,8.25,Weekend,Not given,22,29
+200226,50183,Aegean Table,Mediterranean,4.92,Weekend,5,32,21
+200227,50901,Olive & Fig,Mediterranean,19.75,Weekend,Not given,28,17
+200228,50946,Harbor Burger Co.,American,19.70,Weekday,Not given,33,31
+200229,50533,Bistro Marais,French,11.49,Weekend,4,31,23
+200230,50877,Harbor Burger Co.,American,14.89,Weekend,5,23,30
+200231,50806,Trattoria Verde,Italian,11.99,Weekend,Not given,20,20
+200232,50374,Olive & Fig,Mediterranean,13.35,Weekend,4,34,17
+200233,50487,Olive & Fig,Mediterranean,11.17,Weekend,3,23,30
+200234,50653,Bento & Broth,Japanese,12.38,Weekend,5,31,26
+200235,50398,Café Lumière,French,28.15,Weekend,4,33,30
+200236,50009,Northside Smokehouse,American,9.82,Weekend,Not given,29,31
+200237,50600,Maple Diner,American,11.65,Weekend,Not given,22,17
+200238,50241,Saffron Courtyard,Indian,12.57,Weekend,Not given,21,30
+200239,50578,Koto Ramen Bar,Japanese,12.78,Weekday,5,22,22
+200240,50494,Saffron Courtyard,Indian,22.50,Weekend,Not given,22,30
+200241,50387,Lantern Dumpling House,Chinese,22.33,Weekend,4,23,25
+200242,50610,Café Lumière,French,14.06,Weekend,4,29,30
+200243,50008,Cedar Sushi Kitchen,Japanese,9.33,Weekend,5,35,30
+200244,50277,Northside Smokehouse,American,30.56,Weekend,Not given,21,28
+200245,50632,Cedar Sushi Kitchen,Japanese,8.29,Weekday,Not given,30,31
+200246,50909,Koto Ramen Bar,Japanese,11.87,Weekday,Not given,35,26
+200247,50399,Harbor Burger Co.,American,9.42,Weekday,Not given,24,27
+200248,50253,Harbor Burger Co.,American,12.03,Weekday,5,22,23
+200249,50797,Jade Wok Express,Chinese,9.65,Weekday,5,30,30
+200250,50864,Saffron Courtyard,Indian,15.42,Weekend,3,31,19
+200251,50893,Maple Diner,American,12.16,Weekday,Not given,27,22
+200252,50014,Café Lumière,French,12.29,Weekend,4,30,29
+200253,50818,Cedar Sushi Kitchen,Japanese,16.47,Weekday,Not given,25,24
+200254,50451,Trattoria Verde,Italian,16.42,Weekday,Not given,28,25
+200255,50006,Seoul Grill House,Korean,24.54,Weekend,Not given,24,19
+200256,50478,Lantern Dumpling House,Chinese,12.28,Weekday,4,29,29
+200257,50777,Lantern Dumpling House,Chinese,13.22,Weekend,4,25,17
+200258,50876,Bayside Izakaya,Japanese,7.44,Weekday,5,26,22
+200259,50558,Lantern Dumpling House,Chinese,14.23,Weekday,5,33,22
+200260,50873,Harbor Burger Co.,American,19.54,Weekday,4,35,28
+200261,50449,Trattoria Verde,Italian,25.90,Weekday,4,35,27
+200262,50565,Harbor Burger Co.,American,9.91,Weekday,5,32,24
+200263,50331,Cedar Sushi Kitchen,Japanese,11.64,Weekend,Not given,27,28
+200264,50892,Harbor Burger Co.,American,5.82,Weekend,Not given,25,27
+200265,50802,Sol Mesa Taqueria,Mexican,12.47,Weekend,5,30,30
+200266,50858,Jade Wok Express,Chinese,25.69,Weekend,Not given,22,31
+200267,50858,Lantern Dumpling House,Chinese,23.97,Weekday,4,20,29
+200268,50717,Harbor Burger Co.,American,14.93,Weekday,3,32,22
+200269,50709,Lantern Dumpling House,Chinese,13.68,Weekend,3,34,31
+200270,50541,Koto Ramen Bar,Japanese,15.05,Weekend,Not given,29,19
+200271,50421,Bellini Trattoria,Italian,9.66,Weekend,Not given,34,25
+200272,50570,Trattoria Verde,Italian,11.72,Weekend,Not given,26,29
+200273,50783,Bayside Izakaya,Japanese,20.23,Weekend,Not given,29,23
+200274,50672,Aegean Table,Mediterranean,16.13,Weekend,Not given,35,20
+200275,50426,Lantern Dumpling House,Chinese,8.02,Weekend,Not given,35,15
+200276,50824,Bayside Izakaya,Japanese,26.29,Weekend,5,33,30
+200277,50918,Cedar Sushi Kitchen,Japanese,15.93,Weekday,Not given,30,33
+200278,50539,Lantern Dumpling House,Chinese,23.18,Weekend,5,21,16
+200279,50242,Harbor Burger Co.,American,13.76,Weekday,5,34,25
+200280,50772,Maple Diner,American,18.60,Weekday,5,35,34
+200281,50539,Trattoria Verde,Italian,7.67,Weekend,Not given,20,21
+200282,50894,Koto Ramen Bar,Japanese,18.60,Weekday,Not given,31,33
+200283,50110,Harbor Burger Co.,American,19.52,Weekend,5,35,20
+200284,50719,Lantern Dumpling House,Chinese,5.34,Weekend,4,35,23
+200285,50252,Lantern Dumpling House,Chinese,14.44,Weekend,3,33,25
+200286,50213,Sol Mesa Taqueria,Mexican,11.86,Weekday,4,34,28
+200287,50842,Trattoria Verde,Italian,11.15,Weekend,5,35,18
+200288,50776,Cedar Sushi Kitchen,Japanese,9.66,Weekend,Not given,34,15
+200289,50617,Northside Smokehouse,American,22.70,Weekend,4,28,25
+200290,50268,Sakura Roll,Japanese,4.74,Weekend,Not given,30,17
+200291,50690,Maple Diner,American,11.51,Weekday,5,34,24
+200292,50515,Golden Bamboo,Chinese,18.92,Weekend,5,23,28
+200293,50179,Cardamom Spice,Indian,8.05,Weekend,Not given,25,24
+200294,50561,Lantern Dumpling House,Chinese,13.06,Weekend,4,35,29
+200295,50480,Maple Diner,American,15.67,Weekend,4,20,31
+200296,50237,Sakura Roll,Japanese,18.62,Weekend,Not given,31,23
+200297,50611,Bento & Broth,Japanese,8.40,Weekend,4,25,30
+200298,50905,Cedar Sushi Kitchen,Japanese,13.04,Weekday,Not given,22,28
+200299,50666,Harbor Burger Co.,American,12.30,Weekday,5,20,22
+200300,50265,Harbor Burger Co.,American,5.99,Weekday,3,23,24
+200301,50763,Lantern Dumpling House,Chinese,17.45,Weekend,Not given,24,19
+200302,50946,Harbor Burger Co.,American,14.16,Weekend,Not given,33,26
+200303,50356,Saffron Courtyard,Indian,19.72,Weekend,Not given,32,20
+200304,50003,Jade Wok Express,Chinese,19.49,Weekend,5,24,30
+200305,50909,Bayside Izakaya,Japanese,12.61,Weekend,Not given,29,20
+200306,50408,Cedar Sushi Kitchen,Japanese,11.64,Weekend,Not given,35,30
+200307,50114,Lemongrass Noodle,Thai,26.46,Weekend,4,34,27
+200308,50726,Seoul Grill House,Korean,6.11,Weekend,5,23,18
+200309,50897,Harbor Burger Co.,American,20.99,Weekend,Not given,21,18
+200310,50519,Koto Ramen Bar,Japanese,14.43,Weekend,Not given,25,18
+200311,50843,Cedar Sushi Kitchen,Japanese,13.86,Weekday,Not given,28,32
+200312,50006,Koto Ramen Bar,Japanese,9.85,Weekend,5,27,24
+200313,50704,Lantern Dumpling House,Chinese,28.72,Weekend,5,35,15
+200314,50005,Koto Ramen Bar,Japanese,25.34,Weekend,Not given,29,15
+200315,50390,Northside Smokehouse,American,20.44,Weekend,4,21,17
+200316,50699,Jade Wok Express,Chinese,6.35,Weekend,Not given,28,19
+200317,50004,Lantern Dumpling House,Chinese,13.63,Weekday,Not given,35,29
+200318,50004,Trattoria Verde,Italian,8.88,Weekend,4,21,18
+200319,50120,Olive & Fig,Mediterranean,24.72,Weekend,5,31,21
+200320,50200,Harbor Burger Co.,American,15.34,Weekend,4,29,16
+200321,50244,Olive & Fig,Mediterranean,7.34,Weekend,Not given,20,15
+200322,50837,Cedar Sushi Kitchen,Japanese,11.45,Weekend,Not given,33,25
+200323,50503,Harbor Burger Co.,American,13.84,Weekend,Not given,28,27
+200324,50812,Chili Lime Cantina,Mexican,21.28,Weekend,Not given,23,29
+200325,50533,Trattoria Verde,Italian,8.00,Weekday,4,24,33
+200326,50939,Koto Ramen Bar,Japanese,6.33,Weekday,5,21,25
+200327,50379,Saffron Courtyard,Indian,18.78,Weekend,3,21,30
+200328,50300,Bistro Marais,French,25.24,Weekend,Not given,26,31
+200329,50691,Maple Diner,American,22.29,Weekday,Not given,30,23
+200330,50667,Café Lumière,French,12.83,Weekend,5,21,22
+200331,50343,Trattoria Verde,Italian,14.58,Weekend,5,30,29
+200332,50313,Harbor Burger Co.,American,24.96,Weekend,Not given,34,27
+200333,50106,Lantern Dumpling House,Chinese,12.64,Weekend,5,27,22
+200334,50536,Saffron Courtyard,Indian,13.83,Weekend,5,24,21
+200335,50534,Olive & Fig,Mediterranean,22.67,Weekday,4,35,27
+200336,50471,Maple Diner,American,10.24,Weekday,5,21,24
+200337,50255,Northside Smokehouse,American,13.67,Weekday,Not given,35,30
+200338,50597,Harbor Burger Co.,American,11.34,Weekend,Not given,28,30
+200339,50445,Café Lumière,French,22.74,Weekday,Not given,26,31
+200340,50625,Sakura Roll,Japanese,21.87,Weekend,5,26,18
+200341,50006,Harbor Burger Co.,American,17.87,Weekend,4,34,30
+200342,50244,Harbor Burger Co.,American,9.24,Weekend,Not given,33,18
+200343,50323,Sol Mesa Taqueria,Mexican,20.69,Weekday,4,30,33
+200344,50446,Sakura Roll,Japanese,14.35,Weekday,Not given,30,26
+200345,50431,Canal Street Deli,American,11.43,Weekend,Not given,32,18
+200346,50930,Cedar Sushi Kitchen,Japanese,13.59,Weekend,Not given,30,15
+200347,50884,Harbor Burger Co.,American,22.23,Weekend,4,32,27
+200348,50862,Northside Smokehouse,American,16.97,Weekday,5,23,29
+200349,50460,Olive & Fig,Mediterranean,13.19,Weekend,4,23,31
+200350,50185,Cedar Sushi Kitchen,Japanese,20.00,Weekday,5,23,22
+200351,50012,Cedar Sushi Kitchen,Japanese,17.56,Weekday,Not given,23,26
+200352,50259,Saffron Courtyard,Indian,17.48,Weekend,Not given,20,24
+200353,50008,Bayside Izakaya,Japanese,35.99,Weekend,5,35,17
+200354,50495,Trattoria Verde,Italian,23.87,Weekend,Not given,28,26
+200355,50808,Northside Smokehouse,American,12.48,Weekend,Not given,29,24
+200356,50291,Harbor Burger Co.,American,19.29,Weekend,5,28,25
+200357,50259,Chili Lime Cantina,Mexican,20.65,Weekend,5,20,17
+200358,50236,Lantern Dumpling House,Chinese,12.81,Weekday,5,34,32
+200359,50689,Sol Mesa Taqueria,Mexican,25.67,Weekend,5,33,23
+200360,50754,Maple Diner,American,28.45,Weekend,5,20,22
+200361,50008,Trattoria Verde,Italian,7.26,Weekend,Not given,21,15
+200362,50387,Maple Diner,American,17.21,Weekend,Not given,29,27
+200363,50453,Koto Ramen Bar,Japanese,16.49,Weekday,5,30,25
+200364,50270,Saffron Courtyard,Indian,11.49,Weekday,5,32,22
+200365,50835,Café Lumière,French,26.44,Weekday,3,33,33
+200366,50803,Cedar Sushi Kitchen,Japanese,23.29,Weekday,3,28,25
+200367,50825,Sol Mesa Taqueria,Mexican,9.66,Weekend,Not given,27,23
+200368,50731,Harbor Burger Co.,American,28.00,Weekday,Not given,24,29
+200369,50367,Jade Wok Express,Chinese,9.44,Weekday,5,32,32
+200370,50529,Koto Ramen Bar,Japanese,24.99,Weekend,4,21,26
+200371,50422,Lantern Dumpling House,Chinese,7.32,Weekend,4,30,15
+200372,50734,Via Roma Pasta,Italian,8.33,Weekend,Not given,21,16
+200373,50464,Koto Ramen Bar,Japanese,27.74,Weekday,Not given,33,32
+200374,50303,Cedar Sushi Kitchen,Japanese,21.33,Weekend,5,26,23
+200375,50320,Harbor Burger Co.,American,12.49,Weekend,5,27,26
+200376,50651,Hanok Kitchen,Korean,10.28,Weekend,4,34,30
+200377,50535,Cedar Sushi Kitchen,Japanese,7.25,Weekend,5,28,23
+200378,50478,Harbor Burger Co.,American,18.59,Weekday,5,21,30
+200379,50330,Seoul Grill House,Korean,16.01,Weekend,3,30,25
+200380,50808,Sol Mesa Taqueria,Mexican,16.78,Weekend,3,24,20
+200381,50848,Bellini Trattoria,Italian,9.81,Weekend,Not given,33,25
+200382,50422,Trattoria Verde,Italian,12.18,Weekday,Not given,25,22
+200383,50819,Trattoria Verde,Italian,8.76,Weekday,Not given,22,34
+200384,50425,Jade Wok Express,Chinese,21.39,Weekend,Not given,25,31
+200385,50324,Koto Ramen Bar,Japanese,16.05,Weekend,4,29,16
+200386,50773,Cedar Sushi Kitchen,Japanese,14.67,Weekend,Not given,21,21
+200387,50112,Via Roma Pasta,Italian,20.60,Weekend,Not given,29,26
+200388,50318,Olive & Fig,Mediterranean,17.88,Weekend,4,23,28
+200389,50930,Parkview Sandwiches,American,21.72,Weekend,Not given,33,26
+200390,50497,Trattoria Verde,Italian,16.61,Weekend,5,22,30
+200391,50370,Harbor Burger Co.,American,32.88,Weekday,Not given,21,28
+200392,50242,Maple Diner,American,15.91,Weekend,Not given,32,18
+200393,50431,Saffron Courtyard,Indian,23.31,Weekend,5,33,15
+200394,50324,Cedar Sushi Kitchen,Japanese,18.90,Weekend,Not given,35,18
+200395,50545,Trattoria Verde,Italian,10.51,Weekday,5,28,25
+200396,50818,Koto Ramen Bar,Japanese,13.59,Weekend,Not given,20,25
+200397,50014,Bento & Broth,Japanese,35.99,Weekend,Not given,23,24
+200398,50346,Cedar Sushi Kitchen,Japanese,6.31,Weekend,3,35,31
+200399,50256,Cardamom Spice,Indian,22.21,Weekend,3,32,29
+200400,50502,Bayside Izakaya,Japanese,24.37,Weekday,5,32,33
+200401,50177,Trattoria Verde,Italian,4.59,Weekend,3,28,18
+200402,50458,Lantern Dumpling House,Chinese,12.98,Weekend,5,33,30
+200403,50886,Trattoria Verde,Italian,11.34,Weekday,Not given,26,31
+200404,50457,Via Roma Pasta,Italian,19.60,Weekday,5,31,26
+200405,50360,Trattoria Verde,Italian,10.14,Weekday,Not given,27,33
+200406,50001,Trattoria Verde,Italian,12.19,Weekday,4,27,27
+200407,50946,Café Lumière,French,6.53,Weekend,5,25,30
+200408,50004,Via Roma Pasta,Italian,12.24,Weekday,4,33,28
+200409,50185,Lantern Dumpling House,Chinese,23.54,Weekday,4,33,34
+200410,50858,Cedar Sushi Kitchen,Japanese,9.75,Weekend,5,32,20
+200411,50778,Cardamom Spice,Indian,15.39,Weekday,Not given,24,32
+200412,50854,Trattoria Verde,Italian,9.03,Weekday,Not given,24,34
+200413,50624,Canal Street Deli,American,25.06,Weekday,5,31,23
+200414,50009,Cedar Sushi Kitchen,Japanese,35.99,Weekend,3,27,25
+200415,50217,Trattoria Verde,Italian,8.93,Weekend,Not given,28,22
+200416,50327,Harbor Burger Co.,American,12.18,Weekday,4,28,24
+200417,50167,Lantern Dumpling House,Chinese,21.94,Weekend,5,20,27
+200418,50602,Parkview Sandwiches,American,7.44,Weekend,4,29,19
+200419,50935,Trattoria Verde,Italian,9.90,Weekend,Not given,33,20
+200420,50013,Lemongrass Noodle,Thai,28.26,Weekday,5,30,31
+200421,50535,Harbor Burger Co.,American,10.58,Weekend,Not given,26,25
+200422,50428,Trattoria Verde,Italian,19.72,Weekday,Not given,32,26
+200423,50268,Cardamom Spice,Indian,33.45,Weekend,4,35,22
+200424,50671,Cedar Sushi Kitchen,Japanese,27.79,Weekend,Not given,25,19
+200425,50845,Harbor Burger Co.,American,18.55,Weekday,3,30,26
+200426,50480,Harbor Burger Co.,American,23.45,Weekend,5,35,22
+200427,50246,Northside Smokehouse,American,7.98,Weekend,4,29,28
+200428,50298,Golden Bamboo,Chinese,20.38,Weekend,5,24,26
+200429,50130,Maple Diner,American,15.85,Weekend,Not given,26,17
+200430,50010,Koto Ramen Bar,Japanese,11.81,Weekend,Not given,22,21
+200431,50876,Cedar Sushi Kitchen,Japanese,18.95,Weekend,Not given,31,29
+200432,50914,Piazza Oven,Italian,15.34,Weekend,4,35,15
+200433,50422,Café Lumière,French,22.68,Weekend,4,28,31
+200434,50941,Seoul Grill House,Korean,19.15,Weekday,Not given,24,26
+200435,50892,Trattoria Verde,Italian,9.75,Weekend,Not given,31,24
+200436,50004,Maple Diner,American,12.11,Weekend,3,29,24
+200437,50820,Bistro Marais,French,7.61,Weekend,5,29,17
+200438,50124,Parkview Sandwiches,American,4.50,Weekend,Not given,23,29
+200439,50820,Café Lumière,French,11.28,Weekday,Not given,24,32
+200440,50897,Maple Diner,American,8.19,Weekday,Not given,34,22
+200441,50648,Trattoria Verde,Italian,19.07,Weekday,3,24,30
+200442,50818,Aegean Table,Mediterranean,17.85,Weekday,Not given,35,32
+200443,50003,Lemongrass Noodle,Thai,12.14,Weekend,Not given,23,26
+200444,50495,Harbor Burger Co.,American,18.36,Weekday,3,35,29
+200445,50820,Lantern Dumpling House,Chinese,17.61,Weekend,4,35,20
+200446,50639,Lantern Dumpling House,Chinese,17.54,Weekday,Not given,33,31
+200447,50219,Café Lumière,French,10.71,Weekend,Not given,25,22
+200448,50346,Café Lumière,French,28.03,Weekday,Not given,27,26
+200449,50230,Sol Mesa Taqueria,Mexican,20.73,Weekend,Not given,24,19
+200450,50608,Koto Ramen Bar,Japanese,17.83,Weekday,5,31,33
+200451,50568,Sol Mesa Taqueria,Mexican,24.41,Weekend,5,22,31
+200452,50760,Canal Street Deli,American,6.66,Weekday,5,21,24
+200453,50703,Cedar Sushi Kitchen,Japanese,10.06,Weekday,Not given,35,28
+200454,50391,Lantern Dumpling House,Chinese,12.63,Weekday,Not given,22,30
+200455,50694,Koto Ramen Bar,Japanese,18.50,Weekend,4,22,17
+200456,50576,Saffron Courtyard,Indian,19.06,Weekend,4,26,16
+200457,50578,Harbor Burger Co.,American,13.35,Weekend,5,21,16
+200458,50539,Cedar Sushi Kitchen,Japanese,11.06,Weekday,Not given,25,32
+200459,50261,Harbor Burger Co.,American,8.53,Weekend,4,21,31
+200460,50561,Chili Lime Cantina,Mexican,11.11,Weekend,4,35,20
+200461,50674,Chili Lime Cantina,Mexican,8.80,Weekday,Not given,22,24
+200462,50007,Lemongrass Noodle,Thai,11.51,Weekend,3,35,27
+200463,50629,Koto Ramen Bar,Japanese,13.63,Weekend,Not given,34,27
+200464,50357,Harbor Burger Co.,American,5.87,Weekend,4,34,28
+200465,50233,Northside Smokehouse,American,18.24,Weekend,Not given,35,25
+200466,50008,Bellini Trattoria,Italian,8.31,Weekend,3,26,28
+200467,50511,Koto Ramen Bar,Japanese,15.47,Weekend,5,25,19
+200468,50008,Cedar Sushi Kitchen,Japanese,15.90,Weekend,Not given,35,19
+200469,50490,Cedar Sushi Kitchen,Japanese,21.41,Weekday,4,30,25
+200470,50003,Koto Ramen Bar,Japanese,17.90,Weekend,Not given,33,23
+200471,50108,Cedar Sushi Kitchen,Japanese,15.90,Weekend,Not given,31,27
+200472,50626,Bayside Izakaya,Japanese,16.98,Weekend,4,24,26
+200473,50142,Canal Street Deli,American,13.15,Weekend,3,24,15
+200474,50497,Trattoria Verde,Italian,13.96,Weekend,4,30,20
+200475,50346,Harbor Burger Co.,American,13.98,Weekend,Not given,21,30
+200476,50380,Cedar Sushi Kitchen,Japanese,14.72,Weekend,5,25,26
+200477,50533,Harbor Burger Co.,American,11.48,Weekend,4,35,30
+200478,50334,Sol Mesa Taqueria,Mexican,8.04,Weekend,5,24,27
+200479,50842,Saffron Courtyard,Indian,23.54,Weekend,5,31,19
+200480,50943,Harbor Burger Co.,American,14.85,Weekday,3,28,24
+200481,50003,Harbor Burger Co.,American,12.78,Weekend,Not given,22,18
+200482,50274,Lantern Dumpling House,Chinese,20.92,Weekend,Not given,29,20
+200483,50108,Olive & Fig,Mediterranean,17.14,Weekday,Not given,24,25
+200484,50013,Lantern Dumpling House,Chinese,15.37,Weekend,4,21,18
+200485,50655,Parkview Sandwiches,American,21.14,Weekend,Not given,20,24
+200486,50873,Saffron Courtyard,Indian,10.63,Weekday,3,34,34
+200487,50540,Trattoria Verde,Italian,4.88,Weekend,5,34,19
+200488,50581,Saffron Courtyard,Indian,18.49,Weekend,5,34,15
+200489,50259,Saffron Courtyard,Indian,12.12,Weekday,4,30,25
+200490,50564,Trattoria Verde,Italian,35.99,Weekday,5,21,24
+200491,50724,Trattoria Verde,Italian,15.96,Weekend,3,33,27
+200492,50366,Koto Ramen Bar,Japanese,4.97,Weekend,Not given,20,27
+200493,50015,Harbor Burger Co.,American,6.55,Weekend,3,24,25
+200494,50635,Cedar Sushi Kitchen,Japanese,23.12,Weekday,4,35,33
+200495,50338,Sakura Roll,Japanese,18.87,Weekday,Not given,32,29
+200496,50491,Saffron Courtyard,Indian,25.38,Weekend,Not given,26,26
+200497,50512,Café Lumière,French,20.24,Weekday,4,30,32
+200498,50643,Jade Wok Express,Chinese,16.62,Weekend,Not given,25,19
+200499,50577,Café Lumière,French,14.13,Weekend,5,28,23
+200500,50438,Lantern Dumpling House,Chinese,12.05,Weekday,Not given,30,26
+200501,50320,Harbor Burger Co.,American,22.07,Weekend,5,25,31
+200502,50280,Maple Diner,American,21.31,Weekend,5,35,22
+200503,50815,Harbor Burger Co.,American,22.41,Weekend,5,33,26
+200504,50750,Trattoria Verde,Italian,11.13,Weekend,Not given,32,17
+200505,50668,Saffron Courtyard,Indian,28.13,Weekend,5,24,23
+200506,50386,Harbor Burger Co.,American,9.81,Weekend,4,23,18
+200507,50766,Harbor Burger Co.,American,8.60,Weekend,5,23,27
+200508,50410,Jade Wok Express,Chinese,15.07,Weekday,Not given,25,25
+200509,50577,Saffron Courtyard,Indian,12.12,Weekend,3,21,23
+200510,50888,Cedar Sushi Kitchen,Japanese,9.19,Weekday,5,26,32
+200511,50517,Harbor Burger Co.,American,16.07,Weekend,Not given,29,28
+200512,50472,Trattoria Verde,Italian,15.20,Weekday,Not given,23,24
+200513,50697,Harbor Burger Co.,American,17.12,Weekend,Not given,21,17
+200514,50447,Olive & Fig,Mediterranean,12.07,Weekday,Not given,20,30
+200515,50501,Cedar Sushi Kitchen,Japanese,19.90,Weekend,4,20,20
+200516,50168,Olive & Fig,Mediterranean,22.36,Weekend,5,27,25
+200517,50492,Lantern Dumpling House,Chinese,13.66,Weekend,3,30,25
+200518,50621,Maple Diner,American,13.33,Weekend,5,25,18
+200519,50611,Golden Bamboo,Chinese,12.92,Weekday,Not given,33,23
+200520,50181,Bento & Broth,Japanese,8.05,Weekend,Not given,33,31
+200521,50805,Via Roma Pasta,Italian,7.76,Weekday,5,28,34
+200522,50395,Harbor Burger Co.,American,19.29,Weekend,5,22,17
+200523,50454,Olive & Fig,Mediterranean,18.86,Weekend,Not given,24,25
+200524,50919,Café Lumière,French,12.43,Weekend,5,26,22
+200525,50644,Olive & Fig,Mediterranean,21.60,Weekday,Not given,21,27
+200526,50433,Koto Ramen Bar,Japanese,22.74,Weekend,Not given,32,30
+200527,50158,Trattoria Verde,Italian,18.26,Weekend,Not given,23,29
+200528,50370,Lemongrass Noodle,Thai,16.59,Weekend,4,28,26
+200529,50484,Canal Street Deli,American,15.55,Weekend,4,24,18
+200530,50231,Maple Diner,American,12.92,Weekend,Not given,29,21
+200531,50405,Seoul Grill House,Korean,19.22,Weekend,Not given,21,29
+200532,50359,Cedar Sushi Kitchen,Japanese,17.45,Weekend,5,24,30
+200533,50738,Lemongrass Noodle,Thai,6.74,Weekday,Not given,23,22
+200534,50757,Café Lumière,French,21.86,Weekday,4,20,27
+200535,50492,Golden Bamboo,Chinese,24.53,Weekend,4,23,16
+200536,50482,Seoul Grill House,Korean,23.55,Weekend,4,20,28
+200537,50734,Maple Diner,American,10.16,Weekend,Not given,25,22
+200538,50448,Trattoria Verde,Italian,26.88,Weekend,5,23,29
+200539,50012,Harbor Burger Co.,American,25.94,Weekend,3,30,16
+200540,50166,Harbor Burger Co.,American,25.50,Weekend,5,35,19
+200541,50246,Maple Diner,American,20.20,Weekend,Not given,27,21
+200542,50465,Lantern Dumpling House,Chinese,12.06,Weekend,5,23,23
+200543,50495,Bistro Marais,French,28.51,Weekend,5,35,30
+200544,50012,Olive & Fig,Mediterranean,18.03,Weekend,3,23,29
+200545,50701,Bayside Izakaya,Japanese,21.96,Weekend,Not given,34,15
+200546,50651,Harbor Burger Co.,American,18.30,Weekday,3,27,27
+200547,50886,Lantern Dumpling House,Chinese,13.48,Weekday,Not given,28,22
+200548,50895,Maple Diner,American,20.51,Weekend,5,23,23
+200549,50873,Lantern Dumpling House,Chinese,19.60,Weekend,4,31,29
+200550,50163,Jade Wok Express,Chinese,11.49,Weekday,5,28,33
+200551,50727,Koto Ramen Bar,Japanese,10.84,Weekday,Not given,25,22
+200552,50509,Cedar Sushi Kitchen,Japanese,20.65,Weekend,4,34,22
+200553,50811,Maple Diner,American,13.93,Weekday,Not given,33,24
+200554,50206,Olive & Fig,Mediterranean,15.87,Weekday,Not given,23,28
+200555,50758,Northside Smokehouse,American,8.75,Weekday,5,25,24
+200556,50332,Maple Diner,American,14.27,Weekday,5,21,34
+200557,50869,Seoul Grill House,Korean,4.50,Weekend,3,20,17
+200558,50393,Café Lumière,French,17.37,Weekend,Not given,20,31
+200559,50895,Harbor Burger Co.,American,10.92,Weekday,4,24,28
+200560,50325,Harbor Burger Co.,American,4.50,Weekday,5,30,33
+200561,50623,Lemongrass Noodle,Thai,15.63,Weekday,5,24,23
+200562,50006,Cedar Sushi Kitchen,Japanese,18.16,Weekend,4,22,22
+200563,50142,Lantern Dumpling House,Chinese,10.73,Weekend,4,22,21
+200564,50805,Cedar Sushi Kitchen,Japanese,25.68,Weekend,3,31,30
+200565,50350,Café Lumière,French,13.59,Weekend,4,33,29
+200566,50787,Harbor Burger Co.,American,12.47,Weekend,4,30,16
+200567,50809,Harbor Burger Co.,American,16.44,Weekend,Not given,26,30
+200568,50174,Parkview Sandwiches,American,17.56,Weekday,4,24,23
+200569,50732,Maple Diner,American,33.54,Weekend,5,31,17
+200570,50774,Maple Diner,American,22.77,Weekend,4,27,20
+200571,50442,Harbor Burger Co.,American,15.95,Weekday,3,26,34
+200572,50343,Lotus Curry Room,Thai,9.14,Weekend,5,23,29
+200573,50536,Cedar Sushi Kitchen,Japanese,34.24,Weekend,4,26,30
+200574,50005,Canal Street Deli,American,10.80,Weekend,Not given,27,19
+200575,50451,Maple Diner,American,14.46,Weekend,5,28,15
+200576,50162,Silk Road Noodles,Chinese,26.10,Weekday,5,27,28
+200577,50331,Cedar Sushi Kitchen,Japanese,25.94,Weekday,5,28,34
+200578,50858,Harbor Burger Co.,American,16.50,Weekday,Not given,31,24
+200579,50771,Bellini Trattoria,Italian,18.77,Weekday,4,24,28
+200580,50127,Trattoria Verde,Italian,8.89,Weekend,Not given,20,29
+200581,50812,Piazza Oven,Italian,14.26,Weekend,4,33,23
+200582,50366,Maple Diner,American,24.24,Weekday,3,33,34
+200583,50779,Chili Lime Cantina,Mexican,21.85,Weekend,Not given,28,31
+200584,50459,Maple Diner,American,5.21,Weekend,5,23,30
+200585,50812,Cardamom Spice,Indian,9.66,Weekend,Not given,23,17
+200586,50006,Maple Diner,American,4.50,Weekend,Not given,23,31
+200587,50170,Cedar Sushi Kitchen,Japanese,10.74,Weekday,4,29,23
+200588,50350,Northside Smokehouse,American,35.99,Weekend,5,22,20
+200589,50217,Harbor Burger Co.,American,9.16,Weekday,5,32,29
+200590,50701,Saffron Courtyard,Indian,17.44,Weekend,Not given,21,27
+200591,50337,Cedar Sushi Kitchen,Japanese,11.83,Weekend,Not given,26,17
+200592,50900,Maple Diner,American,10.46,Weekend,5,32,26
+200593,50010,Lantern Dumpling House,Chinese,10.23,Weekday,4,21,27
+200594,50284,Sakura Roll,Japanese,24.38,Weekday,4,32,28
+200595,50901,Maple Diner,American,11.46,Weekend,3,21,30
+200596,50009,Koto Ramen Bar,Japanese,24.50,Weekday,Not given,20,30
+200597,50677,Via Roma Pasta,Italian,19.28,Weekday,4,33,24
+200598,50575,Sol Mesa Taqueria,Mexican,23.56,Weekday,Not given,31,22
+200599,50762,Chili Lime Cantina,Mexican,12.92,Weekend,Not given,33,23
+200600,50731,Saffron Courtyard,Indian,16.59,Weekend,3,28,25
+200601,50274,Trattoria Verde,Italian,8.95,Weekday,5,26,32
+200602,50129,Lantern Dumpling House,Chinese,15.19,Weekend,4,25,15
+200603,50908,Sol Mesa Taqueria,Mexican,16.98,Weekend,Not given,23,19
+200604,50325,Harbor Burger Co.,American,25.16,Weekend,4,23,25
+200605,50921,Maple Diner,American,16.53,Weekend,Not given,27,15
+200606,50100,Koto Ramen Bar,Japanese,29.45,Weekend,Not given,34,21
+200607,50692,Olive & Fig,Mediterranean,18.62,Weekend,4,33,19
+200608,50108,Maple Diner,American,22.08,Weekday,5,23,25
+200609,50239,Via Roma Pasta,Italian,13.73,Weekend,4,20,28
+200610,50830,Koto Ramen Bar,Japanese,14.40,Weekend,5,27,25
+200611,50315,Northside Smokehouse,American,5.37,Weekend,5,31,30
+200612,50749,Lemongrass Noodle,Thai,13.23,Weekend,Not given,28,18
+200613,50660,Aegean Table,Mediterranean,17.76,Weekend,5,25,22
+200614,50172,Lemongrass Noodle,Thai,29.45,Weekend,4,28,20
+200615,50434,Lantern Dumpling House,Chinese,15.10,Weekday,4,21,29
+200616,50820,Harbor Burger Co.,American,9.53,Weekend,Not given,31,22
+200617,50822,Sol Mesa Taqueria,Mexican,35.99,Weekend,3,29,22
+200618,50904,Maple Diner,American,5.04,Weekend,4,23,16
+200619,50829,Maple Diner,American,21.79,Weekend,Not given,27,31
+200620,50691,Harbor Burger Co.,American,5.96,Weekday,3,23,27
+200621,50442,Aegean Table,Mediterranean,23.46,Weekend,4,24,29
+200622,50482,Lantern Dumpling House,Chinese,22.33,Weekend,5,33,23
+200623,50831,Lantern Dumpling House,Chinese,19.49,Weekend,4,22,17
+200624,50758,Cedar Sushi Kitchen,Japanese,9.00,Weekend,5,29,21
+200625,50194,Koto Ramen Bar,Japanese,15.15,Weekend,Not given,25,29
+200626,50533,Lemongrass Noodle,Thai,7.72,Weekend,5,31,22
+200627,50561,Cardamom Spice,Indian,15.44,Weekend,3,25,17
+200628,50810,Chili Lime Cantina,Mexican,17.64,Weekday,5,25,24
+200629,50921,Saffron Courtyard,Indian,5.00,Weekend,5,26,19
+200630,50343,Koto Ramen Bar,Japanese,8.76,Weekend,4,26,22
+200631,50379,Parkview Sandwiches,American,10.72,Weekend,Not given,25,24
+200632,50005,Saffron Courtyard,Indian,10.43,Weekday,4,20,28
+200633,50522,Via Roma Pasta,Italian,14.46,Weekend,4,20,28
+200634,50662,Harbor Burger Co.,American,30.59,Weekday,5,22,27
+200635,50692,Saffron Courtyard,Indian,11.78,Weekend,5,28,15
+200636,50797,Trattoria Verde,Italian,14.96,Weekday,5,30,32
+200637,50510,Canal Street Deli,American,11.39,Weekend,Not given,22,23
+200638,50308,Cedar Sushi Kitchen,Japanese,17.07,Weekday,Not given,29,27
+200639,50424,Koto Ramen Bar,Japanese,15.34,Weekend,4,30,29
+200640,50314,Trattoria Verde,Italian,23.27,Weekend,3,23,17
+200641,50612,Koto Ramen Bar,Japanese,7.32,Weekday,Not given,28,28
+200642,50226,Jade Wok Express,Chinese,22.81,Weekend,Not given,27,26
+200643,50894,Aegean Table,Mediterranean,21.40,Weekday,Not given,26,28
+200644,50476,Sol Mesa Taqueria,Mexican,24.17,Weekend,3,28,18
+200645,50112,Lantern Dumpling House,Chinese,15.71,Weekend,5,31,15
+200646,50649,Saffron Courtyard,Indian,12.99,Weekday,Not given,23,25
+200647,50511,Trattoria Verde,Italian,22.75,Weekday,5,22,34
+200648,50245,Harbor Burger Co.,American,17.53,Weekend,5,33,15
+200649,50170,Harbor Burger Co.,American,11.37,Weekend,3,21,22
+200650,50918,Silk Road Noodles,Chinese,14.83,Weekend,3,25,17
+200651,50580,Koto Ramen Bar,Japanese,8.11,Weekday,Not given,26,22
+200652,50296,Cedar Sushi Kitchen,Japanese,14.27,Weekday,Not given,33,24
+200653,50314,Piazza Oven,Italian,7.57,Weekday,Not given,33,27
+200654,50319,Lantern Dumpling House,Chinese,7.95,Weekday,5,35,33
+200655,50821,Bayside Izakaya,Japanese,7.60,Weekend,3,26,17
+200656,50268,Seoul Grill House,Korean,16.45,Weekend,Not given,23,25
+200657,50211,Café Lumière,French,9.47,Weekend,4,21,25
+200658,50223,Sol Mesa Taqueria,Mexican,22.34,Weekday,5,27,28
+200659,50597,Bellini Trattoria,Italian,21.34,Weekday,Not given,29,33
+200660,50436,Seoul Grill House,Korean,23.54,Weekday,5,27,34
+200661,50795,Northside Smokehouse,American,10.93,Weekend,5,27,17
+200662,50105,Sakura Roll,Japanese,11.37,Weekend,5,23,17
+200663,50015,Trattoria Verde,Italian,16.29,Weekend,5,32,18
+200664,50002,Café Lumière,French,5.11,Weekend,5,27,20
+200665,50458,Koto Ramen Bar,Japanese,13.72,Weekend,Not given,26,20
+200666,50401,Olive & Fig,Mediterranean,22.03,Weekend,Not given,35,17
+200667,50185,Sol Mesa Taqueria,Mexican,16.39,Weekend,3,34,22
+200668,50798,Golden Bamboo,Chinese,12.27,Weekend,Not given,31,16
+200669,50796,Trattoria Verde,Italian,15.90,Weekend,5,23,24
+200670,50004,Café Lumière,French,7.27,Weekend,Not given,33,25
+200671,50350,Cedar Sushi Kitchen,Japanese,27.80,Weekend,5,31,21
+200672,50660,Lantern Dumpling House,Chinese,15.05,Weekend,Not given,24,15
+200673,50272,Piazza Oven,Italian,24.25,Weekend,5,22,25
+200674,50006,Harbor Burger Co.,American,12.77,Weekend,5,29,30
+200675,50351,Jade Wok Express,Chinese,23.25,Weekend,Not given,22,29
+200676,50003,Olive & Fig,Mediterranean,9.59,Weekend,4,28,23
+200677,50732,Harbor Burger Co.,American,13.76,Weekday,Not given,29,32
+200678,50665,Café Lumière,French,19.92,Weekend,4,35,28
+200679,50882,Lotus Curry Room,Thai,16.88,Weekend,Not given,30,24
+200680,50443,Bento & Broth,Japanese,14.83,Weekend,4,20,27
+200681,50250,Sol Mesa Taqueria,Mexican,10.98,Weekend,Not given,29,15
+200682,50002,Harbor Burger Co.,American,7.70,Weekend,4,29,20
+200683,50209,Café Lumière,French,22.58,Weekend,Not given,35,24
+200684,50341,Lantern Dumpling House,Chinese,31.09,Weekday,5,25,28
+200685,50458,Lemongrass Noodle,Thai,6.56,Weekend,3,26,16
+200686,50223,Maple Diner,American,8.84,Weekend,Not given,30,26
+200687,50268,Saffron Courtyard,Indian,35.39,Weekday,5,30,29
+200688,50911,Chili Lime Cantina,Mexican,10.31,Weekend,Not given,27,23
+200689,50006,Lantern Dumpling House,Chinese,22.08,Weekend,5,21,20
+200690,50221,Seoul Grill House,Korean,9.18,Weekend,4,29,22
+200691,50282,Jade Wok Express,Chinese,19.60,Weekend,4,24,15
+200692,50267,Cardamom Spice,Indian,18.22,Weekend,3,35,29
+200693,50874,Chili Lime Cantina,Mexican,22.05,Weekend,5,32,18
+200694,50468,Bellini Trattoria,Italian,28.62,Weekend,5,22,29
+200695,50008,Cedar Sushi Kitchen,Japanese,10.07,Weekend,5,35,23
+200696,50135,Golden Bamboo,Chinese,8.86,Weekday,5,21,32
+200697,50015,Harbor Burger Co.,American,12.59,Weekday,Not given,25,33
+200698,50530,Maple Diner,American,19.49,Weekend,5,23,20
+200699,50841,Hanok Kitchen,Korean,21.79,Weekend,5,30,15
+200700,50480,Maple Diner,American,12.15,Weekend,5,25,18
+200701,50003,Harbor Burger Co.,American,12.44,Weekend,Not given,27,19
+200702,50168,Trattoria Verde,Italian,11.89,Weekend,Not given,28,18
+200703,50449,Cedar Sushi Kitchen,Japanese,13.21,Weekday,Not given,24,26
+200704,50535,Olive & Fig,Mediterranean,11.36,Weekday,5,33,34
+200705,50352,Trattoria Verde,Italian,15.05,Weekday,5,31,29
+200706,50543,Cedar Sushi Kitchen,Japanese,13.01,Weekend,5,28,18
+200707,50641,Koto Ramen Bar,Japanese,27.01,Weekend,Not given,26,19
+200708,50585,Parkview Sandwiches,American,28.86,Weekend,Not given,22,30
+200709,50011,Bayside Izakaya,Japanese,14.57,Weekend,4,33,31
+200710,50405,Lantern Dumpling House,Chinese,16.86,Weekend,Not given,31,24
+200711,50814,Koto Ramen Bar,Japanese,35.99,Weekday,Not given,24,33
+200712,50271,Lotus Curry Room,Thai,12.73,Weekend,Not given,26,23
+200713,50015,Cedar Sushi Kitchen,Japanese,10.79,Weekend,5,26,27
+200714,50561,Golden Bamboo,Chinese,5.51,Weekday,Not given,24,25
+200715,50537,Chili Lime Cantina,Mexican,12.34,Weekend,Not given,31,28
+200716,50680,Koto Ramen Bar,Japanese,24.11,Weekend,Not given,26,20
+200717,50282,Olive & Fig,Mediterranean,21.19,Weekday,Not given,25,24
+200718,50173,Koto Ramen Bar,Japanese,21.90,Weekday,Not given,29,28
+200719,50142,Lantern Dumpling House,Chinese,5.64,Weekend,5,35,31
+200720,50815,Maple Diner,American,18.08,Weekend,5,34,15
+200721,50119,Bistro Marais,French,7.93,Weekend,Not given,22,17
+200722,50777,Saffron Courtyard,Indian,17.75,Weekend,5,33,16
+200723,50156,Saffron Courtyard,Indian,11.13,Weekday,4,32,31
+200724,50726,Koto Ramen Bar,Japanese,21.59,Weekday,Not given,30,26
+200725,50217,Harbor Burger Co.,American,25.48,Weekend,Not given,20,21
+200726,50249,Trattoria Verde,Italian,21.25,Weekday,Not given,35,28
+200727,50515,Trattoria Verde,Italian,7.10,Weekend,Not given,26,26
+200728,50281,Harbor Burger Co.,American,11.56,Weekday,3,24,23
+200729,50772,Maple Diner,American,4.50,Weekend,3,31,22
+200730,50489,Silk Road Noodles,Chinese,15.82,Weekend,Not given,23,19
+200731,50379,Harbor Burger Co.,American,25.03,Weekend,5,32,24
+200732,50266,Café Lumière,French,14.67,Weekend,5,34,22
+200733,50405,Koto Ramen Bar,Japanese,11.52,Weekend,5,21,27
+200734,50458,Northside Smokehouse,American,16.14,Weekend,5,31,19
+200735,50462,Lotus Curry Room,Thai,19.75,Weekend,Not given,29,27
+200736,50265,Hanok Kitchen,Korean,19.86,Weekday,4,24,25
+200737,50623,Harbor Burger Co.,American,6.54,Weekend,3,29,24
+200738,50227,Harbor Burger Co.,American,9.24,Weekend,5,33,20
+200739,50786,Olive & Fig,Mediterranean,12.39,Weekend,4,32,19
+200740,50344,Northside Smokehouse,American,10.00,Weekend,5,22,15
+200741,50384,Seoul Grill House,Korean,14.28,Weekend,5,29,22
+200742,50503,Saffron Courtyard,Indian,10.06,Weekday,5,26,28
+200743,50560,Harbor Burger Co.,American,11.49,Weekend,Not given,31,30
+200744,50671,Harbor Burger Co.,American,19.97,Weekend,4,35,15
+200745,50622,Canal Street Deli,American,7.36,Weekend,4,21,24
+200746,50202,Harbor Burger Co.,American,19.23,Weekend,5,35,15
+200747,50861,Hanok Kitchen,Korean,25.52,Weekend,Not given,20,18
+200748,50101,Cedar Sushi Kitchen,Japanese,4.50,Weekend,3,27,20
+200749,50462,Cardamom Spice,Indian,35.99,Weekday,4,24,34
+200750,50542,Harbor Burger Co.,American,13.65,Weekend,4,32,29
+200751,50349,Cedar Sushi Kitchen,Japanese,12.39,Weekend,5,35,30
+200752,50003,Olive & Fig,Mediterranean,4.88,Weekend,5,21,21
+200753,50587,Cedar Sushi Kitchen,Japanese,11.18,Weekend,3,23,22
+200754,50480,Lantern Dumpling House,Chinese,30.19,Weekend,Not given,31,17
+200755,50471,Café Lumière,French,16.47,Weekday,4,22,28
+200756,50133,Hanok Kitchen,Korean,20.20,Weekend,Not given,24,15
+200757,50611,Saffron Courtyard,Indian,10.92,Weekend,4,31,19
+200758,50728,Harbor Burger Co.,American,13.18,Weekday,Not given,22,26
+200759,50604,Saffron Courtyard,Indian,4.50,Weekday,Not given,35,24
+200760,50285,Sol Mesa Taqueria,Mexican,13.55,Weekday,5,23,28
+200761,50907,Seoul Grill House,Korean,17.29,Weekend,Not given,30,30
+200762,50685,Olive & Fig,Mediterranean,17.13,Weekend,4,22,31
+200763,50007,Jade Wok Express,Chinese,12.82,Weekend,4,24,24
+200764,50900,Trattoria Verde,Italian,4.50,Weekend,4,26,29
+200765,50822,Jade Wok Express,Chinese,16.55,Weekend,Not given,29,23
+200766,50440,Saffron Courtyard,Indian,16.21,Weekday,5,20,23
+200767,50319,Cedar Sushi Kitchen,Japanese,17.61,Weekend,5,33,25
+200768,50328,Canal Street Deli,American,7.79,Weekday,Not given,34,34
+200769,50639,Via Roma Pasta,Italian,10.30,Weekday,Not given,28,29
+200770,50778,Harbor Burger Co.,American,20.46,Weekend,4,22,30
+200771,50231,Bayside Izakaya,Japanese,21.12,Weekend,5,21,26
+200772,50770,Parkview Sandwiches,American,15.30,Weekend,5,21,18
+200773,50842,Canal Street Deli,American,18.78,Weekend,5,30,31
+200774,50415,Harbor Burger Co.,American,18.63,Weekend,5,34,23
+200775,50816,Bistro Marais,French,22.74,Weekday,4,26,30
+200776,50726,Silk Road Noodles,Chinese,12.82,Weekday,4,27,29
+200777,50377,Lantern Dumpling House,Chinese,23.70,Weekend,4,21,19
+200778,50294,Trattoria Verde,Italian,14.43,Weekend,5,33,22
+200779,50247,Parkview Sandwiches,American,10.18,Weekend,4,28,15
+200780,50782,Olive & Fig,Mediterranean,18.37,Weekend,3,23,26
+200781,50511,Harbor Burger Co.,American,12.46,Weekend,Not given,29,22
+200782,50009,Lantern Dumpling House,Chinese,26.39,Weekend,5,27,19
+200783,50195,Saffron Courtyard,Indian,11.18,Weekend,Not given,33,18
+200784,50652,Sol Mesa Taqueria,Mexican,20.78,Weekday,5,35,29
+200785,50547,Harbor Burger Co.,American,14.01,Weekday,4,26,30
+200786,50850,Seoul Grill House,Korean,22.57,Weekend,Not given,22,30
+200787,50512,Harbor Burger Co.,American,10.16,Weekend,Not given,35,28
+200788,50247,Via Roma Pasta,Italian,8.08,Weekend,4,26,23
+200789,50519,Saffron Courtyard,Indian,14.86,Weekday,5,23,28
+200790,50470,Aegean Table,Mediterranean,18.88,Weekend,Not given,29,28
+200791,50588,Sol Mesa Taqueria,Mexican,17.20,Weekend,5,32,27
+200792,50927,Jade Wok Express,Chinese,14.07,Weekend,Not given,22,20
+200793,50896,Maple Diner,American,10.87,Weekend,5,25,16
+200794,50782,Jade Wok Express,Chinese,13.33,Weekend,4,32,15
+200795,50183,Trattoria Verde,Italian,22.06,Weekend,3,32,27
+200796,50583,Olive & Fig,Mediterranean,15.37,Weekend,5,34,19
+200797,50578,Cedar Sushi Kitchen,Japanese,13.58,Weekday,5,33,26
+200798,50560,Koto Ramen Bar,Japanese,12.03,Weekday,Not given,35,28
+200799,50285,Harbor Burger Co.,American,13.23,Weekend,Not given,33,26
+200800,50243,Trattoria Verde,Italian,13.18,Weekday,5,28,25
+200801,50324,Cedar Sushi Kitchen,Japanese,10.48,Weekday,Not given,25,28
+200802,50015,Via Roma Pasta,Italian,22.45,Weekday,4,25,23
+200803,50943,Trattoria Verde,Italian,18.62,Weekday,Not given,34,28
+200804,50555,Trattoria Verde,Italian,13.43,Weekday,5,27,32
+200805,50229,Cedar Sushi Kitchen,Japanese,10.91,Weekday,5,31,33
+200806,50501,Hanok Kitchen,Korean,21.17,Weekend,Not given,32,16
+200807,50354,Lotus Curry Room,Thai,19.60,Weekend,Not given,23,17
+200808,50929,Chili Lime Cantina,Mexican,31.08,Weekend,Not given,33,30
+200809,50294,Olive & Fig,Mediterranean,11.72,Weekend,4,31,21
+200810,50345,Trattoria Verde,Italian,6.33,Weekend,Not given,23,30
+200811,50007,Trattoria Verde,Italian,9.74,Weekend,Not given,33,22
+200812,50552,Bento & Broth,Japanese,27.37,Weekend,5,33,18
+200813,50652,Harbor Burger Co.,American,14.22,Weekday,Not given,27,27
+200814,50772,Cedar Sushi Kitchen,Japanese,15.01,Weekend,Not given,23,19
+200815,50799,Lantern Dumpling House,Chinese,6.53,Weekend,4,27,30
+200816,50398,Trattoria Verde,Italian,14.85,Weekend,5,30,23
+200817,50909,Trattoria Verde,Italian,21.49,Weekend,Not given,28,28
+200818,50497,Olive & Fig,Mediterranean,19.00,Weekend,3,31,21
+200819,50782,Koto Ramen Bar,Japanese,19.81,Weekend,4,35,22
+200820,50149,Trattoria Verde,Italian,18.10,Weekend,5,30,29
+200821,50225,Maple Diner,American,8.79,Weekend,5,35,22
+200822,50733,Lantern Dumpling House,Chinese,10.25,Weekend,Not given,35,24
+200823,50321,Hanok Kitchen,Korean,13.40,Weekday,4,22,27
+200824,50220,Harbor Burger Co.,American,35.46,Weekend,5,30,15
+200825,50739,Northside Smokehouse,American,12.49,Weekday,4,23,31
+200826,50819,Harbor Burger Co.,American,8.55,Weekday,5,27,22
+200827,50672,Northside Smokehouse,American,23.04,Weekend,Not given,34,24
+200828,50281,Trattoria Verde,Italian,15.18,Weekend,Not given,23,27
+200829,50378,Jade Wok Express,Chinese,14.31,Weekday,5,20,28
+200830,50624,Harbor Burger Co.,American,10.16,Weekend,Not given,28,30
+200831,50108,Olive & Fig,Mediterranean,12.43,Weekend,5,21,17
+200832,50789,Chili Lime Cantina,Mexican,11.16,Weekend,Not given,29,20
+200833,50157,Harbor Burger Co.,American,11.00,Weekend,Not given,23,23
+200834,50563,Koto Ramen Bar,Japanese,21.92,Weekday,Not given,21,29
+200835,50527,Bistro Marais,French,13.81,Weekend,3,32,27
+200836,50573,Chili Lime Cantina,Mexican,9.65,Weekend,4,21,28
+200837,50003,Lantern Dumpling House,Chinese,10.46,Weekday,5,25,27
+200838,50529,Saffron Courtyard,Indian,16.02,Weekend,Not given,24,29
+200839,50012,Sakura Roll,Japanese,10.02,Weekend,Not given,20,26
+200840,50570,Cedar Sushi Kitchen,Japanese,10.79,Weekday,5,35,34
+200841,50290,Koto Ramen Bar,Japanese,10.70,Weekend,5,32,21
+200842,50782,Trattoria Verde,Italian,14.86,Weekend,5,22,15
+200843,50608,Silk Road Noodles,Chinese,11.25,Weekend,Not given,34,30
+200844,50748,Trattoria Verde,Italian,21.88,Weekend,5,29,20
+200845,50007,Olive & Fig,Mediterranean,13.42,Weekday,4,30,26
+200846,50803,Trattoria Verde,Italian,14.51,Weekday,4,24,30
+200847,50551,Cedar Sushi Kitchen,Japanese,12.00,Weekend,5,33,22
+200848,50732,Saffron Courtyard,Indian,19.25,Weekend,4,29,23
+200849,50825,Trattoria Verde,Italian,11.81,Weekend,Not given,30,19
+200850,50391,Lotus Curry Room,Thai,11.74,Weekend,5,32,27
+200851,50014,Lantern Dumpling House,Chinese,16.73,Weekday,Not given,23,23
+200852,50007,Saffron Courtyard,Indian,13.05,Weekend,5,25,18
+200853,50305,Maple Diner,American,13.21,Weekend,Not given,31,17
+200854,50598,Trattoria Verde,Italian,15.28,Weekend,4,33,26
+200855,50134,Via Roma Pasta,Italian,15.43,Weekday,5,33,30
+200856,50926,Via Roma Pasta,Italian,18.51,Weekend,4,34,29
+200857,50557,Aegean Table,Mediterranean,20.29,Weekend,5,28,27
+200858,50911,Trattoria Verde,Italian,17.49,Weekday,4,29,24
+200859,50275,Cedar Sushi Kitchen,Japanese,35.57,Weekend,Not given,35,25
+200860,50311,Bayside Izakaya,Japanese,7.99,Weekend,5,31,21
+200861,50012,Cedar Sushi Kitchen,Japanese,16.00,Weekend,Not given,21,29
+200862,50158,Cedar Sushi Kitchen,Japanese,7.39,Weekend,Not given,33,19
+200863,50717,Golden Bamboo,Chinese,4.65,Weekend,Not given,22,17
+200864,50798,Olive & Fig,Mediterranean,17.67,Weekday,4,30,26
+200865,50280,Northside Smokehouse,American,23.07,Weekday,5,34,34
+200866,50375,Cedar Sushi Kitchen,Japanese,27.20,Weekend,5,34,15
+200867,50724,Trattoria Verde,Italian,16.11,Weekday,Not given,26,34
+200868,50646,Lotus Curry Room,Thai,16.81,Weekday,3,28,22
+200869,50925,Harbor Burger Co.,American,19.13,Weekday,4,27,30
+200870,50723,Lemongrass Noodle,Thai,20.56,Weekday,3,23,27
+200871,50229,Olive & Fig,Mediterranean,23.05,Weekday,Not given,34,24
+200872,50012,Koto Ramen Bar,Japanese,25.71,Weekend,Not given,24,28
+200873,50136,Bellini Trattoria,Italian,10.26,Weekend,3,23,21
+200874,50905,Via Roma Pasta,Italian,23.56,Weekend,5,25,28
+200875,50673,Café Lumière,French,7.03,Weekend,Not given,33,17
+200876,50333,Jade Wok Express,Chinese,13.75,Weekday,Not given,25,31
+200877,50870,Koto Ramen Bar,Japanese,19.92,Weekend,5,20,21
+200878,50369,Saffron Courtyard,Indian,8.04,Weekend,Not given,27,17
+200879,50117,Maple Diner,American,35.99,Weekend,5,22,22
+200880,50015,Harbor Burger Co.,American,21.10,Weekday,4,22,22
+200881,50399,Maple Diner,American,6.94,Weekday,5,20,23
+200882,50760,Sol Mesa Taqueria,Mexican,6.80,Weekend,Not given,24,26
+200883,50002,Harbor Burger Co.,American,8.84,Weekend,5,29,15
+200884,50353,Trattoria Verde,Italian,27.13,Weekend,Not given,21,18
+200885,50291,Silk Road Noodles,Chinese,21.29,Weekend,5,28,17
+200886,50607,Maple Diner,American,16.24,Weekday,Not given,35,33
+200887,50841,Hanok Kitchen,Korean,4.50,Weekday,5,24,29
+200888,50193,Bento & Broth,Japanese,35.99,Weekend,4,20,30
+200889,50005,Maple Diner,American,11.31,Weekend,4,28,17
+200890,50873,Harbor Burger Co.,American,8.30,Weekend,4,28,15
+200891,50789,Trattoria Verde,Italian,12.78,Weekend,Not given,35,24
+200892,50729,Cedar Sushi Kitchen,Japanese,13.16,Weekend,3,30,30
+200893,50510,Sol Mesa Taqueria,Mexican,11.60,Weekend,4,26,30
+200894,50279,Lantern Dumpling House,Chinese,8.27,Weekday,Not given,21,28
+200895,50251,Canal Street Deli,American,18.86,Weekend,5,29,24
+200896,50801,Harbor Burger Co.,American,7.33,Weekend,Not given,28,30
+200897,50008,Cedar Sushi Kitchen,Japanese,15.79,Weekend,Not given,24,19
+200898,50365,Saffron Courtyard,Indian,16.77,Weekend,Not given,29,28
+200899,50578,Saffron Courtyard,Indian,7.82,Weekend,Not given,27,30
+200900,50315,Maple Diner,American,8.60,Weekend,Not given,30,25
+200901,50002,Maple Diner,American,17.90,Weekend,5,22,28
+200902,50858,Cedar Sushi Kitchen,Japanese,25.58,Weekend,5,23,30
+200903,50929,Lotus Curry Room,Thai,26.79,Weekend,5,25,27
+200904,50793,Maple Diner,American,7.79,Weekend,Not given,29,26
+200905,50905,Koto Ramen Bar,Japanese,24.58,Weekend,5,26,27
+200906,50572,Sol Mesa Taqueria,Mexican,18.55,Weekend,5,23,22
+200907,50445,Trattoria Verde,Italian,13.59,Weekend,5,20,26
+200908,50824,Chili Lime Cantina,Mexican,23.68,Weekend,Not given,27,24
+200909,50661,Harbor Burger Co.,American,6.88,Weekend,5,29,15
+200910,50183,Cedar Sushi Kitchen,Japanese,7.48,Weekday,Not given,25,27
+200911,50839,Cedar Sushi Kitchen,Japanese,12.65,Weekend,4,21,20
+200912,50523,Harbor Burger Co.,American,13.40,Weekend,Not given,22,29
+200913,50440,Northside Smokehouse,American,19.27,Weekend,Not given,30,20
+200914,50887,Koto Ramen Bar,Japanese,18.90,Weekend,3,21,29
+200915,50410,Harbor Burger Co.,American,17.71,Weekend,Not given,34,30
+200916,50007,Via Roma Pasta,Italian,12.61,Weekday,Not given,31,28
+200917,50544,Chili Lime Cantina,Mexican,16.94,Weekday,3,27,25
+200918,50812,Sol Mesa Taqueria,Mexican,15.92,Weekend,5,31,15
+200919,50928,Harbor Burger Co.,American,12.93,Weekday,4,26,30
+200920,50551,Bistro Marais,French,23.02,Weekday,4,27,23
+200921,50947,Trattoria Verde,Italian,23.54,Weekend,5,33,25
+200922,50265,Seoul Grill House,Korean,8.98,Weekend,5,22,26
+200923,50765,Cardamom Spice,Indian,24.68,Weekday,Not given,21,33
+200924,50665,Sol Mesa Taqueria,Mexican,20.81,Weekday,Not given,21,27
+200925,50154,Cedar Sushi Kitchen,Japanese,20.10,Weekend,4,22,24
+200926,50267,Harbor Burger Co.,American,14.29,Weekend,Not given,35,22
+200927,50803,Saffron Courtyard,Indian,13.60,Weekday,4,35,31
+200928,50473,Harbor Burger Co.,American,22.08,Weekend,4,31,24
+200929,50719,Chili Lime Cantina,Mexican,11.94,Weekend,3,30,17
+200930,50850,Northside Smokehouse,American,14.01,Weekday,Not given,27,29
+200931,50005,Trattoria Verde,Italian,29.71,Weekend,Not given,25,23
+200932,50109,Sol Mesa Taqueria,Mexican,9.57,Weekend,5,22,24
+200933,50010,Sol Mesa Taqueria,Mexican,9.45,Weekend,Not given,30,31
+200934,50794,Bellini Trattoria,Italian,10.60,Weekend,5,33,22
+200935,50376,Saffron Courtyard,Indian,8.08,Weekend,5,29,19
+200936,50185,Trattoria Verde,Italian,9.28,Weekday,Not given,26,34
+200937,50903,Bistro Marais,French,23.76,Weekday,4,26,24
+200938,50764,Northside Smokehouse,American,10.49,Weekend,Not given,30,29
+200939,50430,Maple Diner,American,4.84,Weekend,5,21,18
+200940,50405,Silk Road Noodles,Chinese,17.56,Weekend,3,35,26
+200941,50909,Maple Diner,American,7.13,Weekend,Not given,34,16
+200942,50568,Maple Diner,American,4.50,Weekend,Not given,31,23
+200943,50300,Cedar Sushi Kitchen,Japanese,18.68,Weekday,Not given,35,27
+200944,50936,Harbor Burger Co.,American,19.27,Weekend,5,26,19
+200945,50373,Lantern Dumpling House,Chinese,20.08,Weekday,3,30,27
+200946,50272,Maple Diner,American,16.55,Weekday,5,22,27
+200947,50670,Sol Mesa Taqueria,Mexican,8.42,Weekend,5,27,20
+200948,50011,Cedar Sushi Kitchen,Japanese,20.49,Weekend,5,20,15
+200949,50876,Cedar Sushi Kitchen,Japanese,14.93,Weekday,5,24,25
+200950,50437,Harbor Burger Co.,American,15.50,Weekend,Not given,28,27
+200951,50540,Sakura Roll,Japanese,16.09,Weekend,Not given,29,31
+200952,50263,Trattoria Verde,Italian,6.16,Weekend,4,23,25
+200953,50867,Saffron Courtyard,Indian,10.26,Weekend,4,34,22
+200954,50874,Maple Diner,American,21.25,Weekday,3,23,34
+200955,50187,Jade Wok Express,Chinese,11.78,Weekend,3,34,29
+200956,50250,Maple Diner,American,12.34,Weekend,5,33,22
+200957,50243,Olive & Fig,Mediterranean,32.09,Weekend,Not given,21,19
+200958,50458,Sol Mesa Taqueria,Mexican,16.65,Weekend,5,23,26
+200959,50682,Bento & Broth,Japanese,15.39,Weekend,5,20,20
+200960,50660,Trattoria Verde,Italian,18.45,Weekend,5,21,15
+200961,50279,Parkview Sandwiches,American,8.74,Weekend,Not given,24,26
+200962,50606,Golden Bamboo,Chinese,21.97,Weekend,Not given,31,18
+200963,50864,Harbor Burger Co.,American,8.37,Weekend,Not given,21,23
+200964,50947,Bayside Izakaya,Japanese,21.08,Weekend,Not given,20,29
+200965,50008,Maple Diner,American,7.62,Weekend,4,21,18
+200966,50391,Bistro Marais,French,19.75,Weekday,Not given,33,25
+200967,50704,Koto Ramen Bar,Japanese,28.75,Weekend,5,33,29
+200968,50708,Saffron Courtyard,Indian,14.46,Weekend,5,26,21
+200969,50900,Canal Street Deli,American,30.75,Weekend,3,28,21
+200970,50872,Trattoria Verde,Italian,9.28,Weekday,5,24,27
+200971,50884,Cardamom Spice,Indian,28.18,Weekend,4,22,15
+200972,50012,Bayside Izakaya,Japanese,19.94,Weekend,Not given,21,22
+200973,50551,Cedar Sushi Kitchen,Japanese,12.12,Weekend,Not given,30,16
+200974,50572,Harbor Burger Co.,American,13.26,Weekday,5,27,23
+200975,50738,Café Lumière,French,16.14,Weekday,4,29,28
+200976,50384,Maple Diner,American,10.95,Weekend,Not given,29,20
+200977,50671,Maple Diner,American,21.26,Weekday,Not given,23,30
+200978,50736,Trattoria Verde,Italian,30.76,Weekend,3,33,28
+200979,50554,Lantern Dumpling House,Chinese,18.65,Weekend,Not given,21,18
+200980,50676,Jade Wok Express,Chinese,18.37,Weekday,4,31,33
+200981,50869,Koto Ramen Bar,Japanese,11.64,Weekend,4,28,22
+200982,50309,Golden Bamboo,Chinese,19.53,Weekend,Not given,35,20
+200983,50013,Saffron Courtyard,Indian,16.68,Weekend,4,24,24
+200984,50208,Lemongrass Noodle,Thai,20.75,Weekday,3,30,31
+200985,50403,Maple Diner,American,10.11,Weekday,Not given,24,30
+200986,50488,Maple Diner,American,10.79,Weekend,4,27,22
+200987,50215,Maple Diner,American,27.01,Weekend,4,35,30
+200988,50601,Olive & Fig,Mediterranean,6.46,Weekend,5,30,26
+200989,50871,Harbor Burger Co.,American,10.26,Weekend,Not given,33,21
+200990,50217,Lantern Dumpling House,Chinese,7.91,Weekday,Not given,31,29
+200991,50300,Bistro Marais,French,11.63,Weekday,5,34,26
+200992,50179,Harbor Burger Co.,American,9.06,Weekend,Not given,27,23
+200993,50468,Cedar Sushi Kitchen,Japanese,9.05,Weekday,Not given,22,22
+200994,50705,Cedar Sushi Kitchen,Japanese,10.69,Weekend,Not given,32,29
+200995,50140,Lantern Dumpling House,Chinese,16.62,Weekend,3,25,17
+200996,50598,Bistro Marais,French,18.88,Weekday,Not given,32,32
+200997,50684,Seoul Grill House,Korean,10.44,Weekend,Not given,24,29
+200998,50133,Lantern Dumpling House,Chinese,15.50,Weekend,Not given,26,21
+200999,50726,Olive & Fig,Mediterranean,6.70,Weekday,3,20,28
+201000,50445,Aegean Table,Mediterranean,35.99,Weekend,5,30,28
+201001,50622,Parkview Sandwiches,American,8.29,Weekend,Not given,29,17
+201002,50580,Maple Diner,American,13.96,Weekend,3,30,28
+201003,50846,Trattoria Verde,Italian,23.92,Weekday,5,26,22
+201004,50006,Cedar Sushi Kitchen,Japanese,9.88,Weekday,3,35,25
+201005,50167,Silk Road Noodles,Chinese,30.47,Weekday,5,31,29
+201006,50753,Maple Diner,American,17.87,Weekday,Not given,29,25
+201007,50379,Silk Road Noodles,Chinese,6.70,Weekday,5,21,29
+201008,50147,Maple Diner,American,17.45,Weekday,5,32,33
+201009,50584,Saffron Courtyard,Indian,26.13,Weekday,5,26,32
+201010,50005,Northside Smokehouse,American,25.22,Weekday,Not given,25,33
+201011,50004,Bayside Izakaya,Japanese,9.84,Weekend,Not given,26,24
+201012,50593,Saffron Courtyard,Indian,17.95,Weekend,Not given,26,15
+201013,50142,Trattoria Verde,Italian,30.54,Weekday,5,29,31
+201014,50130,Harbor Burger Co.,American,15.93,Weekend,Not given,23,30
+201015,50351,Olive & Fig,Mediterranean,26.11,Weekend,Not given,24,20
+201016,50250,Saffron Courtyard,Indian,13.51,Weekend,Not given,22,31
+201017,50294,Harbor Burger Co.,American,14.29,Weekend,4,24,15
+201018,50831,Maple Diner,American,7.42,Weekend,Not given,34,15
+201019,50128,Harbor Burger Co.,American,22.80,Weekend,Not given,35,18
+201020,50488,Cedar Sushi Kitchen,Japanese,26.74,Weekday,5,34,24
+201021,50185,Lantern Dumpling House,Chinese,32.03,Weekday,Not given,25,30
+201022,50547,Olive & Fig,Mediterranean,7.85,Weekday,4,27,25
+201023,50001,Sol Mesa Taqueria,Mexican,13.75,Weekday,4,26,27
+201024,50136,Harbor Burger Co.,American,14.96,Weekday,3,23,23
+201025,50507,Cedar Sushi Kitchen,Japanese,11.12,Weekday,Not given,27,32
+201026,50282,Lotus Curry Room,Thai,12.88,Weekend,Not given,24,21
+201027,50264,Piazza Oven,Italian,15.09,Weekend,Not given,26,16
+201028,50781,Koto Ramen Bar,Japanese,28.93,Weekend,3,26,30
+201029,50323,Chili Lime Cantina,Mexican,17.44,Weekday,Not given,33,30
+201030,50879,Maple Diner,American,14.84,Weekend,5,22,15
+201031,50273,Harbor Burger Co.,American,31.76,Weekend,4,26,29
+201032,50757,Seoul Grill House,Korean,25.23,Weekend,3,21,27
+201033,50657,Saffron Courtyard,Indian,17.88,Weekend,4,30,21
+201034,50157,Maple Diner,American,7.29,Weekday,Not given,34,32
+201035,50831,Lantern Dumpling House,Chinese,6.42,Weekend,4,35,29
+201036,50529,Bayside Izakaya,Japanese,10.99,Weekday,Not given,33,23
+201037,50715,Olive & Fig,Mediterranean,18.24,Weekend,3,27,23
+201038,50272,Canal Street Deli,American,10.07,Weekend,3,29,22
+201039,50584,Chili Lime Cantina,Mexican,24.08,Weekend,4,31,23
+201040,50715,Café Lumière,French,12.43,Weekday,4,31,30
+201041,50582,Maple Diner,American,24.40,Weekday,Not given,29,30
+201042,50623,Lantern Dumpling House,Chinese,12.17,Weekend,Not given,32,30
+201043,50487,Lantern Dumpling House,Chinese,16.12,Weekend,4,32,28
+201044,50004,Sol Mesa Taqueria,Mexican,7.02,Weekday,4,35,24
+201045,50306,Saffron Courtyard,Indian,11.53,Weekend,4,26,17
+201046,50012,Café Lumière,French,14.16,Weekend,Not given,22,20
+201047,50245,Bayside Izakaya,Japanese,23.62,Weekday,Not given,26,27
+201048,50793,Chili Lime Cantina,Mexican,19.54,Weekend,4,20,21
+201049,50365,Cedar Sushi Kitchen,Japanese,8.56,Weekday,4,25,25
+201050,50675,Jade Wok Express,Chinese,25.07,Weekend,Not given,26,29
+201051,50619,Olive & Fig,Mediterranean,23.14,Weekday,3,23,31
+201052,50123,Saffron Courtyard,Indian,10.60,Weekend,Not given,26,25
+201053,50332,Jade Wok Express,Chinese,9.77,Weekday,Not given,23,30
+201054,50011,Sol Mesa Taqueria,Mexican,12.00,Weekend,5,31,27
+201055,50778,Saffron Courtyard,Indian,16.96,Weekday,5,31,30
+201056,50484,Lantern Dumpling House,Chinese,17.47,Weekday,4,25,32
+201057,50500,Lantern Dumpling House,Chinese,5.11,Weekend,Not given,31,15
+201058,50561,Koto Ramen Bar,Japanese,8.80,Weekend,Not given,33,31
+201059,50841,Café Lumière,French,21.46,Weekend,3,35,16
+201060,50725,Lotus Curry Room,Thai,15.84,Weekday,4,34,33
+201061,50384,Cardamom Spice,Indian,17.14,Weekend,Not given,24,25
+201062,50785,Koto Ramen Bar,Japanese,18.96,Weekend,5,28,27
+201063,50112,Trattoria Verde,Italian,29.65,Weekday,Not given,33,32
+201064,50408,Via Roma Pasta,Italian,25.76,Weekday,5,32,29
+201065,50718,Canal Street Deli,American,21.53,Weekend,5,35,28
+201066,50187,Trattoria Verde,Italian,19.22,Weekend,Not given,24,26
+201067,50359,Koto Ramen Bar,Japanese,18.72,Weekend,4,30,18
+201068,50730,Café Lumière,French,19.13,Weekend,5,33,19
+201069,50701,Maple Diner,American,19.67,Weekend,4,22,28
+201070,50715,Trattoria Verde,Italian,9.49,Weekday,5,24,27
+201071,50575,Cedar Sushi Kitchen,Japanese,5.86,Weekend,5,34,19
+201072,50548,Piazza Oven,Italian,14.90,Weekday,Not given,33,31
+201073,50785,Lantern Dumpling House,Chinese,28.87,Weekend,4,27,17
+201074,50356,Harbor Burger Co.,American,9.16,Weekend,Not given,28,31
+201075,50696,Maple Diner,American,15.26,Weekend,5,33,22
+201076,50757,Bayside Izakaya,Japanese,26.76,Weekday,5,34,33
+201077,50430,Cedar Sushi Kitchen,Japanese,17.17,Weekday,3,26,25
+201078,50812,Lotus Curry Room,Thai,19.94,Weekday,5,20,23
+201079,50309,Maple Diner,American,18.21,Weekend,5,27,26
+201080,50219,Maple Diner,American,11.55,Weekend,4,31,22
+201081,50942,Silk Road Noodles,Chinese,16.00,Weekday,5,34,25
+201082,50833,Café Lumière,French,17.25,Weekday,Not given,24,34
+201083,50756,Koto Ramen Bar,Japanese,9.08,Weekend,4,32,16
+201084,50011,Café Lumière,French,13.98,Weekend,5,29,25
+201085,50471,Seoul Grill House,Korean,12.12,Weekend,Not given,20,30
+201086,50328,Harbor Burger Co.,American,6.11,Weekday,4,27,28
+201087,50592,Trattoria Verde,Italian,23.06,Weekday,5,31,25
+201088,50225,Cedar Sushi Kitchen,Japanese,16.47,Weekday,5,35,32
+201089,50371,Cedar Sushi Kitchen,Japanese,11.50,Weekend,4,26,20
+201090,50292,Cedar Sushi Kitchen,Japanese,12.07,Weekend,4,34,29
+201091,50852,Cedar Sushi Kitchen,Japanese,9.48,Weekday,5,31,32
+201092,50490,Trattoria Verde,Italian,8.10,Weekend,Not given,23,22
+201093,50406,Maple Diner,American,14.49,Weekend,5,26,23
+201094,50243,Koto Ramen Bar,Japanese,24.95,Weekday,5,22,28
+201095,50011,Cedar Sushi Kitchen,Japanese,7.72,Weekend,5,31,17
+201096,50185,Jade Wok Express,Chinese,14.86,Weekend,4,32,19
+201097,50587,Lantern Dumpling House,Chinese,14.15,Weekday,4,21,24
+201098,50239,Harbor Burger Co.,American,11.98,Weekday,4,26,24
+201099,50803,Café Lumière,French,25.65,Weekday,4,24,23
+201100,50457,Saffron Courtyard,Indian,12.55,Weekend,Not given,23,19
+201101,50001,Harbor Burger Co.,American,20.49,Weekend,4,24,16
+201102,50517,Sol Mesa Taqueria,Mexican,14.67,Weekday,5,29,32
+201103,50451,Trattoria Verde,Italian,14.24,Weekday,4,25,22
+201104,50813,Cedar Sushi Kitchen,Japanese,16.98,Weekday,Not given,24,32
+201105,50369,Koto Ramen Bar,Japanese,21.75,Weekday,Not given,22,24
+201106,50378,Saffron Courtyard,Indian,17.13,Weekend,Not given,34,27
+201107,50653,Seoul Grill House,Korean,13.10,Weekend,5,24,29
+201108,50694,Maple Diner,American,8.66,Weekday,5,25,29
+201109,50765,Trattoria Verde,Italian,22.39,Weekend,Not given,21,18
+201110,50332,Koto Ramen Bar,Japanese,21.54,Weekend,Not given,25,28
+201111,50685,Olive & Fig,Mediterranean,23.67,Weekend,5,26,23
+201112,50902,Saffron Courtyard,Indian,19.89,Weekend,4,22,24
+201113,50468,Trattoria Verde,Italian,10.18,Weekend,5,28,20
+201114,50404,Lantern Dumpling House,Chinese,14.62,Weekday,3,22,27
+201115,50454,Maple Diner,American,17.77,Weekend,5,30,23
+201116,50635,Olive & Fig,Mediterranean,13.06,Weekend,5,35,28
+201117,50146,Cedar Sushi Kitchen,Japanese,10.01,Weekend,Not given,24,28
+201118,50525,Cedar Sushi Kitchen,Japanese,6.89,Weekday,Not given,31,33
+201119,50449,Lotus Curry Room,Thai,9.29,Weekday,4,31,28
+201120,50414,Maple Diner,American,18.12,Weekend,4,25,16
+201121,50671,Maple Diner,American,23.76,Weekend,4,21,23
+201122,50830,Lotus Curry Room,Thai,28.39,Weekend,Not given,26,16
+201123,50328,Lotus Curry Room,Thai,20.68,Weekday,Not given,23,28
+201124,50223,Café Lumière,French,12.55,Weekend,3,31,23
+201125,50781,Olive & Fig,Mediterranean,12.83,Weekday,4,29,24
+201126,50733,Sol Mesa Taqueria,Mexican,25.14,Weekday,3,31,32
+201127,50752,Saffron Courtyard,Indian,21.90,Weekend,4,33,15
+201128,50329,Trattoria Verde,Italian,12.17,Weekday,Not given,21,25
+201129,50714,Harbor Burger Co.,American,16.71,Weekend,3,22,19
+201130,50474,Harbor Burger Co.,American,9.04,Weekend,Not given,23,27
+201131,50193,Maple Diner,American,14.21,Weekend,5,27,28
+201132,50005,Cedar Sushi Kitchen,Japanese,13.54,Weekend,3,35,26
+201133,50441,Trattoria Verde,Italian,10.29,Weekend,4,31,29
+201134,50789,Cedar Sushi Kitchen,Japanese,10.01,Weekday,5,26,23
+201135,50381,Maple Diner,American,17.87,Weekday,Not given,20,31
+201136,50916,Koto Ramen Bar,Japanese,10.89,Weekend,Not given,28,26
+201137,50416,Maple Diner,American,13.18,Weekday,Not given,28,22
+201138,50505,Jade Wok Express,Chinese,14.24,Weekday,4,33,29
+201139,50513,Café Lumière,French,10.21,Weekday,5,26,34
+201140,50230,Jade Wok Express,Chinese,9.15,Weekend,Not given,27,27
+201141,50275,Cedar Sushi Kitchen,Japanese,15.40,Weekday,4,21,33
+201142,50472,Maple Diner,American,12.46,Weekday,Not given,23,27
+201143,50779,Lantern Dumpling House,Chinese,15.56,Weekday,5,28,32
+201144,50336,Via Roma Pasta,Italian,11.47,Weekday,5,34,23
+201145,50446,Golden Bamboo,Chinese,11.79,Weekday,5,22,27
+201146,50694,Trattoria Verde,Italian,22.89,Weekend,5,29,23
+201147,50917,Harbor Burger Co.,American,26.29,Weekend,Not given,24,23
+201148,50486,Trattoria Verde,Italian,10.78,Weekday,4,29,25
+201149,50321,Trattoria Verde,Italian,15.64,Weekend,5,31,20
+201150,50620,Cedar Sushi Kitchen,Japanese,15.31,Weekend,4,22,22
+201151,50912,Koto Ramen Bar,Japanese,20.05,Weekend,Not given,23,16
+201152,50750,Koto Ramen Bar,Japanese,20.66,Weekday,4,35,30
+201153,50847,Harbor Burger Co.,American,17.87,Weekend,Not given,24,29
+201154,50377,Lantern Dumpling House,Chinese,23.59,Weekend,3,28,24
+201155,50002,Café Lumière,French,29.48,Weekend,4,31,25
+201156,50748,Parkview Sandwiches,American,12.59,Weekday,5,31,31
+201157,50783,Lotus Curry Room,Thai,14.47,Weekend,3,21,29
+201158,50812,Jade Wok Express,Chinese,14.95,Weekend,5,27,20
+201159,50395,Lantern Dumpling House,Chinese,20.94,Weekend,Not given,30,17
+201160,50307,Harbor Burger Co.,American,20.18,Weekend,Not given,35,16
+201161,50560,Trattoria Verde,Italian,19.28,Weekend,3,26,24
+201162,50732,Maple Diner,American,29.41,Weekend,Not given,24,18
+201163,50678,Trattoria Verde,Italian,12.64,Weekend,5,29,16
+201164,50001,Via Roma Pasta,Italian,4.50,Weekend,5,28,29
+201165,50007,Northside Smokehouse,American,7.98,Weekday,4,34,27
+201166,50008,Northside Smokehouse,American,8.34,Weekend,4,28,19
+201167,50684,Bellini Trattoria,Italian,16.95,Weekday,Not given,33,22
+201168,50455,Cedar Sushi Kitchen,Japanese,15.63,Weekend,4,24,26
+201169,50370,Golden Bamboo,Chinese,10.46,Weekend,5,28,25
+201170,50388,Koto Ramen Bar,Japanese,17.46,Weekend,5,34,16
+201171,50870,Saffron Courtyard,Indian,11.25,Weekday,Not given,25,26
+201172,50818,Koto Ramen Bar,Japanese,30.99,Weekend,4,30,26
+201173,50129,Trattoria Verde,Italian,25.52,Weekend,5,35,18
+201174,50873,Silk Road Noodles,Chinese,14.49,Weekend,Not given,28,26
+201175,50267,Parkview Sandwiches,American,8.31,Weekday,Not given,26,27
+201176,50486,Harbor Burger Co.,American,12.19,Weekend,5,31,18
+201177,50587,Harbor Burger Co.,American,18.97,Weekend,3,24,17
+201178,50503,Lotus Curry Room,Thai,9.29,Weekend,Not given,30,19
+201179,50457,Seoul Grill House,Korean,8.43,Weekend,3,34,28
+201180,50407,Café Lumière,French,14.20,Weekday,5,28,25
+201181,50297,Maple Diner,American,6.31,Weekday,5,28,31
+201182,50756,Sol Mesa Taqueria,Mexican,7.77,Weekend,Not given,31,15
+201183,50753,Cardamom Spice,Indian,13.72,Weekend,3,21,22
+201184,50679,Cedar Sushi Kitchen,Japanese,22.27,Weekday,Not given,30,24
+201185,50429,Cedar Sushi Kitchen,Japanese,14.74,Weekday,5,28,34
+201186,50372,Harbor Burger Co.,American,10.65,Weekend,Not given,24,19
+201187,50118,Bento & Broth,Japanese,10.45,Weekend,5,31,20
+201188,50448,Northside Smokehouse,American,26.98,Weekend,5,32,29
+201189,50899,Bayside Izakaya,Japanese,15.19,Weekday,Not given,29,24
+201190,50192,Lemongrass Noodle,Thai,12.62,Weekend,3,32,18
+201191,50240,Maple Diner,American,16.47,Weekday,5,35,32
+201192,50572,Trattoria Verde,Italian,14.54,Weekend,4,25,17
+201193,50445,Harbor Burger Co.,American,17.86,Weekend,Not given,29,29
+201194,50443,Café Lumière,French,19.75,Weekday,5,31,27
+201195,50755,Via Roma Pasta,Italian,4.50,Weekday,Not given,35,27
+201196,50185,Harbor Burger Co.,American,17.13,Weekday,Not given,26,33
+201197,50471,Chili Lime Cantina,Mexican,14.63,Weekday,5,30,33
+201198,50106,Piazza Oven,Italian,20.11,Weekday,Not given,29,24
+201199,50312,Harbor Burger Co.,American,13.15,Weekday,5,33,24
+201200,50194,Lantern Dumpling House,Chinese,14.03,Weekend,Not given,32,31
+201201,50331,Cedar Sushi Kitchen,Japanese,15.10,Weekend,5,21,17
+201202,50299,Maple Diner,American,15.77,Weekend,5,23,26
+201203,50831,Lantern Dumpling House,Chinese,9.13,Weekend,5,29,21
+201204,50183,Maple Diner,American,20.09,Weekday,Not given,35,25
+201205,50330,Lantern Dumpling House,Chinese,11.05,Weekday,Not given,26,23
+201206,50265,Harbor Burger Co.,American,11.23,Weekend,Not given,26,27
+201207,50305,Trattoria Verde,Italian,17.29,Weekend,Not given,34,29
+201208,50567,Olive & Fig,Mediterranean,12.90,Weekday,Not given,27,34
+201209,50482,Saffron Courtyard,Indian,7.56,Weekend,Not given,24,26
+201210,50633,Olive & Fig,Mediterranean,14.76,Weekend,Not given,20,15
+201211,50374,Lantern Dumpling House,Chinese,25.89,Weekday,5,24,23
+201212,50757,Saffron Courtyard,Indian,10.08,Weekend,4,34,16
+201213,50949,Trattoria Verde,Italian,30.21,Weekday,Not given,31,28
+201214,50553,Koto Ramen Bar,Japanese,10.56,Weekend,Not given,26,19
+201215,50571,Seoul Grill House,Korean,13.94,Weekend,3,28,30
+201216,50874,Cedar Sushi Kitchen,Japanese,20.21,Weekend,4,20,29
+201217,50505,Koto Ramen Bar,Japanese,19.51,Weekend,5,28,28
+201218,50619,Northside Smokehouse,American,35.99,Weekend,5,31,29
+201219,50834,Trattoria Verde,Italian,9.52,Weekend,5,22,18
+201220,50503,Seoul Grill House,Korean,11.19,Weekend,5,26,31
+201221,50638,Cedar Sushi Kitchen,Japanese,21.11,Weekday,Not given,29,28
+201222,50600,Cardamom Spice,Indian,9.08,Weekend,5,26,30
+201223,50131,Silk Road Noodles,Chinese,9.03,Weekday,5,25,24
+201224,50296,Via Roma Pasta,Italian,21.57,Weekday,5,24,34
+201225,50928,Saffron Courtyard,Indian,21.43,Weekend,5,20,30
+201226,50264,Trattoria Verde,Italian,8.25,Weekday,5,23,24
+201227,50125,Café Lumière,French,16.74,Weekday,3,22,32
+201228,50623,Harbor Burger Co.,American,10.75,Weekday,Not given,28,31
+201229,50554,Harbor Burger Co.,American,29.15,Weekend,4,32,19
+201230,50527,Bistro Marais,French,7.72,Weekend,Not given,33,27
+201231,50628,Harbor Burger Co.,American,4.50,Weekend,5,32,25
+201232,50015,Trattoria Verde,Italian,13.96,Weekend,Not given,21,25
+201233,50806,Olive & Fig,Mediterranean,34.99,Weekend,4,23,29
+201234,50850,Koto Ramen Bar,Japanese,7.80,Weekend,4,27,23
+201235,50540,Café Lumière,French,18.16,Weekday,Not given,32,32
+201236,50306,Jade Wok Express,Chinese,27.15,Weekend,5,21,25
+201237,50704,Koto Ramen Bar,Japanese,6.76,Weekend,5,24,30
+201238,50852,Café Lumière,French,18.02,Weekday,Not given,23,32
+201239,50272,Trattoria Verde,Italian,19.48,Weekday,5,33,28
+201240,50758,Harbor Burger Co.,American,11.03,Weekday,5,27,29
+201241,50129,Silk Road Noodles,Chinese,28.65,Weekend,Not given,21,21
+201242,50944,Jade Wok Express,Chinese,7.21,Weekend,Not given,23,21
+201243,50513,Trattoria Verde,Italian,7.84,Weekend,4,32,31
+201244,50181,Chili Lime Cantina,Mexican,9.49,Weekday,4,31,28
+201245,50255,Olive & Fig,Mediterranean,5.83,Weekend,Not given,35,29
+201246,50142,Trattoria Verde,Italian,20.97,Weekday,5,21,28
+201247,50351,Saffron Courtyard,Indian,20.21,Weekend,4,33,26
+201248,50466,Cedar Sushi Kitchen,Japanese,35.99,Weekend,Not given,22,15
+201249,50574,Trattoria Verde,Italian,22.01,Weekday,5,30,25
+201250,50685,Cedar Sushi Kitchen,Japanese,17.86,Weekday,4,23,23
+201251,50425,Cedar Sushi Kitchen,Japanese,14.48,Weekend,5,34,26
+201252,50923,Trattoria Verde,Italian,25.70,Weekend,5,27,27
+201253,50688,Lemongrass Noodle,Thai,13.78,Weekend,Not given,25,23
+201254,50800,Maple Diner,American,10.95,Weekend,Not given,35,28
+201255,50923,Olive & Fig,Mediterranean,24.70,Weekend,Not given,31,31
+201256,50943,Cedar Sushi Kitchen,Japanese,8.36,Weekday,5,25,34
+201257,50651,Trattoria Verde,Italian,17.30,Weekday,3,32,29
+201258,50237,Maple Diner,American,21.48,Weekday,5,34,33
+201259,50290,Sol Mesa Taqueria,Mexican,12.87,Weekend,3,22,30
+201260,50533,Koto Ramen Bar,Japanese,12.19,Weekend,3,21,30
+201261,50005,Trattoria Verde,Italian,20.10,Weekend,Not given,30,31
+201262,50728,Maple Diner,American,12.74,Weekend,5,35,17
+201263,50643,Koto Ramen Bar,Japanese,30.98,Weekend,4,27,23
+201264,50904,Canal Street Deli,American,18.24,Weekday,Not given,30,22
+201265,50787,Koto Ramen Bar,Japanese,24.10,Weekend,5,29,19
+201266,50347,Olive & Fig,Mediterranean,13.43,Weekend,Not given,31,31
+201267,50013,Trattoria Verde,Italian,5.13,Weekend,5,21,18
+201268,50493,Cardamom Spice,Indian,12.70,Weekend,4,29,19
+201269,50131,Olive & Fig,Mediterranean,14.90,Weekend,5,27,22
+201270,50804,Bento & Broth,Japanese,22.01,Weekend,5,25,21
+201271,50391,Saffron Courtyard,Indian,19.84,Weekend,5,20,15
+201272,50453,Harbor Burger Co.,American,18.96,Weekend,5,27,28
+201273,50266,Trattoria Verde,Italian,15.40,Weekend,5,35,25
+201274,50150,Lantern Dumpling House,Chinese,4.50,Weekend,Not given,25,19
+201275,50161,Jade Wok Express,Chinese,18.83,Weekend,5,30,16
+201276,50848,Lemongrass Noodle,Thai,15.70,Weekday,Not given,29,33
+201277,50217,Olive & Fig,Mediterranean,21.45,Weekend,3,20,21
+201278,50703,Bellini Trattoria,Italian,5.77,Weekday,4,22,26
+201279,50320,Harbor Burger Co.,American,11.81,Weekday,5,21,30
+201280,50276,Maple Diner,American,25.76,Weekend,Not given,33,17
+201281,50142,Saffron Courtyard,Indian,21.37,Weekday,Not given,26,23
+201282,50554,Harbor Burger Co.,American,13.72,Weekday,Not given,29,27
+201283,50013,Sakura Roll,Japanese,21.68,Weekend,3,21,19
+201284,50751,Golden Bamboo,Chinese,17.94,Weekend,Not given,22,29
+201285,50478,Maple Diner,American,22.00,Weekend,3,33,23
+201286,50546,Harbor Burger Co.,American,18.41,Weekend,4,28,22
+201287,50232,Chili Lime Cantina,Mexican,12.61,Weekend,Not given,20,28
+201288,50108,Trattoria Verde,Italian,11.26,Weekend,5,28,30
+201289,50136,Sakura Roll,Japanese,27.66,Weekend,Not given,27,24
+201290,50594,Maple Diner,American,21.65,Weekday,Not given,27,23
+201291,50174,Cedar Sushi Kitchen,Japanese,8.23,Weekend,3,30,21
+201292,50241,Bayside Izakaya,Japanese,30.38,Weekend,4,34,17
+201293,50626,Koto Ramen Bar,Japanese,22.67,Weekday,Not given,30,29
+201294,50121,Trattoria Verde,Italian,14.67,Weekend,3,33,17
+201295,50409,Trattoria Verde,Italian,28.27,Weekend,Not given,35,23
+201296,50383,Golden Bamboo,Chinese,20.54,Weekend,5,30,29
+201297,50133,Bellini Trattoria,Italian,15.77,Weekend,Not given,27,18
+201298,50185,Trattoria Verde,Italian,15.92,Weekday,5,24,27
+201299,50307,Saffron Courtyard,Indian,15.04,Weekend,5,25,19
+201300,50106,Canal Street Deli,American,26.71,Weekend,3,31,17
+201301,50183,Aegean Table,Mediterranean,24.20,Weekend,5,30,23
+201302,50004,Café Lumière,French,19.94,Weekday,5,20,33
+201303,50438,Trattoria Verde,Italian,19.41,Weekday,5,30,22
+201304,50218,Cedar Sushi Kitchen,Japanese,19.98,Weekday,3,33,24
+201305,50186,Lotus Curry Room,Thai,13.25,Weekend,Not given,29,30
+201306,50278,Sol Mesa Taqueria,Mexican,20.57,Weekday,Not given,34,34
+201307,50001,Saffron Courtyard,Indian,17.34,Weekend,5,29,30
+201308,50672,Cedar Sushi Kitchen,Japanese,10.80,Weekend,Not given,29,27
+201309,50730,Lantern Dumpling House,Chinese,16.27,Weekend,5,23,20
+201310,50293,Lantern Dumpling House,Chinese,22.10,Weekend,Not given,22,27
+201311,50657,Jade Wok Express,Chinese,14.63,Weekend,3,22,16
+201312,50333,Sol Mesa Taqueria,Mexican,20.12,Weekend,4,20,21
+201313,50347,Lantern Dumpling House,Chinese,12.05,Weekday,5,32,34
+201314,50274,Bayside Izakaya,Japanese,13.07,Weekend,5,27,19
+201315,50791,Jade Wok Express,Chinese,13.06,Weekday,5,24,24
+201316,50753,Piazza Oven,Italian,12.01,Weekend,5,30,25
+201317,50012,Trattoria Verde,Italian,26.90,Weekend,5,23,29
+201318,50311,Lemongrass Noodle,Thai,16.44,Weekend,Not given,20,25
+201319,50855,Café Lumière,French,19.60,Weekday,5,29,28
+201320,50503,Aegean Table,Mediterranean,13.58,Weekend,Not given,33,18
+201321,50559,Koto Ramen Bar,Japanese,16.26,Weekday,4,34,24
+201322,50483,Lantern Dumpling House,Chinese,19.75,Weekend,5,29,28
+201323,50272,Aegean Table,Mediterranean,9.39,Weekday,Not given,22,28
+201324,50198,Harbor Burger Co.,American,15.07,Weekend,Not given,25,16
+201325,50157,Café Lumière,French,27.20,Weekend,4,30,27
+201326,50678,Parkview Sandwiches,American,8.01,Weekend,4,33,19
+201327,50202,Aegean Table,Mediterranean,28.27,Weekday,4,22,28
+201328,50871,Via Roma Pasta,Italian,18.61,Weekend,Not given,32,31
+201329,50840,Harbor Burger Co.,American,29.49,Weekday,5,24,25
+201330,50758,Trattoria Verde,Italian,10.15,Weekend,5,25,25
+201331,50707,Harbor Burger Co.,American,17.81,Weekend,Not given,25,15
+201332,50243,Cedar Sushi Kitchen,Japanese,25.69,Weekend,5,23,30
+201333,50445,Maple Diner,American,13.45,Weekend,4,20,28
+201334,50611,Maple Diner,American,12.69,Weekday,Not given,25,22
+201335,50422,Olive & Fig,Mediterranean,16.10,Weekend,3,23,17
+201336,50719,Koto Ramen Bar,Japanese,13.43,Weekend,4,30,31
+201337,50531,Trattoria Verde,Italian,23.13,Weekend,4,28,22
+201338,50242,Harbor Burger Co.,American,8.16,Weekend,5,32,31
+201339,50002,Bistro Marais,French,31.06,Weekend,5,22,19
+201340,50885,Saffron Courtyard,Indian,8.43,Weekend,Not given,28,21
+201341,50409,Maple Diner,American,12.51,Weekday,5,23,32
+201342,50596,Café Lumière,French,20.87,Weekend,5,23,22
+201343,50341,Lantern Dumpling House,Chinese,16.64,Weekday,Not given,28,24
+201344,50159,Trattoria Verde,Italian,8.69,Weekend,5,28,19
+201345,50435,Cedar Sushi Kitchen,Japanese,9.97,Weekend,4,24,24
+201346,50365,Jade Wok Express,Chinese,15.60,Weekend,5,31,25
+201347,50422,Lantern Dumpling House,Chinese,7.80,Weekend,5,27,25
+201348,50448,Sol Mesa Taqueria,Mexican,18.93,Weekend,4,23,25
+201349,50320,Koto Ramen Bar,Japanese,21.53,Weekend,5,28,29
+201350,50672,Maple Diner,American,18.96,Weekend,Not given,29,18
+201351,50186,Jade Wok Express,Chinese,7.94,Weekday,3,33,27
+201352,50444,Bellini Trattoria,Italian,10.02,Weekday,3,20,31
+201353,50721,Trattoria Verde,Italian,14.00,Weekday,5,29,28
+201354,50948,Lotus Curry Room,Thai,15.90,Weekend,5,34,28
+201355,50437,Piazza Oven,Italian,10.32,Weekend,4,25,21
+201356,50241,Harbor Burger Co.,American,16.14,Weekend,Not given,28,23
+201357,50885,Jade Wok Express,Chinese,35.99,Weekend,Not given,35,28
+201358,50343,Saffron Courtyard,Indian,9.46,Weekend,3,22,25
+201359,50127,Harbor Burger Co.,American,18.38,Weekend,5,29,18
+201360,50521,Harbor Burger Co.,American,10.26,Weekend,5,28,24
+201361,50364,Trattoria Verde,Italian,8.87,Weekday,Not given,21,25
+201362,50372,Maple Diner,American,15.71,Weekend,3,24,22
+201363,50260,Koto Ramen Bar,Japanese,18.50,Weekday,4,21,25
+201364,50010,Lantern Dumpling House,Chinese,12.50,Weekday,5,21,26
+201365,50484,Lantern Dumpling House,Chinese,21.47,Weekend,5,35,27
+201366,50484,Lantern Dumpling House,Chinese,26.87,Weekend,4,35,17
+201367,50293,Olive & Fig,Mediterranean,17.34,Weekend,4,25,16
+201368,50679,Lantern Dumpling House,Chinese,24.43,Weekend,3,34,30
+201369,50636,Koto Ramen Bar,Japanese,31.95,Weekday,Not given,20,26
+201370,50002,Koto Ramen Bar,Japanese,4.50,Weekend,5,26,27
+201371,50579,Saffron Courtyard,Indian,20.39,Weekend,5,30,20
+201372,50807,Via Roma Pasta,Italian,9.96,Weekend,4,23,19
+201373,50574,Lantern Dumpling House,Chinese,11.32,Weekend,Not given,24,18
+201374,50535,Harbor Burger Co.,American,11.31,Weekend,Not given,22,29
+201375,50420,Harbor Burger Co.,American,19.79,Weekend,3,32,28
+201376,50155,Harbor Burger Co.,American,8.84,Weekday,5,22,22
+201377,50297,Saffron Courtyard,Indian,9.92,Weekend,Not given,27,23
+201378,50486,Northside Smokehouse,American,14.45,Weekend,5,30,21
+201379,50325,Maple Diner,American,10.51,Weekday,Not given,20,32
+201380,50350,Sol Mesa Taqueria,Mexican,13.94,Weekend,Not given,25,26
+201381,50286,Lantern Dumpling House,Chinese,13.54,Weekend,Not given,32,30
+201382,50237,Olive & Fig,Mediterranean,4.55,Weekend,Not given,30,28
+201383,50559,Maple Diner,American,8.37,Weekend,Not given,25,22
+201384,50010,Lotus Curry Room,Thai,5.35,Weekend,4,24,26
+201385,50159,Koto Ramen Bar,Japanese,15.49,Weekend,4,26,18
+201386,50304,Harbor Burger Co.,American,15.85,Weekend,3,27,21
+201387,50564,Café Lumière,French,4.50,Weekend,Not given,23,28
+201388,50227,Trattoria Verde,Italian,5.44,Weekday,5,24,31
+201389,50272,Cedar Sushi Kitchen,Japanese,14.75,Weekday,3,20,22
+201390,50389,Sol Mesa Taqueria,Mexican,31.77,Weekend,4,31,17
+201391,50300,Bayside Izakaya,Japanese,14.44,Weekend,4,29,18
+201392,50755,Bistro Marais,French,7.07,Weekend,Not given,34,22
+201393,50011,Olive & Fig,Mediterranean,11.63,Weekend,Not given,33,17
+201394,50403,Saffron Courtyard,Indian,17.98,Weekday,Not given,20,30
+201395,50301,Cedar Sushi Kitchen,Japanese,9.14,Weekday,Not given,35,23
+201396,50579,Cedar Sushi Kitchen,Japanese,23.36,Weekend,Not given,35,16
+201397,50625,Cedar Sushi Kitchen,Japanese,32.01,Weekday,Not given,23,28
+201398,50421,Olive & Fig,Mediterranean,7.38,Weekday,4,30,33
+201399,50148,Cedar Sushi Kitchen,Japanese,13.83,Weekend,Not given,25,19
+201400,50368,Harbor Burger Co.,American,16.23,Weekday,5,29,30
+201401,50239,Koto Ramen Bar,Japanese,11.42,Weekend,4,35,31
+201402,50941,Maple Diner,American,27.97,Weekday,5,27,27
+201403,50874,Trattoria Verde,Italian,11.80,Weekday,Not given,34,24
+201404,50397,Olive & Fig,Mediterranean,8.79,Weekend,Not given,33,25
+201405,50119,Maple Diner,American,8.81,Weekend,4,30,22
+201406,50599,Sakura Roll,Japanese,7.76,Weekend,5,21,18
+201407,50231,Cedar Sushi Kitchen,Japanese,14.20,Weekend,Not given,33,31
+201408,50708,Harbor Burger Co.,American,22.86,Weekend,5,23,16
+201409,50198,Koto Ramen Bar,Japanese,8.41,Weekend,Not given,25,19
+201410,50359,Trattoria Verde,Italian,20.86,Weekday,4,29,32
+201411,50692,Harbor Burger Co.,American,13.45,Weekday,5,20,27
+201412,50003,Olive & Fig,Mediterranean,16.89,Weekend,Not given,35,24
+201413,50788,Sol Mesa Taqueria,Mexican,11.47,Weekend,3,23,19
+201414,50820,Jade Wok Express,Chinese,13.08,Weekend,4,22,21
+201415,50392,Canal Street Deli,American,24.39,Weekend,5,23,21
+201416,50134,Maple Diner,American,19.58,Weekday,4,22,28
+201417,50184,Olive & Fig,Mediterranean,8.14,Weekend,Not given,26,30
+201418,50480,Lantern Dumpling House,Chinese,14.49,Weekday,5,23,28
+201419,50013,Café Lumière,French,7.21,Weekday,5,25,22
+201420,50838,Cedar Sushi Kitchen,Japanese,16.38,Weekend,Not given,28,28
+201421,50336,Harbor Burger Co.,American,19.87,Weekend,4,31,15
+201422,50679,Cedar Sushi Kitchen,Japanese,9.62,Weekday,4,20,25
+201423,50007,Jade Wok Express,Chinese,20.52,Weekend,4,32,16
+201424,50928,Harbor Burger Co.,American,15.68,Weekend,Not given,26,15
+201425,50638,Lantern Dumpling House,Chinese,25.74,Weekend,5,29,22
+201426,50481,Maple Diner,American,9.76,Weekend,4,27,16
+201427,50766,Golden Bamboo,Chinese,8.47,Weekday,3,28,23
+201428,50227,Trattoria Verde,Italian,23.08,Weekend,Not given,23,24
+201429,50222,Koto Ramen Bar,Japanese,4.50,Weekend,5,24,15
+201430,50931,Cedar Sushi Kitchen,Japanese,15.77,Weekend,5,34,15
+201431,50470,Northside Smokehouse,American,14.19,Weekend,Not given,20,15
+201432,50543,Sol Mesa Taqueria,Mexican,19.54,Weekend,Not given,20,21
+201433,50474,Koto Ramen Bar,Japanese,8.50,Weekend,5,28,16
+201434,50798,Trattoria Verde,Italian,24.88,Weekend,5,33,23
+201435,50749,Olive & Fig,Mediterranean,9.08,Weekend,Not given,28,17
+201436,50843,Sol Mesa Taqueria,Mexican,11.99,Weekday,3,28,26
+201437,50232,Cedar Sushi Kitchen,Japanese,17.85,Weekend,4,32,28
+201438,50904,Maple Diner,American,12.43,Weekend,5,34,19
+201439,50002,Cedar Sushi Kitchen,Japanese,22.47,Weekend,3,27,28
+201440,50250,Maple Diner,American,16.71,Weekend,Not given,22,23
+201441,50673,Piazza Oven,Italian,22.28,Weekend,5,29,27
+201442,50009,Lantern Dumpling House,Chinese,22.49,Weekend,4,33,29
+201443,50008,Bento & Broth,Japanese,13.70,Weekend,5,25,26
+201444,50737,Bistro Marais,French,5.15,Weekend,4,32,27
+201445,50327,Bellini Trattoria,Italian,6.68,Weekend,5,32,31
+201446,50013,Cedar Sushi Kitchen,Japanese,12.94,Weekend,Not given,29,18
+201447,50782,Trattoria Verde,Italian,6.65,Weekend,Not given,21,19
+201448,50611,Trattoria Verde,Italian,18.42,Weekday,Not given,27,27
+201449,50810,Trattoria Verde,Italian,18.16,Weekday,3,34,26
+201450,50382,Seoul Grill House,Korean,7.39,Weekday,3,25,26
+201451,50481,Café Lumière,French,21.18,Weekend,5,28,16
+201452,50781,Café Lumière,French,19.95,Weekend,4,35,16
+201453,50833,Sol Mesa Taqueria,Mexican,25.92,Weekday,Not given,24,23
+201454,50534,Lantern Dumpling House,Chinese,17.70,Weekend,5,26,17
+201455,50745,Northside Smokehouse,American,16.62,Weekday,5,30,29
+201456,50770,Sol Mesa Taqueria,Mexican,12.34,Weekend,5,21,25
+201457,50199,Trattoria Verde,Italian,20.74,Weekend,5,28,25
+201458,50914,Lemongrass Noodle,Thai,18.63,Weekday,Not given,31,31
+201459,50695,Lantern Dumpling House,Chinese,8.43,Weekend,Not given,28,25
+201460,50926,Olive & Fig,Mediterranean,19.62,Weekend,Not given,26,21
+201461,50146,Lemongrass Noodle,Thai,17.07,Weekend,4,33,26
+201462,50487,Lantern Dumpling House,Chinese,12.63,Weekday,Not given,20,28
+201463,50004,Sol Mesa Taqueria,Mexican,24.37,Weekend,Not given,23,18
+201464,50844,Trattoria Verde,Italian,23.79,Weekend,3,23,19
+201465,50852,Piazza Oven,Italian,35.40,Weekday,3,33,33
+201466,50134,Harbor Burger Co.,American,16.38,Weekend,5,30,18
+201467,50012,Sol Mesa Taqueria,Mexican,15.39,Weekday,5,33,31
+201468,50940,Piazza Oven,Italian,25.44,Weekend,Not given,34,17
+201469,50340,Cedar Sushi Kitchen,Japanese,14.21,Weekend,4,24,27
+201470,50213,Northside Smokehouse,American,11.53,Weekday,Not given,31,22
+201471,50898,Canal Street Deli,American,8.28,Weekend,Not given,27,16
+201472,50848,Cedar Sushi Kitchen,Japanese,21.08,Weekend,Not given,31,27
+201473,50394,Harbor Burger Co.,American,8.49,Weekend,4,34,23
+201474,50198,Harbor Burger Co.,American,7.17,Weekday,Not given,20,31
+201475,50124,Lantern Dumpling House,Chinese,4.50,Weekend,Not given,26,23
+201476,50458,Harbor Burger Co.,American,18.45,Weekend,5,20,27
+201477,50267,Harbor Burger Co.,American,6.38,Weekend,4,20,17
+201478,50744,Cardamom Spice,Indian,21.57,Weekend,Not given,34,17
+201479,50857,Harbor Burger Co.,American,11.26,Weekday,3,31,24
+201480,50875,Bistro Marais,French,12.29,Weekday,4,30,32
+201481,50487,Cedar Sushi Kitchen,Japanese,10.42,Weekday,Not given,27,34
+201482,50014,Bellini Trattoria,Italian,20.02,Weekend,3,25,16
+201483,50361,Sol Mesa Taqueria,Mexican,8.14,Weekend,5,23,16
+201484,50011,Café Lumière,French,12.85,Weekend,4,23,19
+201485,50739,Cedar Sushi Kitchen,Japanese,22.48,Weekend,4,27,15
+201486,50122,Olive & Fig,Mediterranean,21.85,Weekday,Not given,32,23
+201487,50530,Harbor Burger Co.,American,10.63,Weekend,Not given,22,15
+201488,50599,Lantern Dumpling House,Chinese,28.72,Weekend,5,32,25
+201489,50467,Cedar Sushi Kitchen,Japanese,8.47,Weekend,3,22,15
+201490,50352,Seoul Grill House,Korean,32.13,Weekday,Not given,30,30
+201491,50439,Café Lumière,French,17.58,Weekend,4,35,28
+201492,50772,Koto Ramen Bar,Japanese,24.68,Weekend,4,30,16
+201493,50276,Cedar Sushi Kitchen,Japanese,19.33,Weekend,5,30,27
+201494,50731,Piazza Oven,Italian,9.07,Weekday,3,35,22
+201495,50249,Piazza Oven,Italian,9.90,Weekend,4,29,31
+201496,50890,Café Lumière,French,10.84,Weekend,Not given,25,24
+201497,50371,Cardamom Spice,Indian,8.45,Weekend,5,32,16
+201498,50617,Olive & Fig,Mediterranean,11.34,Weekend,5,23,16
+201499,50492,Canal Street Deli,American,16.11,Weekday,Not given,32,26
+201500,50596,Chili Lime Cantina,Mexican,11.49,Weekend,Not given,23,21
+201501,50879,Trattoria Verde,Italian,18.52,Weekend,5,24,30
+201502,50015,Lantern Dumpling House,Chinese,17.36,Weekday,5,28,33
+201503,50541,Trattoria Verde,Italian,20.01,Weekday,Not given,28,34
+201504,50679,Bento & Broth,Japanese,32.54,Weekend,3,27,16
+201505,50480,Sol Mesa Taqueria,Mexican,22.47,Weekend,5,20,27
+201506,50224,Koto Ramen Bar,Japanese,19.82,Weekday,5,23,27
+201507,50004,Saffron Courtyard,Indian,19.03,Weekday,Not given,28,29
+201508,50506,Harbor Burger Co.,American,4.50,Weekday,Not given,23,22
+201509,50677,Harbor Burger Co.,American,17.66,Weekday,5,29,32
+201510,50922,Northside Smokehouse,American,15.66,Weekend,5,34,31
+201511,50722,Koto Ramen Bar,Japanese,20.37,Weekday,4,28,32
+201512,50010,Bellini Trattoria,Italian,10.23,Weekend,4,27,31
+201513,50619,Maple Diner,American,23.59,Weekday,5,25,23
+201514,50392,Piazza Oven,Italian,10.38,Weekend,4,20,21
+201515,50660,Sol Mesa Taqueria,Mexican,6.85,Weekend,Not given,20,19
+201516,50010,Golden Bamboo,Chinese,13.63,Weekend,Not given,30,28
+201517,50904,Via Roma Pasta,Italian,22.11,Weekend,Not given,30,16
+201518,50883,Harbor Burger Co.,American,22.47,Weekend,Not given,33,28
+201519,50831,Bistro Marais,French,18.18,Weekend,5,20,19
+201520,50195,Bellini Trattoria,Italian,6.17,Weekend,Not given,20,16
+201521,50117,Trattoria Verde,Italian,16.37,Weekday,5,25,24
+201522,50660,Trattoria Verde,Italian,14.82,Weekend,4,26,24
+201523,50375,Lantern Dumpling House,Chinese,15.29,Weekend,Not given,26,20
+201524,50865,Sol Mesa Taqueria,Mexican,16.07,Weekday,4,23,33
+201525,50778,Canal Street Deli,American,5.52,Weekday,5,29,28
+201526,50428,Cedar Sushi Kitchen,Japanese,13.10,Weekday,5,34,25
+201527,50433,Harbor Burger Co.,American,25.17,Weekday,Not given,31,33
+201528,50275,Olive & Fig,Mediterranean,13.17,Weekend,Not given,24,31
+201529,50211,Lantern Dumpling House,Chinese,11.58,Weekend,Not given,34,22
+201530,50378,Cedar Sushi Kitchen,Japanese,33.18,Weekend,Not given,30,25
+201531,50460,Trattoria Verde,Italian,15.62,Weekday,5,23,22
+201532,50671,Olive & Fig,Mediterranean,9.35,Weekend,5,21,31
+201533,50280,Koto Ramen Bar,Japanese,7.03,Weekend,4,25,29
+201534,50009,Lantern Dumpling House,Chinese,12.30,Weekday,Not given,29,24
+201535,50157,Cardamom Spice,Indian,10.39,Weekday,Not given,20,22
+201536,50611,Saffron Courtyard,Indian,8.12,Weekend,5,35,27
+201537,50573,Lotus Curry Room,Thai,5.46,Weekday,Not given,28,23
+201538,50201,Lantern Dumpling House,Chinese,14.09,Weekday,Not given,27,30
+201539,50753,Trattoria Verde,Italian,13.13,Weekday,Not given,24,34
+201540,50430,Harbor Burger Co.,American,34.47,Weekend,Not given,33,30
+201541,50476,Sakura Roll,Japanese,32.18,Weekend,Not given,35,15
+201542,50533,Cedar Sushi Kitchen,Japanese,20.71,Weekend,Not given,34,21
+201543,50475,Cedar Sushi Kitchen,Japanese,9.03,Weekday,Not given,23,28
+201544,50316,Lotus Curry Room,Thai,26.87,Weekday,5,26,33
+201545,50005,Saffron Courtyard,Indian,23.94,Weekend,Not given,30,24
+201546,50014,Golden Bamboo,Chinese,18.56,Weekend,Not given,28,18
+201547,50641,Lantern Dumpling House,Chinese,16.22,Weekend,Not given,25,16
+201548,50674,Saffron Courtyard,Indian,24.12,Weekend,3,21,26
+201549,50481,Silk Road Noodles,Chinese,7.60,Weekday,3,30,25
+201550,50204,Olive & Fig,Mediterranean,9.68,Weekday,4,21,27
+201551,50402,Koto Ramen Bar,Japanese,13.30,Weekend,5,21,24
+201552,50728,Lantern Dumpling House,Chinese,16.50,Weekday,Not given,31,33
+201553,50385,Harbor Burger Co.,American,16.94,Weekday,5,30,30
+201554,50117,Saffron Courtyard,Indian,5.86,Weekend,5,27,17
+201555,50314,Koto Ramen Bar,Japanese,13.72,Weekend,Not given,26,25
+201556,50681,Trattoria Verde,Italian,6.36,Weekday,3,32,24
+201557,50619,Bayside Izakaya,Japanese,11.30,Weekend,Not given,26,23
+201558,50272,Harbor Burger Co.,American,19.74,Weekday,Not given,24,32
+201559,50732,Trattoria Verde,Italian,17.28,Weekend,Not given,33,20
+201560,50330,Jade Wok Express,Chinese,22.88,Weekend,Not given,25,25
+201561,50010,Seoul Grill House,Korean,14.51,Weekday,Not given,30,30
+201562,50945,Cedar Sushi Kitchen,Japanese,27.41,Weekend,4,31,17
+201563,50422,Olive & Fig,Mediterranean,21.83,Weekend,5,21,21
+201564,50116,Olive & Fig,Mediterranean,13.17,Weekend,4,32,31
+201565,50880,Lotus Curry Room,Thai,8.42,Weekend,Not given,24,16
+201566,50109,Sol Mesa Taqueria,Mexican,19.58,Weekend,5,31,22
+201567,50608,Maple Diner,American,20.29,Weekday,Not given,24,25
+201568,50632,Sakura Roll,Japanese,13.11,Weekday,Not given,23,28
+201569,50924,Olive & Fig,Mediterranean,9.30,Weekday,4,24,22
+201570,50468,Maple Diner,American,35.99,Weekend,5,26,30
+201571,50572,Trattoria Verde,Italian,18.98,Weekend,3,32,19
+201572,50663,Maple Diner,American,17.86,Weekend,Not given,20,29
+201573,50269,Canal Street Deli,American,24.01,Weekend,Not given,34,17
+201574,50498,Northside Smokehouse,American,10.70,Weekend,Not given,21,24
+201575,50283,Via Roma Pasta,Italian,27.73,Weekday,5,28,23
+201576,50783,Saffron Courtyard,Indian,9.49,Weekday,5,29,34
+201577,50221,Trattoria Verde,Italian,23.60,Weekend,5,22,21
+201578,50911,Café Lumière,French,22.47,Weekday,4,34,25
+201579,50346,Via Roma Pasta,Italian,14.36,Weekend,4,30,22
+201580,50002,Cedar Sushi Kitchen,Japanese,7.16,Weekday,5,32,33
+201581,50133,Koto Ramen Bar,Japanese,12.32,Weekend,5,21,31
+201582,50523,Koto Ramen Bar,Japanese,25.46,Weekday,Not given,29,33
+201583,50831,Canal Street Deli,American,10.80,Weekend,5,21,19
+201584,50220,Cedar Sushi Kitchen,Japanese,19.98,Weekday,5,23,28
+201585,50642,Sol Mesa Taqueria,Mexican,4.50,Weekend,Not given,29,22
+201586,50223,Café Lumière,French,11.35,Weekend,Not given,23,16
+201587,50928,Bellini Trattoria,Italian,21.77,Weekend,5,28,24
+201588,50560,Koto Ramen Bar,Japanese,19.13,Weekend,Not given,32,22
+201589,50359,Northside Smokehouse,American,13.44,Weekday,5,32,22
+201590,50147,Via Roma Pasta,Italian,24.54,Weekend,4,27,23
+201591,50808,Lemongrass Noodle,Thai,12.35,Weekday,Not given,32,22
+201592,50909,Piazza Oven,Italian,7.23,Weekend,4,34,28
+201593,50499,Harbor Burger Co.,American,18.59,Weekday,5,31,23
+201594,50556,Trattoria Verde,Italian,11.66,Weekend,3,27,26
+201595,50541,Harbor Burger Co.,American,23.93,Weekend,5,30,26
+201596,50847,Trattoria Verde,Italian,13.35,Weekday,3,32,22
+201597,50140,Harbor Burger Co.,American,14.39,Weekend,4,27,30
+201598,50288,Harbor Burger Co.,American,26.06,Weekday,Not given,30,34
+201599,50638,Koto Ramen Bar,Japanese,18.48,Weekend,Not given,34,19
+201600,50754,Cedar Sushi Kitchen,Japanese,13.75,Weekday,Not given,29,30
